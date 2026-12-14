@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>สะเต๊ะใต้ต้นข่อย สาขานันทาราม - ระบบ POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --dark: #18181b;
+      --dark-soft: #27272a;
+      --orange: #f59e0b;
+      --orange-deep: #ea580c;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #0284c7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 24px; }
+
+    /* Top Header */
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; color: #fbbf24; line-height: 1.2; }
+    .brand small { font-size: 11px; color: #d1d5db; display: block; }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill-btn {
+      background: var(--dark-soft); color: #e5e7eb; border: 1px solid #3f3f46;
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .pill-btn.connected { border-color: #10b981; color: #6ee7b7; }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+      display: inline-block; animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .nav-tabs {
+      display: flex; background: var(--dark-soft); padding: 4px; border-radius: 12px; gap: 4px;
+    }
+    .nav-tab {
+      border: none; background: transparent; color: #d1d5db; padding: 6px 12px;
+      border-radius: 9px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .nav-tab.active { background: var(--orange); color: #111827; font-weight: 700; }
+
+    /* Container */
+    .container { max-width: 1380px; margin: 12px auto; padding: 0 12px; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Table & Queue Bar */
+    .queue-box {
+      background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid var(--border);
+    }
+    .queue-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .queue-header h2 { font-size: 14px; font-weight: 700; }
+    .legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+    .dot.empty { background: #d1d5db; }
+    .dot.open { background: var(--red); }
+    .dot.paid { background: var(--green); }
+
+    .queue-groups {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .q-group {
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #fafafa;
+    }
+    .q-group-title {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; margin-bottom: 6px;
+    }
+    .add-q-btn {
+      font-size: 10px; padding: 2px 7px; border-radius: 6px; border: 1px solid #d1d5db;
+      background: #fff; cursor: pointer; font-weight: 600;
+    }
+    .q-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+    .q-btn {
+      padding: 6px 8px; border-radius: 8px; border: 1.5px solid #d1d5db;
+      background: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; min-width: 58px;
+      transition: all 0.12s;
+    }
+    .q-btn span.sub { font-size: 9px; font-weight: 500; opacity: 0.9; }
+    .q-btn.selected { outline: 2.5px solid #111827; transform: translateY(-1px); }
+    .q-btn.status-open { background: #fef2f2; border-color: var(--red); color: #b91c1c; }
+    .q-btn.status-paid { background: #ecfdf5; border-color: var(--green); color: #047857; }
+
+    /* POS Main Grid: Desktop + Landscape Mobile/iPad = 2 Columns */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* Portrait Phone Only (< 600px) stacks vertically */
+    @media (max-width: 599px) and (orientation: portrait) {
+      .queue-groups { grid-template-columns: 1fr 1fr; }
+      .pos-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Landscape Mobile & iPad Optimization (600px - 1024px) */
+    @media (min-width: 600px) and (max-width: 1024px) {
+      .topbar { padding: 6px 12px; }
+      .brand h1 { font-size: 13px; }
+      .nav-tab { padding: 5px 9px; font-size: 11px; }
+      .container { margin: 8px auto; padding: 0 8px; }
+      .queue-box { padding: 8px 10px; margin-bottom: 8px; }
+      .queue-groups { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .q-group { padding: 6px; }
+      .q-btn { padding: 4px 6px; font-size: 10px; min-width: 50px; }
+      .pos-layout { grid-template-columns: 1.35fr 1fr; gap: 10px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+      .menu-card { padding: 8px !important; }
+      .qty-btns button { padding: 5px 0 !important; font-size: 11px !important; }
+      .bill-panel { position: sticky; top: 52px; }
+    }
+
+    /* Menu Cards */
+    .menu-section {
+      background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px;
+      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 14px; font-weight: 700;
+    }
+    .rate-badge {
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      background: #fef3c7; color: #b45309; font-weight: 600;
+    }
+    .rate-badge.delivery { background: #d1fae5; color: #065f46; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .menu-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+      background: #fff; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .menu-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .menu-title { font-size: 13px; font-weight: 700; }
+    .menu-price { font-size: 11px; color: var(--orange-deep); font-weight: 600; }
+    .stock-tag {
+      font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #f3f4f6; color: #374151;
+    }
+    .stock-tag.low { background: #fef2f2; color: #dc2626; font-weight: 700; }
+
+    .qty-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .qty-btns button {
+      border: none; border-radius: 8px; padding: 7px 0; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-minus { background: #e5e7eb; color: #374151; }
+    .btn-plus { background: var(--orange); color: #fff; }
+    .btn-plus:active, .btn-minus:active { transform: scale(0.95); }
+
+    /* Bill Panel */
+    .bill-panel {
+      background: var(--card); border-radius: 14px; border: 1.5px solid #f59e0b;
+      overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: sticky; top: 64px;
+    }
+    .bill-head {
+      background: var(--dark); color: #fff; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .bill-head h3 { font-size: 15px; font-weight: 700; color: #fbbf24; }
+    .bill-head small { font-size: 11px; color: #d1d5db; display: block; }
+    .clear-bill-btn {
+      background: #3f3f46; color: #fff; border: none; padding: 5px 10px;
+      border-radius: 8px; font-size: 11px; cursor: pointer;
+    }
+
+    .bill-body { padding: 12px; }
+    .delivery-box {
+      background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px;
+      padding: 8px 10px; margin-bottom: 10px;
+    }
+    .delivery-box label { display: block; font-size: 11px; font-weight: 700; color: #065f46; margin-bottom: 4px; }
+    .delivery-box input {
+      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid #a7f3d0; font-size: 12px;
+    }
+
+    .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .pay-btn {
+      padding: 8px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: #f9fafb; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .pay-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .bill-items {
+      max-height: 190px; overflow-y: auto; border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px;
+    }
+    .bill-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 0; }
+    .bill-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6;
+    }
+    .bill-row:last-child { border-bottom: none; }
+
+    .note-input {
+      width: 100%; padding: 7px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 12px; margin-bottom: 10px;
+    }
+
+    .total-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .total-amount { font-size: 22px; font-weight: 700; color: var(--orange-deep); }
+    .manual-total-wrap { display: flex; align-items: center; gap: 6px; }
+    .manual-total-input {
+      width: 110px; padding: 6px 8px; font-size: 18px; font-weight: 700;
+      text-align: right; border: 2px solid #10b981; border-radius: 8px; color: #065f46;
+    }
+
+    .action-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+    .btn-save-open {
+      background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5;
+      padding: 11px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-close-bill {
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none;
+      padding: 11px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Other Pages (Stock / Summary / Expenses) */
+    .panel-card {
+      background: var(--card); border-radius: 14px; padding: 14px;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .stock-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .stock-controls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .stock-controls button {
+      padding: 5px 9px; border-radius: 7px; border: 1px solid #d1d5db;
+      background: #f9fafb; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .stock-controls input {
+      width: 65px; padding: 5px; border-radius: 7px; border: 1px solid #d1d5db; font-size: 12px;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .stat-card {
+      background: var(--card); border-radius: 12px; padding: 12px; border: 1px solid var(--border);
+    }
+    .stat-card small { font-size: 11px; color: var(--muted); }
+    .stat-card strong { display: block; font-size: 18px; margin-top: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f9fafb; font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; max-width: 520px; width: 100%;
+      max-height: 88vh; overflow-y: auto; padding: 16px;
+    }
+    .modal h3 { font-size: 16px; margin-bottom: 10px; }
+    .modal-close {
+      background: #e5e7eb; border: none; padding: 6px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🍢</div>
+      <div>
+        <h1>สะเต๊ะใต้ต้นข่อย สาขานันทาราม</h1>
+        <small id="clockText">กำลังโหลดเวลา...</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="pill-btn" onclick="openPriceModal()">⚙️ ตั้งราคาหน้าร้าน / แอป</button>
+      <button class="pill-btn" id="syncStatusBtn" onclick="openSyncModal()">☁️ เชื่อมหลายเครื่อง</button>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="switchPage('pos', this)">🛒 หน้าร้าน</button>
+      <button class="nav-tab" onclick="switchPage('stock', this)">📦 เช็คสต็อก</button>
+      <button class="nav-tab" onclick="switchPage('sales', this)">📊 สรุปยอดขาย</button>
+      <button class="nav-tab" onclick="switchPage('expense', this)">💰 รายจ่าย & กำไร</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PAGE 1: POS -->
+    <section id="page-pos" class="page active">
+      <!-- Table & Queue Selector -->
+      <div class="queue-box">
+        <div class="queue-header">
+          <h2>🪑 เลือกโต๊ะ / คิวลูกค้า (เปิดบิลค้างจ่ายพร้อมกันได้)</h2>
+          <div class="legend">
+            <span><i class="dot empty"></i>ว่าง</span>
+            <span><i class="dot open"></i>ยังไม่จ่าย</span>
+            <span><i class="dot paid"></i>จ่ายแล้ว</span>
+            <strong id="openCountBadge" style="color:#dc2626;">ค้างจ่าย: 0</strong>
+          </div>
+        </div>
+        <div class="queue-groups" id="queueGroupsContainer"></div>
+      </div>
+
+      <!-- Main 2-Column Layout -->
+      <div class="pos-layout">
+        <!-- Left: Menus -->
+        <div>
+          <div class="menu-section">
+            <div class="section-head">
+              <span>🍢 อาหาร & ท็อปปิ้ง</span>
+              <span class="rate-badge" id="rateModeBadge">ราคาหน้าร้าน</span>
+            </div>
+            <div class="menu-grid" id="foodMenuGrid"></div>
+          </div>
+
+          <div class="menu-section">
+            <div class="section-head">
+              <span>🥤 เครื่องดื่ม</span>
+              <span style="font-size:11px;color:#6b7280;">กระป๋อง / ขวด</span>
+            </div>
+            <div class="menu-grid" id="drinkMenuGrid"></div>
+          </div>
+        </div>
+
+        <!-- Right: Current Bill -->
+        <aside class="bill-panel">
+          <div class="bill-head">
+            <div>
+              <h3 id="activeSlotTitle">โต๊ะ 1</h3>
+              <small id="activeSlotSub">ทานที่ร้าน • ราคาหน้าร้าน</small>
+            </div>
+            <button class="clear-bill-btn" onclick="clearCurrentSlot()">ล้างบิลนี้</button>
+          </div>
+
+          <div class="bill-body">
+            <!-- Delivery Order Number Box -->
+            <div class="delivery-box" id="deliveryInputBox" style="display:none;">
+              <label>🔢 เลขออเดอร์ / รหัสไรเดอร์:</label>
+              <input type="text" id="deliveryOrderInput" placeholder="เช่น #1045, LM-892, GF-310" oninput="updateSlotMeta()" />
+            </div>
+
+            <!-- Payment Method -->
+            <div class="pay-methods">
+              <button class="pay-btn active" id="payCashBtn" onclick="setPayment('เงินสด')">💵 เงินสด</button>
+              <button class="pay-btn" id="payTransferBtn" onclick="setPayment('โอนเงิน / แอป')">📱 โอนเงิน / แอป</button>
+            </div>
+
+            <!-- Items List -->
+            <div class="bill-items" id="billItemsList"></div>
+
+            <!-- Note -->
+            <input type="text" class="note-input" id="billNoteInput" placeholder="หมายเหตุ (เช่น แยกน้ำจิ้ม, ไม่ใส่แตงกวา)" oninput="updateSlotMeta()" />
+
+            <!-- Total Box -->
+            <div class="total-box">
+              <div>
+                <div style="font-size:12px;font-weight:700;">ยอดรวมสุทธิ</div>
+                <small id="itemCountSummary" style="font-size:11px;color:#6b7280;">0 รายการ</small>
+              </div>
+              <div id="normalTotalDisplay" class="total-amount">0.00 ฿</div>
+              <div id="manualTotalDisplay" class="manual-total-wrap" style="display:none;">
+                <input type="number" step="0.5" id="manualTotalInput" class="manual-total-input" placeholder="0" oninput="updateSlotMeta()" />
+                <span style="font-weight:700;color:#065f46;">฿</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-btns">
+              <button class="btn-save-open" onclick="markAsOpenTab()">🔴 พักบิล (ยังไม่จ่าย)</button>
+              <button class="btn-close-bill" onclick="closeAndPayBill()">✅ รับเงิน / ปิดบิล</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PAGE 2: STOCK -->
+    <section id="page-stock" class="page">
+      <div class="panel-card">
+        <div class="section-head">
+          <span>📦 จัดการสต็อกสินค้า (ซิงก์อัตโนมัติทุก 5 วินาที)</span>
+          <button class="pill-btn" style="background:#10b981;color:#fff;border:none;" onclick="syncFromCloud(false)">🔄 ดึงข้อมูลทันที</button>
+        </div>
+        <div id="stockListContainer"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SALES SUMMARY -->
+    <section id="page-sales" class="page">
+      <div class="stats-grid">
+        <div class="stat-card"><small>ยอดขายวันนี้</small><strong id="statTodaySales" style="color:#ea580c;">0.00 ฿</strong></div>
+        <div class="stat-card"><small>จำนวนบิลวันนี้</small><strong id="statTodayBills">0 บิล</strong></div>
+        <div class="stat-card"><small>ยอดขายสะสมทั้งหมด</small><strong id="statAllSales" style="color:#059669;">0.00 ฿</strong></div>
+      </div>
+      <div class="panel-card">
+        <div class="section-head">
+          <span>🧾 ประวัติบิลที่ปิดยอดแล้ว</span>
+          <button class="pill-btn" style="background:#0284c7;color:#fff;border:none;" onclick="exportCSV()">📥 โหลดไฟล์ Excel (CSV)</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>เวลา</th><th>โต๊ะ/คิว</th><th>รายการ</th><th>ชำระ</th><th>ยอดเงิน</th><th>จัดการ</th></tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: EXPENSES & PROFIT -->
+    <section id="page-expense" class="page">
+      <div class="stats-grid">
+        <div class="stat-card"><small>รายรับรวม</small><strong id="profitRev" style="color:#059669;">0.00 ฿</strong></div>
+        <div class="stat-card"><small>รายจ่ายรวม</small><strong id="profitExp" style="color:#dc2626;">0.00 ฿</strong></div>
+        <div class="stat-card"><small>กำไรสุทธิ</small><strong id="profitNet" style="color:#d97706;">0.00 ฿</strong></div>
+      </div>
+      <div class="panel-card">
+        <h3 style="font-size:14px;margin-bottom:10px;">➕ บันทึกรายจ่าย / ซื้อวัตถุดิบ</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr auto;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="expCat" placeholder="หมวด (เช่น เนื้อ/หมู, ถ่าน)" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
+          <input type="number" id="expAmt" placeholder="จำนวนเงิน (บาท)" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
+          <input type="text" id="expNote" placeholder="รายละเอียดเพิ่มเติม" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
+          <button onclick="addExpense()" style="background:#ea580c;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">บันทึก</button>
+        </div>
+      </div>
+      <div class="panel-card">
+        <h3 style="font-size:14px;margin-bottom:8px;">📋 รายการรายจ่ายล่าสุด</h3>
+        <table>
+          <thead><tr><th>วันที่</th><th>หมวด</th><th>รายละเอียด</th><th>จำนวนเงิน</th></tr></thead>
+          <tbody id="expenseTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: PRICE SETTINGS -->
+  <div class="modal-backdrop" id="priceModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>⚙️ ตั้งราคาขาย (หน้าร้าน vs Grab / LINE MAN)</h3>
+        <button class="modal-close" onclick="closeModal('priceModal')">ปิด</button>
+      </div>
+      <div id="priceEditorList"></div>
+      <button onclick="saveCustomPrices()" style="width:100%;margin-top:12px;background:#10b981;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;">💾 บันทึกราคาใหม่</button>
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE SHEETS SYNC -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>☁️ เชื่อมต่อ Google Sheets (ซิงก์ Real-time อัตโนมัติ)</h3>
+        <button class="modal-close" onclick="closeModal('syncModal')">ปิด</button>
+      </div>
+      <p style="font-size:12px;color:#4b5563;margin-bottom:8px;">วางลิงก์ Web App URL (ลงท้ายด้วย <code>/exec</code>) เพื่อซิงก์ยอดขาย สต็อก และรายจ่ายข้ามทุกเครื่องอัตโนมัติทุก 5 วินาที:</p>
+      <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:9px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:8px;" />
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button onclick="saveGasUrl()" style="flex:1;background:#10b981;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">บันทึกและเชื่อมต่อ</button>
+        <button onclick="copyGasScript()" style="background:#1f2937;color:#fff;border:none;padding:9px 12px;border-radius:8px;font-size:12px;cursor:pointer;">📄 คัดลอกโค้ด Apps Script</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- DEFAULT MENU DATA ---
+    const DEFAULT_MENUS = [
+      { id: 'beef', name: 'เนื้อสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 7.5, deliveryPrice: 10, steps: [1, 5, 10], stock: 200 },
+      { id: 'pork', name: 'หมูสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 6, deliveryPrice: 8, steps: [1, 5, 10], stock: 300 },
+      { id: 'bread', name: 'ขนมปังปิ้ง', unit: 'แผ่น', cat: 'food', price: 5, deliveryPrice: 7, steps: [1, 2, 5], stock: 100 },
+      { id: 'mala', name: 'ผงหมาล่า', unit: 'ถ้วย', cat: 'food', price: 10, deliveryPrice: 15, steps: [1, 2, 5], stock: 50 },
+      { id: 'water', name: 'น้ำดื่ม', unit: 'ขวด', cat: 'drink', price: 10, deliveryPrice: 15, steps: [1, 2, 5], stock: 48 },
+      { id: 'pepsi', name: 'เป๊ปซี่', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
+      { id: 'coke', name: 'โค้ก', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
+      { id: 'coke_zero', name: 'โค้กซีโร่', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
+      { id: 'sprite', name: 'สไปรท์', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
+      { id: 'fanta_red', name: 'น้ำแดงแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
+      { id: 'fanta_green', name: 'น้ำเขียวแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
+      { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 85, steps: [1, 2, 3], stock: 24 }
+    ];
+
+    // --- STATE ---
+    let storedMenus = JSON.parse(localStorage.getItem('satay_menus_v4')) || JSON.parse(localStorage.getItem('satay_menus_v3'));
+    let menus = [];
+    if (storedMenus && Array.isArray(storedMenus)) {
+      menus = DEFAULT_MENUS.map(def => {
+        const old = storedMenus.find(x => x.id === def.id || (def.id === 'fanta_red' && x.id === 'fanta'));
+        return old ? { ...def, price: old.price, deliveryPrice: old.deliveryPrice, stock: old.stock } : def;
+      });
+    } else {
+      menus = [...DEFAULT_MENUS];
+    }
+
+    let sales = JSON.parse(localStorage.getItem('satay_sales_v3')) || [];
+    let expenses = JSON.parse(localStorage.getItem('satay_expenses_v3')) || [];
+    let gasUrl = localStorage.getItem('satay_gas_url') || '';
+    let autoSyncTimer = null;
+    let isSyncing = false;
+
+    let counts = { dine: 6, take: 3, lm: 3, grab: 3 };
+    let slots = {};
+    let activeKey = 'dine-1';
+
+    function initSlots() {
+      const groups = [
+        { type: 'dine', prefix: 'โต๊ะ ' },
+        { type: 'take', prefix: 'กลับบ้าน ' },
+        { type: 'lm', prefix: 'LM ' },
+        { type: 'grab', prefix: 'Grab ' }
+      ];
+      groups.forEach(g => {
+        for (let i = 1; i <= counts[g.type]; i++) {
+          const k = `${g.type}-${i}`;
+          if (!slots[k]) {
+            slots[k] = {
+              key: k, type: g.type, label: `${g.prefix}${i}`,
+              items: {}, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: ''
+            };
+          }
+        }
+      });
+    }
+
+    function saveLocal() {
+      localStorage.setItem('satay_menus_v4', JSON.stringify(menus));
+      localStorage.setItem('satay_sales_v3', JSON.stringify(sales));
+      localStorage.setItem('satay_expenses_v3', JSON.stringify(expenses));
+    }
+
+    // --- CLOCK ---
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clockText').textContent = now.toLocaleString('th-TH', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // --- NAVIGATION ---
+    function switchPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      btn.classList.add('active');
+      if (pageId === 'stock') renderStock();
+      if (pageId === 'sales') renderSales();
+      if (pageId === 'expense') renderExpenses();
+    }
+
+    // --- QUEUE / TABLE RENDER ---
+    function addQueue(type) {
+      counts[type]++;
+      initSlots();
+      renderQueues();
+    }
+
+    function selectSlot(key) {
+      activeKey = key;
+      renderQueues();
+      renderMenus();
+      renderBill();
+    }
+
+    function isDeliverySlot(slot) {
+      return slot.type === 'lm' || slot.type === 'grab';
+    }
+
+    function calcSlotAutoTotal(slot) {
+      const deliv = isDeliverySlot(slot);
+      let sum = 0;
+      Object.entries(slot.items).forEach(([id, qty]) => {
+        const m = menus.find(x => x.id === id);
+        if (m && qty > 0) sum += qty * (deliv ? m.deliveryPrice : m.price);
+      });
+      return sum;
+    }
+
+    function renderQueues() {
+      initSlots();
+      const container = document.getElementById('queueGroupsContainer');
+      const defs = [
+        { type: 'dine', title: '🍽️ ทานที่ร้าน', addable: false },
+        { type: 'take', title: '🛍️ กลับบ้าน', addable: true },
+        { type: 'lm', title: '🟢 LINE MAN', addable: true },
+        { type: 'grab', title: '🟩 Grab', addable: true }
+      ];
+
+      let openCount = 0;
+      Object.values(slots).forEach(s => { if (s.status === 'open') openCount++; });
+      document.getElementById('openCountBadge').textContent = `ค้างจ่าย: ${openCount}`;
+
+      container.innerHTML = defs.map(d => {
+        let btns = '';
+        for (let i = 1; i <= counts[d.type]; i++) {
+          const k = `${d.type}-${i}`;
+          const s = slots[k];
+          const sel = k === activeKey ? 'selected' : '';
+          const st = s.status === 'open' ? 'status-open' : (s.status === 'paid' ? 'status-paid' : '');
+          const tot = s.manualTotal !== '' ? Number(s.manualTotal) : calcSlotAutoTotal(s);
+          let subText = 'ว่าง';
+          if (s.status === 'open') subText = `${tot.toFixed(0)}฿`;
+          if (s.status === 'paid') subText = 'จ่ายแล้ว ✓';
+          if (s.orderNo) subText = `#${s.orderNo.replace(/^#/, '')}`;
+          btns += `<button class="q-btn ${sel} ${st}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${subText}</span></button>`;
+        }
+        return `
+          <div class="q-group">
+            <div class="q-group-title">
+              <span>${d.title}</span>
+              ${d.addable ? `<button class="add-q-btn" onclick="addQueue('${d.type}')">+ เพิ่ม</button>` : ''}
+            </div>
+            <div class="q-buttons">${btns}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MENUS ---
+    function renderMenus() {
+      const slot = slots[activeKey];
+      const deliv = isDeliverySlot(slot);
+      const badge = document.getElementById('rateModeBadge');
+      badge.textContent = deliv ? 'เรทเดลิเวอรี (เลือกเมนู + กรอกยอดเอง)' : 'ราคาหน้าร้าน';
+      badge.className = deliv ? 'rate-badge delivery' : 'rate-badge';
+
+      const renderCard = (m) => {
+        const p = deliv ? m.deliveryPrice : m.price;
+        const lowClass = m.stock <= 10 ? 'low' : '';
+        return `
+          <div class="menu-card">
+            <div class="menu-top">
+              <div>
+                <div class="menu-title">${m.name}</div>
+                <div class="menu-price">${p} บาท / ${m.unit}</div>
+              </div>
+              <span class="stock-tag ${lowClass}">คลัง: ${m.stock}</span>
+            </div>
+            <div class="qty-btns">
+              <button class="btn-minus" onclick="changeQty('${m.id}', -1)">-1</button>
+              ${m.steps.map(st => `<button class="btn-plus" onclick="changeQty('${m.id}', ${st})">+${st}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('foodMenuGrid').innerHTML = menus.filter(m => m.cat === 'food').map(renderCard).join('');
+      document.getElementById('drinkMenuGrid').innerHTML = menus.filter(m => m.cat === 'drink').map(renderCard).join('');
+    }
+
+    function changeQty(menuId, delta) {
+      const slot = slots[activeKey];
+      if (slot.status === 'paid') slot.status = 'open';
+      const cur = slot.items[menuId] || 0;
+      const next = Math.max(0, cur + delta);
+      if (next === 0) delete slot.items[menuId];
+      else slot.items[menuId] = next;
+
+      if (Object.keys(slot.items).length > 0 && slot.status === 'empty') {
+        slot.status = 'open';
+      } else if (Object.keys(slot.items).length === 0) {
+        slot.status = 'empty';
+      }
+      renderQueues();
+      renderBill();
+    }
+
+    // --- BILL PANEL ---
+    function renderBill() {
+      const slot = slots[activeKey];
+      const deliv = isDeliverySlot(slot);
+
+      document.getElementById('activeSlotTitle').textContent = slot.label;
+      document.getElementById('activeSlotSub').textContent = deliv
+        ? 'เดลิเวอรี • กดเลือกเมนูเพื่อตัดสต็อก + กรอกยอดรับจริงเอง'
+        : 'ทานที่ร้าน / กลับบ้าน • ราคาหน้าร้าน';
+
+      document.getElementById('deliveryInputBox').style.display = deliv ? 'block' : 'none';
+      document.getElementById('deliveryOrderInput').value = slot.orderNo || '';
+      document.getElementById('billNoteInput').value = slot.note || '';
+
+      document.getElementById('payCashBtn').classList.toggle('active', slot.payment === 'เงินสด');
+      document.getElementById('payTransferBtn').classList.toggle('active', slot.payment !== 'เงินสด');
+
+      const entries = Object.entries(slot.items);
+      const listEl = document.getElementById('billItemsList');
+      let totalQty = 0;
+
+      if (entries.length === 0) {
+        listEl.innerHTML = '<div class="bill-empty">ยังไม่มีรายการในบิล กดปุ่ม + ด้านซ้ายเพื่อเลือกเมนู</div>';
+      } else {
+        listEl.innerHTML = entries.map(([id, qty]) => {
+          const m = menus.find(x => x.id === id);
+          totalQty += qty;
+          const unitP = deliv ? m.deliveryPrice : m.price;
+          return `
+            <div class="bill-row">
+              <span><strong>${m.name}</strong> x ${qty} ${m.unit}</span>
+              <span>${deliv ? '(ตัดสต็อก)' : (qty * unitP).toFixed(2) + ' ฿'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('itemCountSummary').textContent = `${entries.length} เมนู (${totalQty} ชิ้น/ไม้)`;
+
+      const autoTotal = calcSlotAutoTotal(slot);
+      if (deliv) {
+        document.getElementById('normalTotalDisplay').style.display = 'none';
+        document.getElementById('manualTotalDisplay').style.display = 'flex';
+        document.getElementById('manualTotalInput').value = slot.manualTotal;
+      } else {
+        document.getElementById('normalTotalDisplay').style.display = 'block';
+        document.getElementById('manualTotalDisplay').style.display = 'none';
+        document.getElementById('normalTotalDisplay').textContent = `${autoTotal.toFixed(2)} ฿`;
+      }
+    }
+
+    function setPayment(method) {
+      slots[activeKey].payment = method;
+      renderBill();
+    }
+
+    function updateSlotMeta() {
+      const slot = slots[activeKey];
+      slot.orderNo = document.getElementById('deliveryOrderInput').value;
+      slot.note = document.getElementById('billNoteInput').value;
+      if (isDeliverySlot(slot)) {
+        slot.manualTotal = document.getElementById('manualTotalInput').value;
+      }
+      renderQueues();
+    }
+
+    function markAsOpenTab() {
+      const slot = slots[activeKey];
+      if (Object.keys(slot.items).length === 0) return alert('กรุณาเลือกเมนูอาหารก่อนพักบิลครับ');
+      slot.status = 'open';
+      renderQueues();
+      alert(`พักบิล ${slot.label} เรียบร้อย (สถานะสีแดงค้างจ่าย)`);
+    }
+
+    function clearCurrentSlot() {
+      const slot = slots[activeKey];
+      slot.items = {};
+      slot.status = 'empty';
+      slot.note = '';
+      slot.orderNo = '';
+      slot.manualTotal = '';
+      renderQueues();
+      renderBill();
+    }
+
+    function closeAndPayBill() {
+      const slot = slots[activeKey];
+      const deliv = isDeliverySlot(slot);
+      const entries = Object.entries(slot.items);
+      if (entries.length === 0) return alert('ยังไม่มีรายการในบิลครับ');
+
+      const finalTotal = deliv ? Number(slot.manualTotal || 0) : calcSlotAutoTotal(slot);
+      if (deliv && finalTotal <= 0) {
+        return alert('กรุณากรอกยอดเงินที่ได้รับจริงจาก LINE MAN / Grab ก่อนปิดบิลครับ');
+      }
+
+      // Deduct stock
+      const itemSummary = [];
+      entries.forEach(([id, qty]) => {
+        const m = menus.find(x => x.id === id);
+        if (m) {
+          m.stock = Math.max(0, m.stock - qty);
+          itemSummary.push(`${m.name} x${qty}`);
+        }
+      });
+
+      const saleRecord = {
+        id: 'S' + Date.now(),
+        timestamp: new Date().toLocaleString('th-TH'),
+        date: new Date().toISOString().slice(0, 10),
+        slot: slot.orderNo ? `${slot.label} (#${slot.orderNo})` : slot.label,
+        items: itemSummary.join(', '),
+        payment: slot.payment,
+        note: slot.note,
+        total: finalTotal
+      };
+
+      sales.unshift(saleRecord);
+      saveLocal();
+      pushToCloud('addSale', saleRecord);
+      pushToCloud('updateStock', { menus });
+
+      slot.items = {};
+      slot.note = '';
+      slot.orderNo = '';
+      slot.manualTotal = '';
+      slot.status = 'paid';
+      renderQueues();
+      renderMenus();
+      renderBill();
+
+      setTimeout(() => {
+        if (slot.status === 'paid') {
+          slot.status = 'empty';
+          renderQueues();
+        }
+      }, 4000);
+    }
+
+    // --- STOCK PAGE ---
+    function renderStock() {
+      document.getElementById('stockListContainer').innerHTML = menus.map(m => `
+        <div class="stock-row">
+          <div>
+            <strong>${m.name}</strong>
+            <div style="font-size:11px;color:#6b7280;">คงเหลือ: <strong style="color:${m.stock <= 10 ? '#dc2626' : '#059669'};font-size:14px;">${m.stock}</strong> ${m.unit}</div>
+          </div>
+          <div class="stock-controls">
+            <button onclick="adjustStock('${m.id}', 10)">+10</button>
+            <button onclick="adjustStock('${m.id}', 24)">+24</button>
+            <button onclick="adjustStock('${m.id}', 50)">+50</button>
+            <input type="number" id="stk-in-${m.id}" placeholder="จำนวน" />
+            <button style="background:#10b981;color:#fff;border:none;" onclick="addCustomStock('${m.id}')">+ เติมคลัง</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adjustStock(id, amt) {
+      const m = menus.find(x => x.id === id);
+      if (!m) return;
+      m.stock = Math.max(0, m.stock + amt);
+      saveLocal();
+      pushToCloud('updateStock', { menus });
+      renderStock();
+      renderMenus();
+    }
+
+    function addCustomStock(id) {
+      const inp = document.getElementById('stk-in-' + id);
+      const val = Number(inp.value);
+      if (!val) return;
+      adjustStock(id, val);
+      inp.value = '';
+    }
+
+    // --- SALES & EXPENSES ---
+    function renderSales() {
+      const today = new Date().toISOString().slice(0, 10);
+      const todaySales = sales.filter(s => s.date === today);
+      const todaySum = todaySales.reduce((a, b) => a + Number(b.total), 0);
+      const allSum = sales.reduce((a, b) => a + Number(b.total), 0);
+
+      document.getElementById('statTodaySales').textContent = `${todaySum.toFixed(2)} ฿`;
+      document.getElementById('statTodayBills').textContent = `${todaySales.length} บิล`;
+      document.getElementById('statAllSales').textContent = `${allSum.toFixed(2)} ฿`;
+
+      document.getElementById('salesTableBody').innerHTML = sales.map((s, idx) => `
+        <tr>
+          <td>${s.timestamp}</td>
+          <td><strong>${s.slot}</strong></td>
+          <td>${s.items}</td>
+          <td>${s.payment}</td>
+          <td style="color:#ea580c;font-weight:700;">${Number(s.total).toFixed(2)}</td>
+          <td><button onclick="deleteSale(${idx})" style="background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;">ลบ</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteSale(idx) {
+      if (!confirm('ต้องการลบบิลนี้ใช่ไหม?')) return;
+      sales.splice(idx, 1);
+      saveLocal();
+      renderSales();
+    }
+
+    function addExpense() {
+      const cat = document.getElementById('expCat').value.trim();
+      const amt = Number(document.getElementById('expAmt').value);
+      const note = document.getElementById('expNote').value.trim();
+      if (!cat || !amt) return alert('กรุณากรอกหมวดและจำนวนเงินครับ');
+      const rec = { id: 'E' + Date.now(), date: new Date().toISOString().slice(0, 10), category: cat, amount: amt, note };
+      expenses.unshift(rec);
+      saveLocal();
+      pushToCloud('addExpense', rec);
+      document.getElementById('expCat').value = '';
+      document.getElementById('expAmt').value = '';
+      document.getElementById('expNote').value = '';
+      renderExpenses();
+    }
+
+    function renderExpenses() {
+      const rev = sales.reduce((a, b) => a + Number(b.total), 0);
+      const exp = expenses.reduce((a, b) => a + Number(b.amount), 0);
+      document.getElementById('profitRev').textContent = `${rev.toFixed(2)} ฿`;
+      document.getElementById('profitExp').textContent = `${exp.toFixed(2)} ฿`;
+      document.getElementById('profitNet').textContent = `${(rev - exp).toFixed(2)} ฿`;
+
+      document.getElementById('expenseTableBody').innerHTML = expenses.map(e => `
+        <tr><td>${e.date}</td><td><strong>${e.category}</strong></td><td>${e.note || '-'}</td><td style="color:#dc2626;">-${Number(e.amount).toFixed(2)}</td></tr>
+      `).join('');
+    }
+
+    function exportCSV() {
+      let csv = '\uFEFFเวลา,โต๊ะ/คิว,รายการ,ช่องทางชำระ,ยอดเงิน\n';
+      sales.forEach(s => { csv += `"${s.timestamp}","${s.slot}","${s.items}","${s.payment}",${s.total}\n`; });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ยอดขายสะเต๊ะ_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    // --- MODALS & REAL-TIME CLOUD SYNC ---
+    function openPriceModal() {
+      document.getElementById('priceEditorList').innerHTML = menus.map(m => `
+        <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f3f4f6;font-size:12px;">
+          <strong>${m.name}</strong>
+          <div><small>หน้าร้าน:</small><input type="number" step="0.5" id="pr-shop-${m.id}" value="${m.price}" style="width:100%;padding:5px;border:1px solid #d1d5db;border-radius:6px;" /></div>
+          <div><small>ราคาแอป:</small><input type="number" step="0.5" id="pr-del-${m.id}" value="${m.deliveryPrice}" style="width:100%;padding:5px;border:1px solid #d1d5db;border-radius:6px;" /></div>
+        </div>
+      `).join('');
+      document.getElementById('priceModal').classList.add('show');
+    }
+
+    function saveCustomPrices() {
+      menus.forEach(m => {
+        m.price = Number(document.getElementById(`pr-shop-${m.id}`).value) || m.price;
+        m.deliveryPrice = Number(document.getElementById(`pr-del-${m.id}`).value) || m.deliveryPrice;
+      });
+      saveLocal();
+      closeModal('priceModal');
+      renderMenus();
+      renderBill();
+    }
+
+    function openSyncModal() {
+      document.getElementById('gasUrlInput').value = gasUrl;
+      document.getElementById('syncModal').classList.add('show');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    function saveGasUrl() {
+      gasUrl = document.getElementById('gasUrlInput').value.trim();
+      localStorage.setItem('satay_gas_url', gasUrl);
+      updateSyncBadge();
+      closeModal('syncModal');
+      if (gasUrl) {
+        syncFromCloud(false);
+        startAutoSync();
+      }
+    }
+
+    function updateSyncBadge() {
+      const btn = document.getElementById('syncStatusBtn');
+      if (gasUrl) {
+        btn.innerHTML = '<span class="live-dot"></span> เชื่อมต่อ Sheets แล้ว (ซิงก์อัตโนมัติ)';
+        btn.classList.add('connected');
+      } else {
+        btn.textContent = '☁️ เชื่อมหลายเครื่อง';
+        btn.classList.remove('connected');
+      }
+    }
+
+    function pushToCloud(action, payload) {
+      if (!gasUrl) return;
+      fetch(gasUrl, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, payload })
+      }).catch(() => {});
+    }
+
+    function syncFromCloud(isSilent = false) {
+      if (!gasUrl || isSyncing) return;
+      isSyncing = true;
+      fetch(gasUrl)
+        .then(r => r.json())
+        .then(data => {
+          let changed = false;
+          if (data.sales && JSON.stringify(data.sales) !== JSON.stringify(sales)) {
+            sales = data.sales;
+            changed = true;
+          }
+          if (data.expenses && JSON.stringify(data.expenses) !== JSON.stringify(expenses)) {
+            expenses = data.expenses;
+            changed = true;
+          }
+          if (data.stock && data.stock.length) {
+            data.stock.forEach(st => {
+              const m = menus.find(x => x.id === st.id);
+              if (m && m.stock !== Number(st.stock)) {
+                m.stock = Number(st.stock);
+                changed = true;
+              }
+            });
+          }
+          if (changed || !isSilent) {
+            saveLocal();
+            renderMenus();
+            if (document.getElementById('page-stock').classList.contains('active')) renderStock();
+            if (document.getElementById('page-sales').classList.contains('active')) renderSales();
+            if (document.getElementById('page-expense').classList.contains('active')) renderExpenses();
+          }
+        })
+        .catch(() => {})
+        .finally(() => { isSyncing = false; });
+    }
+
+    function startAutoSync() {
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      autoSyncTimer = setInterval(() => {
+        if (!gasUrl) return;
+        const activeEl = document.activeElement;
+        const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+        const hasOpenModal = document.querySelector('.modal-backdrop.show');
+        if (!isTyping && !hasOpenModal) {
+          syncFromCloud(true);
+        }
+      }, 5000);
+    }
+
+    function copyGasScript() {
+      const code = `function doGet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const getRows = (name) => {
+    const sh = ss.getSheetByName(name);
+    if (!sh) return [];
+    const data = sh.getDataRange().getValues();
+    if (data.length < 2) return [];
+    const headers = data[0];
+    return data.slice(1).map(r => {
+      let obj = {};
+      headers.forEach((h, i) => obj[h] = r[i]);
+      return obj;
+    });
+  };
+  return ContentService.createTextOutput(JSON.stringify({
+    sales: getRows('Sales').reverse(),
+    expenses: getRows('Expenses').reverse(),
+    stock: getRows('Stock')
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const body = JSON.parse(e.postData.contents);
+  const ensureSheet = (name, headers) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); }
+    return sh;
+  };
+  if (body.action === 'addSale') {
+    const p = body.payload;
+    const sh = ensureSheet('Sales', ['id','timestamp','date','slot','items','payment','note','total']);
+    sh.appendRow([p.id, p.timestamp, p.date, p.slot, p.items, p.payment, p.note, p.total]);
+  }
+  if (body.action === 'addExpense') {
+    const p = body.payload;
+    const sh = ensureSheet('Expenses', ['id','date','category','amount','note']);
+    sh.appendRow([p.id, p.date, p.category, p.amount, p.note]);
+  }
+  if (body.action === 'updateStock') {
+    const sh = ensureSheet('Stock', ['id','name','stock']);
+    sh.clearContents();
+    sh.appendRow(['id','name','stock']);
+    body.payload.menus.forEach(m => sh.appendRow([m.id, m.name, m.stock]));
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
+}`;
+      navigator.clipboard.writeText(code).then(() => alert('คัดลอกโค้ด Apps Script เรียบร้อยแล้ว!'));
+    }
+
+    // --- INIT ---
+    initSlots();
+    updateSyncBadge();
+    renderQueues();
+    renderMenus();
+    renderBill();
+    if (gasUrl) {
+      syncFromCloud(false);
+      startAutoSync();
+    }
+  </script>
+</body>
+</html>
