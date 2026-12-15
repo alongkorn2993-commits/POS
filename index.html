@@ -89,7 +89,7 @@
       gap: 8px; margin-bottom: 10px;
     }
     .queue-header h2 { font-size: 14px; font-weight: 700; }
-    .legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); align-items: center; }
+    .legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); align-items: center; flex-wrap: wrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
     .dot.empty { background: #d1d5db; }
     .dot.open { background: var(--red); }
@@ -287,6 +287,13 @@
     .stat-card small { font-size: 11px; color: var(--muted); }
     .stat-card strong { display: block; font-size: 18px; margin-top: 4px; }
 
+    .preset-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .preset-cat-btn {
+      background: #f3f4f6; color: #374151; border: 1px solid #d1d5db;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .preset-cat-btn:hover { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f9fafb; font-weight: 700; }
@@ -339,12 +346,13 @@
       <!-- Table & Queue Selector -->
       <div class="queue-box">
         <div class="queue-header">
-          <h2>🪑 เลือกโต๊ะ / คิวลูกค้า (เปิดบิลค้างจ่ายพร้อมกันได้)</h2>
+          <h2>🪑 เลือกโต๊ะ / คิวลูกค้า (ซิงก์สถานะโต๊ะและออเดอร์ค้างข้ามทุกเครื่อง)</h2>
           <div class="legend">
             <span><i class="dot empty"></i>ว่าง</span>
             <span><i class="dot open"></i>ยังไม่จ่าย</span>
             <span><i class="dot paid"></i>จ่ายแล้ว</span>
-            <strong id="openCountBadge" style="color:#dc2626;">ค้างจ่าย: 0</strong>
+            <strong id="seatedCountBadge" style="color:#b91c1c;">นั่งอยู่: 0 โต๊ะ</strong>
+            <strong id="openCountBadge" style="color:#ea580c;">ค้างจ่าย: 0</strong>
           </div>
         </div>
         <div class="queue-groups" id="queueGroupsContainer"></div>
@@ -427,7 +435,7 @@
     <section id="page-stock" class="page">
       <div class="panel-card">
         <div class="section-head">
-          <span>📦 จัดการสต็อกสินค้า (ซิงก์อัตโนมัติทุก 5 วินาที)</span>
+          <span>📦 จัดการสต็อกสินค้า (ซิงก์อัตโนมัติทุก 4 วินาที)</span>
           <button class="pill-btn" style="background:#10b981;color:#fff;border:none;" onclick="syncFromCloud(false)">🔄 ดึงข้อมูลทันที</button>
         </div>
         <div id="stockListContainer"></div>
@@ -465,7 +473,14 @@
         <div class="stat-card"><small>กำไรสุทธิ</small><strong id="profitNet" style="color:#d97706;">0.00 ฿</strong></div>
       </div>
       <div class="panel-card">
-        <h3 style="font-size:14px;margin-bottom:10px;">➕ บันทึกรายจ่าย / ซื้อวัตถุดิบ</h3>
+        <h3 style="font-size:14px;margin-bottom:8px;">➕ บันทึกรายจ่าย / ซื้อวัตถุดิบ</h3>
+        <div class="preset-cats">
+          <button class="preset-cat-btn" onclick="pickExpCat('เนื้อ/หมู')">เนื้อ/หมู</button>
+          <button class="preset-cat-btn" onclick="pickExpCat('กะทิ/เครื่องปรุง')">กะทิ/เครื่องปรุง</button>
+          <button class="preset-cat-btn" onclick="pickExpCat('ไม้เสียบ/ถ่าน')">ไม้เสียบ/ถ่าน</button>
+          <button class="preset-cat-btn" onclick="pickExpCat('เครื่องดื่ม/น้ำแข็ง')">เครื่องดื่ม/น้ำแข็ง</button>
+          <button class="preset-cat-btn" onclick="pickExpCat('ค่าแรง/จิปาถะ')">ค่าแรง/จิปาถะ</button>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr auto;gap:8px;flex-wrap:wrap;">
           <input type="text" id="expCat" placeholder="หมวด (เช่น เนื้อ/หมู, ถ่าน)" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
           <input type="number" id="expAmt" placeholder="จำนวนเงิน (บาท)" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
@@ -502,7 +517,7 @@
         <h3>☁️ เชื่อมต่อ Google Sheets (ซิงก์ Real-time อัตโนมัติ)</h3>
         <button class="modal-close" onclick="closeModal('syncModal')">ปิด</button>
       </div>
-      <p style="font-size:12px;color:#4b5563;margin-bottom:8px;">วางลิงก์ Web App URL (ลงท้ายด้วย <code>/exec</code>) เพื่อซิงก์ยอดขาย สต็อก และรายจ่ายข้ามทุกเครื่องอัตโนมัติทุก 5 วินาที:</p>
+      <p style="font-size:12px;color:#4b5563;margin-bottom:8px;">วางลิงก์ Web App URL (ลงท้ายด้วย <code>/exec</code>) เพื่อซิงก์โต๊ะค้างจ่าย ยอดขาย สต็อก และรายจ่ายข้ามทุกเครื่องอัตโนมัติ:</p>
       <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:9px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:8px;" />
       <div style="display:flex;gap:8px;margin-bottom:12px;">
         <button onclick="saveGasUrl()" style="flex:1;background:#10b981;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">บันทึกและเชื่อมต่อ</button>
@@ -544,10 +559,13 @@
     let expenses = JSON.parse(localStorage.getItem('satay_expenses_v3')) || [];
     let gasUrl = localStorage.getItem('satay_gas_url') || '';
     let autoSyncTimer = null;
+    let slotPushTimer = null;
     let isSyncing = false;
+    let lastLocalSlotEdit = 0;
 
-    let counts = { dine: 6, take: 3, lm: 3, grab: 3 };
-    let slots = {};
+    let savedActive = JSON.parse(localStorage.getItem('satay_active_slots_v1')) || {};
+    let counts = savedActive.counts || { dine: 6, take: 3, lm: 3, grab: 3 };
+    let slots = savedActive.slots || {};
     let activeKey = 'dine-1';
 
     function initSlots() {
@@ -574,6 +592,17 @@
       localStorage.setItem('satay_menus_v4', JSON.stringify(menus));
       localStorage.setItem('satay_sales_v3', JSON.stringify(sales));
       localStorage.setItem('satay_expenses_v3', JSON.stringify(expenses));
+      localStorage.setItem('satay_active_slots_v1', JSON.stringify({ counts, slots }));
+    }
+
+    function scheduleSlotSync() {
+      lastLocalSlotEdit = Date.now();
+      saveLocal();
+      if (!gasUrl) return;
+      if (slotPushTimer) clearTimeout(slotPushTimer);
+      slotPushTimer = setTimeout(() => {
+        pushToCloud('syncSlots', { counts, slots });
+      }, 600);
     }
 
     // --- CLOCK ---
@@ -602,6 +631,7 @@
       counts[type]++;
       initSlots();
       renderQueues();
+      scheduleSlotSync();
     }
 
     function selectSlot(key) {
@@ -635,8 +665,15 @@
         { type: 'grab', title: '🟩 Grab', addable: true }
       ];
 
+      let seatedDineCount = 0;
       let openCount = 0;
-      Object.values(slots).forEach(s => { if (s.status === 'open') openCount++; });
+      Object.values(slots).forEach(s => {
+        if (s.status === 'open') {
+          openCount++;
+          if (s.type === 'dine') seatedDineCount++;
+        }
+      });
+      document.getElementById('seatedCountBadge').textContent = `นั่งอยู่: ${seatedDineCount} โต๊ะ`;
       document.getElementById('openCountBadge').textContent = `ค้างจ่าย: ${openCount}`;
 
       container.innerHTML = defs.map(d => {
@@ -712,6 +749,7 @@
       }
       renderQueues();
       renderBill();
+      scheduleSlotSync();
     }
 
     // --- BILL PANEL ---
@@ -740,6 +778,7 @@
       } else {
         listEl.innerHTML = entries.map(([id, qty]) => {
           const m = menus.find(x => x.id === id);
+          if (!m) return '';
           totalQty += qty;
           const unitP = deliv ? m.deliveryPrice : m.price;
           return `
@@ -768,6 +807,7 @@
     function setPayment(method) {
       slots[activeKey].payment = method;
       renderBill();
+      scheduleSlotSync();
     }
 
     function updateSlotMeta() {
@@ -778,6 +818,7 @@
         slot.manualTotal = document.getElementById('manualTotalInput').value;
       }
       renderQueues();
+      scheduleSlotSync();
     }
 
     function markAsOpenTab() {
@@ -785,6 +826,7 @@
       if (Object.keys(slot.items).length === 0) return alert('กรุณาเลือกเมนูอาหารก่อนพักบิลครับ');
       slot.status = 'open';
       renderQueues();
+      scheduleSlotSync();
       alert(`พักบิล ${slot.label} เรียบร้อย (สถานะสีแดงค้างจ่าย)`);
     }
 
@@ -797,6 +839,7 @@
       slot.manualTotal = '';
       renderQueues();
       renderBill();
+      scheduleSlotSync();
     }
 
     function closeAndPayBill() {
@@ -810,7 +853,6 @@
         return alert('กรุณากรอกยอดเงินที่ได้รับจริงจาก LINE MAN / Grab ก่อนปิดบิลครับ');
       }
 
-      // Deduct stock
       const itemSummary = [];
       entries.forEach(([id, qty]) => {
         const m = menus.find(x => x.id === id);
@@ -832,15 +874,19 @@
       };
 
       sales.unshift(saleRecord);
-      saveLocal();
-      pushToCloud('addSale', saleRecord);
-      pushToCloud('updateStock', { menus });
 
       slot.items = {};
       slot.note = '';
       slot.orderNo = '';
       slot.manualTotal = '';
       slot.status = 'paid';
+      lastLocalSlotEdit = Date.now();
+      saveLocal();
+
+      pushToCloud('addSale', saleRecord);
+      pushToCloud('updateStock', { menus });
+      pushToCloud('syncSlots', { counts, slots });
+
       renderQueues();
       renderMenus();
       renderBill();
@@ -849,6 +895,7 @@
         if (slot.status === 'paid') {
           slot.status = 'empty';
           renderQueues();
+          scheduleSlotSync();
         }
       }, 4000);
     }
@@ -892,8 +939,13 @@
 
     // --- SALES & EXPENSES ---
     function renderSales() {
-      const today = new Date().toISOString().slice(0, 10);
-      const todaySales = sales.filter(s => s.date === today);
+      const now = new Date();
+      const adToday = now.toISOString().slice(0, 10);
+      const beToday = `${now.getFullYear() + 543}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const todaySales = sales.filter(s => {
+        const d = String(s.date || '');
+        return d.startsWith(adToday) || d.startsWith(beToday);
+      });
       const todaySum = todaySales.reduce((a, b) => a + Number(b.total), 0);
       const allSum = sales.reduce((a, b) => a + Number(b.total), 0);
 
@@ -918,6 +970,11 @@
       sales.splice(idx, 1);
       saveLocal();
       renderSales();
+    }
+
+    function pickExpCat(catName) {
+      document.getElementById('expCat').value = catName;
+      document.getElementById('expAmt').focus();
     }
 
     function addExpense() {
@@ -1025,6 +1082,8 @@
         .then(r => r.json())
         .then(data => {
           let changed = false;
+          let slotsChanged = false;
+
           if (data.sales && JSON.stringify(data.sales) !== JSON.stringify(sales)) {
             sales = data.sales;
             changed = true;
@@ -1042,9 +1101,25 @@
               }
             });
           }
+          if (data.activeState && data.activeState.slots && (Date.now() - lastLocalSlotEdit > 3500)) {
+            const incomingStr = JSON.stringify({ counts: data.activeState.counts, slots: data.activeState.slots });
+            const currentStr = JSON.stringify({ counts, slots });
+            if (incomingStr !== currentStr) {
+              counts = data.activeState.counts || counts;
+              slots = data.activeState.slots;
+              initSlots();
+              slotsChanged = true;
+              changed = true;
+            }
+          }
+
           if (changed || !isSilent) {
             saveLocal();
             renderMenus();
+            if (slotsChanged || !isSilent) {
+              renderQueues();
+              renderBill();
+            }
             if (document.getElementById('page-stock').classList.contains('active')) renderStock();
             if (document.getElementById('page-sales').classList.contains('active')) renderSales();
             if (document.getElementById('page-expense').classList.contains('active')) renderExpenses();
@@ -1064,7 +1139,7 @@
         if (!isTyping && !hasOpenModal) {
           syncFromCloud(true);
         }
-      }, 5000);
+      }, 4000);
     }
 
     function copyGasScript() {
@@ -1082,10 +1157,19 @@
       return obj;
     });
   };
+  let activeState = null;
+  const stSh = ss.getSheetByName('ActiveTables');
+  if (stSh && stSh.getLastRow() >= 1) {
+    const raw = stSh.getRange(1, 1).getValue();
+    if (raw) {
+      try { activeState = JSON.parse(raw); } catch (e) {}
+    }
+  }
   return ContentService.createTextOutput(JSON.stringify({
     sales: getRows('Sales').reverse(),
     expenses: getRows('Expenses').reverse(),
-    stock: getRows('Stock')
+    stock: getRows('Stock'),
+    activeState: activeState
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -1112,6 +1196,11 @@ function doPost(e) {
     sh.clearContents();
     sh.appendRow(['id','name','stock']);
     body.payload.menus.forEach(m => sh.appendRow([m.id, m.name, m.stock]));
+  }
+  if (body.action === 'syncSlots') {
+    let sh = ss.getSheetByName('ActiveTables');
+    if (!sh) sh = ss.insertSheet('ActiveTables');
+    sh.getRange(1, 1).setValue(JSON.stringify(body.payload));
   }
   return ContentService.createTextOutput(JSON.stringify({ status: 'ok' })).setMimeType(ContentService.MimeType.JSON);
 }`;
