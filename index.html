@@ -940,14 +940,30 @@
     // --- SALES & EXPENSES ---
     function renderSales() {
       const now = new Date();
-      const adToday = now.toISOString().slice(0, 10);
-      const beToday = `${now.getFullYear() + 543}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const yAd = now.getFullYear();
+      const yBe = yAd + 543;
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const mNoZero = String(now.getMonth() + 1);
+      const dNoZero = String(now.getDate());
+
+      const patterns = [
+        `${yAd}-${m}-${d}`,
+        `${yBe}-${m}-${d}`,
+        `${d}/${m}/${yBe}`,
+        `${d}/${m}/${yAd}`,
+        `${dNoZero}/${mNoZero}/${yBe}`,
+        `${dNoZero}/${mNoZero}/${yAd}`
+      ];
+
       const todaySales = sales.filter(s => {
-        const d = String(s.date || '');
-        return d.startsWith(adToday) || d.startsWith(beToday);
+        const rawDate = String(s.date || '').trim();
+        const rawTs = String(s.timestamp || '').trim();
+        return patterns.some(p => rawDate.startsWith(p) || rawDate.includes(p) || rawTs.startsWith(p) || rawTs.includes(p));
       });
-      const todaySum = todaySales.reduce((a, b) => a + Number(b.total), 0);
-      const allSum = sales.reduce((a, b) => a + Number(b.total), 0);
+
+      const todaySum = todaySales.reduce((a, b) => a + Number(b.total || 0), 0);
+      const allSum = sales.reduce((a, b) => a + Number(b.total || 0), 0);
 
       document.getElementById('statTodaySales').textContent = `${todaySum.toFixed(2)} ฿`;
       document.getElementById('statTodayBills').textContent = `${todaySales.length} บิล`;
@@ -959,7 +975,7 @@
           <td><strong>${s.slot}</strong></td>
           <td>${s.items}</td>
           <td>${s.payment}</td>
-          <td style="color:#ea580c;font-weight:700;">${Number(s.total).toFixed(2)}</td>
+          <td style="color:#ea580c;font-weight:700;">${Number(s.total || 0).toFixed(2)}</td>
           <td><button onclick="deleteSale(${idx})" style="background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;">ลบ</button></td>
         </tr>
       `).join('');
