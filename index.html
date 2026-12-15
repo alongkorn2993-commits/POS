@@ -79,6 +79,121 @@
     .page { display: none; }
     .page.active { display: block; }
 
+    /* Priority Order Queue Strip */
+    .kds-strip {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
+    }
+    .kds-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .kds-head h2 { font-size: 13px; font-weight: 700; color: #92400e; }
+    .kds-hint { font-size: 11px; color: #78350f; }
+    .kds-cards {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .kds-card {
+      min-width: 265px;
+      max-width: 300px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1.5px solid #fca5a5;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .kds-card.addon-batch {
+      border-style: dashed;
+      border-color: #ea580c;
+    }
+    .kds-card.urgent {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .kds-card.all-served {
+      border-style: solid;
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    .kds-card.selected-kds {
+      outline: 2.5px solid #18181b;
+    }
+    .kds-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .kds-badge-wrap { display: flex; align-items: center; gap: 4px; }
+    .kds-badge {
+      background: #18181b; color: #fbbf24; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .kds-addon-tag {
+      background: #ffedd5; color: #c2410c; border: 1px solid #fdba74;
+      font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    }
+    .kds-table { font-size: 13px; font-weight: 700; color: #111827; }
+    .kds-wait { font-size: 10px; font-weight: 700; color: #b91c1c; }
+    .kds-card.all-served .kds-wait { color: #047857; }
+    .kds-other-items {
+      font-size: 11px; color: #4b5563; line-height: 1.35;
+      background: #f9fafb; padding: 4px 6px; border-radius: 6px;
+    }
+    .kds-note {
+      font-size: 10px; color: #b45309; background: #fef3c7;
+      padding: 2px 6px; border-radius: 6px; font-weight: 600;
+    }
+
+    /* Per-item serve rows for beef, pork, bread */
+    .serve-track-list {
+      display: flex; flex-direction: column; gap: 5px;
+      border-top: 1px dashed #e5e7eb; padding-top: 6px;
+    }
+    .serve-item-row {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+      padding: 5px 6px;
+    }
+    .serve-item-row.is-done {
+      background: #ecfdf5; border-color: #a7f3d0;
+    }
+    .serve-item-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; color: #1f2937; margin-bottom: 4px;
+    }
+    .serve-item-status {
+      font-size: 10px; color: #b45309;
+    }
+    .serve-item-row.is-done .serve-item-status {
+      color: #047857;
+    }
+    .serve-item-btns {
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    .srv-step-btn {
+      border: 1px solid #d1d5db; background: #ffffff; color: #1f2937;
+      border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .srv-step-btn.hi {
+      background: #fef3c7; border-color: #f59e0b; color: #92400e;
+    }
+    .srv-step-btn.done {
+      background: #10b981; border-color: #10b981; color: #fff;
+    }
+    .srv-step-btn.rst {
+      background: #f3f4f6; color: #6b7280;
+    }
+
     /* Table & Queue Bar */
     .queue-box {
       background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px;
@@ -343,6 +458,15 @@
   <main class="container">
     <!-- PAGE 1: POS -->
     <section id="page-pos" class="page active">
+      <!-- Priority Order Queue Strip -->
+      <div class="kds-strip" id="kdsStrip" style="display:none;">
+        <div class="kds-head">
+          <h2>🔥 ลำดับคิวออเดอร์ (แยกเช็กเสิร์ฟ เนื้อสะเต๊ะ / หมูสะเต๊ะ / ขนมปังปิ้ง • สั่งเพิ่มต่อท้าย)</h2>
+          <span class="kds-hint" id="kdsSummaryText">กำลังรอเสิร์ฟ 0 คิว</span>
+        </div>
+        <div class="kds-cards" id="kdsCardsContainer"></div>
+      </div>
+
       <!-- Table & Queue Selector -->
       <div class="queue-box">
         <div class="queue-header">
@@ -543,6 +667,9 @@
       { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 85, steps: [1, 2, 3], stock: 24 }
     ];
 
+    // Only these 3 items have individual "served" tracking on queue cards
+    const SERVE_TRACKED_IDS = ['beef', 'pork', 'bread'];
+
     // --- STATE ---
     let storedMenus = JSON.parse(localStorage.getItem('satay_menus_v4')) || JSON.parse(localStorage.getItem('satay_menus_v3'));
     let menus = [];
@@ -563,10 +690,136 @@
     let isSyncing = false;
     let lastLocalSlotEdit = 0;
 
-    let savedActive = JSON.parse(localStorage.getItem('satay_active_slots_v1')) || {};
+    let savedActive = JSON.parse(localStorage.getItem('satay_active_slots_v2')) || JSON.parse(localStorage.getItem('satay_active_slots_v1')) || {};
     let counts = savedActive.counts || { dine: 6, take: 3, lm: 3, grab: 3 };
     let slots = savedActive.slots || {};
+    let orderBatches = Array.isArray(savedActive.orderBatches) ? savedActive.orderBatches : [];
     let activeKey = 'dine-1';
+
+    function sumItemsMap(mapObj) {
+      return Object.values(mapObj || {}).reduce((a, b) => a + Number(b || 0), 0);
+    }
+
+    function normalizeServedByItem(batch) {
+      if (!batch.servedByItem || typeof batch.servedByItem !== 'object') {
+        batch.servedByItem = { beef: 0, pork: 0, bread: 0 };
+      }
+      SERVE_TRACKED_IDS.forEach(id => {
+        const ordered = Number((batch.items && batch.items[id]) || 0);
+        const curServed = Number(batch.servedByItem[id] || 0);
+        batch.servedByItem[id] = Math.min(ordered, Math.max(0, curServed));
+      });
+    }
+
+    function isBatchFullyServed(batch) {
+      normalizeServedByItem(batch);
+      return SERVE_TRACKED_IDS.every(id => {
+        const ordered = Number((batch.items && batch.items[id]) || 0);
+        const served = Number(batch.servedByItem[id] || 0);
+        return served >= ordered;
+      });
+    }
+
+    function formatOtherItemsMap(mapObj) {
+      return Object.entries(mapObj || {})
+        .filter(([id, q]) => !SERVE_TRACKED_IDS.includes(id) && Number(q || 0) > 0)
+        .map(([id, q]) => {
+          const m = menus.find(x => x.id === id);
+          return m ? `${m.name} x${q}` : '';
+        })
+        .filter(Boolean)
+        .join(', ');
+    }
+
+    function ensureSlotBatches(slot) {
+      const totalQty = sumItemsMap(slot.items);
+      let slotBatches = orderBatches.filter(b => b.slotKey === slot.key).sort((a, b) => a.createdAt - b.createdAt);
+
+      if (slot.status !== 'open' || totalQty === 0) {
+        orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
+        return;
+      }
+
+      if (slotBatches.length === 0) {
+        const newB = {
+          id: `${slot.key}-b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          slotKey: slot.key,
+          isAddon: false,
+          items: { ...slot.items },
+          servedByItem: { beef: 0, pork: 0, bread: 0 },
+          createdAt: slot.orderedAt || Date.now()
+        };
+        normalizeServedByItem(newB);
+        orderBatches.push(newB);
+        return;
+      }
+
+      const trackedMap = {};
+      slotBatches.forEach(b => {
+        Object.entries(b.items || {}).forEach(([id, q]) => {
+          trackedMap[id] = (trackedMap[id] || 0) + Number(q || 0);
+        });
+      });
+
+      const addedMap = {};
+      Object.entries(slot.items || {}).forEach(([id, q]) => {
+        const diff = Number(q || 0) - Number(trackedMap[id] || 0);
+        if (diff > 0) addedMap[id] = diff;
+      });
+
+      if (sumItemsMap(addedMap) > 0) {
+        const allOpenBatches = orderBatches
+          .filter(b => slots[b.slotKey] && slots[b.slotKey].status === 'open' && sumItemsMap(b.items) > 0)
+          .sort((a, b) => a.createdAt - b.createdAt);
+        const latestGlobalBatch = allOpenBatches[allOpenBatches.length - 1];
+
+        if (latestGlobalBatch && latestGlobalBatch.slotKey === slot.key) {
+          Object.entries(addedMap).forEach(([id, q]) => {
+            latestGlobalBatch.items[id] = (latestGlobalBatch.items[id] || 0) + q;
+          });
+          normalizeServedByItem(latestGlobalBatch);
+        } else {
+          const addonB = {
+            id: `${slot.key}-b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            slotKey: slot.key,
+            isAddon: true,
+            items: addedMap,
+            servedByItem: { beef: 0, pork: 0, bread: 0 },
+            createdAt: Date.now()
+          };
+          normalizeServedByItem(addonB);
+          orderBatches.push(addonB);
+        }
+      }
+
+      // Reconcile if items were reduced/removed from the bill (deduct from newest batch first)
+      slotBatches = orderBatches.filter(b => b.slotKey === slot.key).sort((a, b) => b.createdAt - a.createdAt);
+      const remainingTarget = { ...slot.items };
+      for (const b of slotBatches) {
+        const nextB = {};
+        Object.entries(b.items || {}).forEach(([id, q]) => {
+          const avail = Math.max(0, Number(remainingTarget[id] || 0));
+          const keep = Math.min(Number(q || 0), avail);
+          if (keep > 0) {
+            nextB[id] = keep;
+            remainingTarget[id] = avail - keep;
+          }
+        });
+        b.items = nextB;
+        if (sumItemsMap(b.items) === 0) {
+          orderBatches = orderBatches.filter(x => x.id !== b.id);
+        } else {
+          normalizeServedByItem(b);
+        }
+      }
+    }
+
+    function reconcileAllBatches() {
+      Object.values(slots).forEach(s => ensureSlotBatches(s));
+      const validKeys = new Set(Object.keys(slots));
+      orderBatches = orderBatches.filter(b => validKeys.has(b.slotKey) && sumItemsMap(b.items) > 0);
+      orderBatches.forEach(b => normalizeServedByItem(b));
+    }
 
     function initSlots() {
       const groups = [
@@ -581,36 +834,44 @@
           if (!slots[k]) {
             slots[k] = {
               key: k, type: g.type, label: `${g.prefix}${i}`,
-              items: {}, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: ''
+              items: {}, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '',
+              orderedAt: null
             };
+          } else {
+            if (slots[k].orderedAt === undefined) slots[k].orderedAt = null;
           }
         }
       });
+      reconcileAllBatches();
     }
 
     function saveLocal() {
       localStorage.setItem('satay_menus_v4', JSON.stringify(menus));
       localStorage.setItem('satay_sales_v3', JSON.stringify(sales));
       localStorage.setItem('satay_expenses_v3', JSON.stringify(expenses));
-      localStorage.setItem('satay_active_slots_v1', JSON.stringify({ counts, slots }));
+      localStorage.setItem('satay_active_slots_v2', JSON.stringify({ counts, slots, orderBatches }));
     }
 
     function scheduleSlotSync() {
+      reconcileAllBatches();
       lastLocalSlotEdit = Date.now();
       saveLocal();
       if (!gasUrl) return;
       if (slotPushTimer) clearTimeout(slotPushTimer);
       slotPushTimer = setTimeout(() => {
-        pushToCloud('syncSlots', { counts, slots });
+        pushToCloud('syncSlots', { counts, slots, orderBatches });
       }, 600);
     }
 
-    // --- CLOCK ---
+    // --- CLOCK & KDS TIMER ---
     function updateClock() {
       const now = new Date();
       document.getElementById('clockText').textContent = now.toLocaleString('th-TH', {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
       });
+      if (document.getElementById('page-pos').classList.contains('active')) {
+        renderOrderQueueStrip();
+      }
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -621,9 +882,120 @@
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       document.getElementById('page-' + pageId).classList.add('active');
       btn.classList.add('active');
+      if (pageId === 'pos') renderOrderQueueStrip();
       if (pageId === 'stock') renderStock();
       if (pageId === 'sales') renderSales();
       if (pageId === 'expense') renderExpenses();
+    }
+
+    // --- PER-ITEM SERVE TRACKING (BEEF / PORK / BREAD) ---
+    function serveBatchItemBy(batchId, itemId, deltaQty, event) {
+      event.stopPropagation();
+      if (!SERVE_TRACKED_IDS.includes(itemId)) return;
+      const b = orderBatches.find(x => x.id === batchId);
+      if (!b) return;
+      normalizeServedByItem(b);
+      const ordered = Number((b.items && b.items[itemId]) || 0);
+      if (ordered <= 0) return;
+
+      if (deltaQty === 'all') {
+        b.servedByItem[itemId] = ordered;
+      } else if (deltaQty === 'reset') {
+        b.servedByItem[itemId] = 0;
+      } else {
+        b.servedByItem[itemId] = Math.min(ordered, Math.max(0, Number(b.servedByItem[itemId] || 0) + Number(deltaQty)));
+      }
+
+      renderOrderQueueStrip();
+      scheduleSlotSync();
+    }
+
+    function renderOrderQueueStrip() {
+      reconcileAllBatches();
+      const strip = document.getElementById('kdsStrip');
+      const container = document.getElementById('kdsCardsContainer');
+      const summaryEl = document.getElementById('kdsSummaryText');
+
+      const sortedBatches = orderBatches
+        .filter(b => {
+          const s = slots[b.slotKey];
+          return s && s.status === 'open' && sumItemsMap(b.items) > 0;
+        })
+        .sort((a, b) => a.createdAt - b.createdAt);
+
+      if (sortedBatches.length === 0) {
+        strip.style.display = 'none';
+        return;
+      }
+
+      strip.style.display = 'block';
+      const unservedBatches = sortedBatches.filter(b => !isBatchFullyServed(b)).length;
+      summaryEl.textContent = `กำลังรอเสิร์ฟ ${unservedBatches} คิว จากทั้งหมด ${sortedBatches.length} คิว`;
+
+      const nowMs = Date.now();
+      container.innerHTML = sortedBatches.map((b, idx) => {
+        const s = slots[b.slotKey];
+        normalizeServedByItem(b);
+        const allServed = isBatchFullyServed(b);
+        const minsAgo = b.createdAt ? Math.max(0, Math.floor((nowMs - b.createdAt) / 60000)) : 0;
+        const isUrgent = !allServed && minsAgo >= 10;
+
+        const cardClasses = [
+          'kds-card',
+          b.isAddon ? 'addon-batch' : '',
+          isUrgent ? 'urgent' : '',
+          allServed ? 'all-served' : '',
+          s.key === activeKey ? 'selected-kds' : ''
+        ].filter(Boolean).join(' ');
+
+        const titleLabel = s.orderNo ? `${s.label} (#${s.orderNo})` : s.label;
+
+        const trackedRowsHtml = SERVE_TRACKED_IDS.map(itemId => {
+          const ordered = Number((b.items && b.items[itemId]) || 0);
+          if (ordered <= 0) return '';
+          const m = menus.find(x => x.id === itemId);
+          const served = Math.min(ordered, Number((b.servedByItem && b.servedByItem[itemId]) || 0));
+          const rem = Math.max(0, ordered - served);
+          const itemDone = served >= ordered;
+
+          return `
+            <div class="serve-item-row ${itemDone ? 'is-done' : ''}">
+              <div class="serve-item-head">
+                <span>${m.name}</span>
+                <span class="serve-item-status">${itemDone ? `เสิร์ฟครบ ${ordered}/${ordered} ${m.unit} ✓` : `เสิร์ฟแล้ว ${served}/${ordered} (เหลือ ${rem})`}</span>
+              </div>
+              <div class="serve-item-btns">
+                ${!itemDone ? `
+                  <button class="srv-step-btn hi" onclick="serveBatchItemBy('${b.id}', '${itemId}', 10, event)">+10</button>
+                  <button class="srv-step-btn hi" onclick="serveBatchItemBy('${b.id}', '${itemId}', 15, event)">+15</button>
+                  <button class="srv-step-btn" onclick="serveBatchItemBy('${b.id}', '${itemId}', 1, event)">+1</button>
+                  <button class="srv-step-btn done" onclick="serveBatchItemBy('${b.id}', '${itemId}', 'all', event)">ครบ</button>
+                ` : `
+                  <button class="srv-step-btn rst" onclick="serveBatchItemBy('${b.id}', '${itemId}', 'reset', event)">ยกเลิกเช็ก</button>
+                `}
+              </div>
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        const otherText = formatOtherItemsMap(b.items);
+
+        return `
+          <div class="${cardClasses}" onclick="selectSlot('${s.key}')">
+            <div class="kds-top">
+              <div class="kds-badge-wrap">
+                <span class="kds-badge">คิว #${idx + 1}</span>
+                ${b.isAddon ? '<span class="kds-addon-tag">+ สั่งเพิ่ม</span>' : ''}
+              </div>
+              <span class="kds-wait">${allServed ? 'เสิร์ฟครบแล้ว ✓' : `รอ ${minsAgo} นาที`}</span>
+            </div>
+            <div class="kds-table">${titleLabel}</div>
+            ${trackedRowsHtml ? `<div class="serve-track-list">${trackedRowsHtml}</div>` : ''}
+            ${otherText ? `<div class="kds-other-items">อื่นๆ: ${otherText}</div>` : ''}
+            ${s.note ? `<div class="kds-note">โน้ต: ${s.note}</div>` : ''}
+          </div>
+        `;
+      }).join('');
     }
 
     // --- QUEUE / TABLE RENDER ---
@@ -631,12 +1003,14 @@
       counts[type]++;
       initSlots();
       renderQueues();
+      renderOrderQueueStrip();
       scheduleSlotSync();
     }
 
     function selectSlot(key) {
       activeKey = key;
       renderQueues();
+      renderOrderQueueStrip();
       renderMenus();
       renderBill();
     }
@@ -742,12 +1116,18 @@
       if (next === 0) delete slot.items[menuId];
       else slot.items[menuId] = next;
 
-      if (Object.keys(slot.items).length > 0 && slot.status === 'empty') {
-        slot.status = 'open';
-      } else if (Object.keys(slot.items).length === 0) {
+      const totQty = sumItemsMap(slot.items);
+      if (totQty > 0) {
+        if (slot.status === 'empty') slot.status = 'open';
+        if (!slot.orderedAt) slot.orderedAt = Date.now();
+      } else {
         slot.status = 'empty';
+        slot.orderedAt = null;
       }
+
+      reconcileAllBatches();
       renderQueues();
+      renderOrderQueueStrip();
       renderBill();
       scheduleSlotSync();
     }
@@ -818,6 +1198,7 @@
         slot.manualTotal = document.getElementById('manualTotalInput').value;
       }
       renderQueues();
+      renderOrderQueueStrip();
       scheduleSlotSync();
     }
 
@@ -825,7 +1206,10 @@
       const slot = slots[activeKey];
       if (Object.keys(slot.items).length === 0) return alert('กรุณาเลือกเมนูอาหารก่อนพักบิลครับ');
       slot.status = 'open';
+      if (!slot.orderedAt) slot.orderedAt = Date.now();
+      reconcileAllBatches();
       renderQueues();
+      renderOrderQueueStrip();
       scheduleSlotSync();
       alert(`พักบิล ${slot.label} เรียบร้อย (สถานะสีแดงค้างจ่าย)`);
     }
@@ -837,7 +1221,10 @@
       slot.note = '';
       slot.orderNo = '';
       slot.manualTotal = '';
+      slot.orderedAt = null;
+      orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
       renderQueues();
+      renderOrderQueueStrip();
       renderBill();
       scheduleSlotSync();
     }
@@ -879,15 +1266,18 @@
       slot.note = '';
       slot.orderNo = '';
       slot.manualTotal = '';
+      slot.orderedAt = null;
       slot.status = 'paid';
+      orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
       lastLocalSlotEdit = Date.now();
       saveLocal();
 
       pushToCloud('addSale', saleRecord);
       pushToCloud('updateStock', { menus });
-      pushToCloud('syncSlots', { counts, slots });
+      pushToCloud('syncSlots', { counts, slots, orderBatches });
 
       renderQueues();
+      renderOrderQueueStrip();
       renderMenus();
       renderBill();
 
@@ -1118,11 +1508,16 @@
             });
           }
           if (data.activeState && data.activeState.slots && (Date.now() - lastLocalSlotEdit > 3500)) {
-            const incomingStr = JSON.stringify({ counts: data.activeState.counts, slots: data.activeState.slots });
-            const currentStr = JSON.stringify({ counts, slots });
+            const incomingStr = JSON.stringify({
+              counts: data.activeState.counts,
+              slots: data.activeState.slots,
+              orderBatches: data.activeState.orderBatches || []
+            });
+            const currentStr = JSON.stringify({ counts, slots, orderBatches });
             if (incomingStr !== currentStr) {
               counts = data.activeState.counts || counts;
               slots = data.activeState.slots;
+              orderBatches = Array.isArray(data.activeState.orderBatches) ? data.activeState.orderBatches : [];
               initSlots();
               slotsChanged = true;
               changed = true;
@@ -1134,7 +1529,10 @@
             renderMenus();
             if (slotsChanged || !isSilent) {
               renderQueues();
+              renderOrderQueueStrip();
               renderBill();
+            } else if (document.getElementById('page-pos').classList.contains('active')) {
+              renderOrderQueueStrip();
             }
             if (document.getElementById('page-stock').classList.contains('active')) renderStock();
             if (document.getElementById('page-sales').classList.contains('active')) renderSales();
@@ -1227,6 +1625,7 @@ function doPost(e) {
     initSlots();
     updateSyncBadge();
     renderQueues();
+    renderOrderQueueStrip();
     renderMenus();
     renderBill();
     if (gasUrl) {
