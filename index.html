@@ -52,8 +52,8 @@
     .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pill-btn {
       background: var(--dark-soft); color: #e5e7eb; border: 1px solid #3f3f46;
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; font-weight: 600;
     }
     .pill-btn.connected { border-color: #10b981; color: #6ee7b7; }
     .live-dot {
@@ -69,7 +69,7 @@
       display: flex; background: var(--dark-soft); padding: 4px; border-radius: 12px; gap: 4px;
     }
     .nav-tab {
-      border: none; background: transparent; color: #d1d5db; padding: 6px 12px;
+      border: none; background: transparent; color: #d1d5db; padding: 7px 13px;
       border-radius: 9px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
     }
     .nav-tab.active { background: var(--orange); color: #111827; font-weight: 700; }
@@ -79,39 +79,39 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    /* Priority Order Queue Strip */
+    /* Priority Order Queue Strip (Bigger & Easier to Tap) */
     .kds-strip {
       background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.14);
     }
     .kds-head {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
     }
-    .kds-head h2 { font-size: 13px; font-weight: 700; color: #92400e; }
-    .kds-hint { font-size: 11px; color: #78350f; }
+    .kds-head h2 { font-size: 16px; font-weight: 700; color: #92400e; }
+    .kds-hint { font-size: 14px; font-weight: 700; color: #78350f; }
     .kds-cards {
       display: flex;
-      gap: 8px;
+      gap: 12px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
     }
     .kds-card {
-      min-width: 265px;
-      max-width: 300px;
+      min-width: 320px;
+      max-width: 360px;
       flex-shrink: 0;
       background: #ffffff;
-      border: 1.5px solid #fca5a5;
-      border-radius: 12px;
-      padding: 8px 10px;
+      border: 2px solid #fca5a5;
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 9px;
       cursor: pointer;
       transition: transform 0.12s;
     }
@@ -129,69 +129,71 @@
       background: #ecfdf5;
     }
     .kds-card.selected-kds {
-      outline: 2.5px solid #18181b;
+      outline: 3px solid #18181b;
     }
     .kds-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .kds-badge-wrap { display: flex; align-items: center; gap: 4px; }
+    .kds-badge-wrap { display: flex; align-items: center; gap: 6px; }
     .kds-badge {
-      background: #18181b; color: #fbbf24; font-size: 10px; font-weight: 700;
-      padding: 2px 7px; border-radius: 999px;
+      background: #18181b; color: #fbbf24; font-size: 13px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
     }
     .kds-addon-tag {
       background: #ffedd5; color: #c2410c; border: 1px solid #fdba74;
-      font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     }
-    .kds-table { font-size: 13px; font-weight: 700; color: #111827; }
-    .kds-wait { font-size: 10px; font-weight: 700; color: #b91c1c; }
+    .kds-table { font-size: 19px; font-weight: 700; color: #111827; line-height: 1.25; }
+    .kds-wait { font-size: 13px; font-weight: 700; color: #b91c1c; }
     .kds-card.all-served .kds-wait { color: #047857; }
     .kds-other-items {
-      font-size: 11px; color: #4b5563; line-height: 1.35;
-      background: #f9fafb; padding: 4px 6px; border-radius: 6px;
+      font-size: 13px; color: #374151; line-height: 1.4;
+      background: #f9fafb; padding: 6px 8px; border-radius: 8px; font-weight: 500;
     }
     .kds-note {
-      font-size: 10px; color: #b45309; background: #fef3c7;
-      padding: 2px 6px; border-radius: 6px; font-weight: 600;
+      font-size: 13px; color: #b45309; background: #fef3c7;
+      padding: 4px 8px; border-radius: 8px; font-weight: 700;
     }
 
-    /* Per-item serve rows for beef, pork, bread */
+    /* Per-item serve rows for beef, pork, bread (Bigger & Easier) */
     .serve-track-list {
-      display: flex; flex-direction: column; gap: 5px;
-      border-top: 1px dashed #e5e7eb; padding-top: 6px;
+      display: flex; flex-direction: column; gap: 8px;
+      border-top: 1px dashed #d1d5db; padding-top: 8px;
     }
     .serve-item-row {
-      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
-      padding: 5px 6px;
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px;
+      padding: 8px 10px;
     }
     .serve-item-row.is-done {
-      background: #ecfdf5; border-color: #a7f3d0;
+      background: #ecfdf5; border-color: #10b981;
     }
     .serve-item-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 11px; font-weight: 700; color: #1f2937; margin-bottom: 4px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 15px; font-weight: 700; color: #1f2937; margin-bottom: 7px;
+      flex-wrap: wrap;
     }
     .serve-item-status {
-      font-size: 10px; color: #b45309;
+      font-size: 13px; font-weight: 700; color: #b45309;
     }
     .serve-item-row.is-done .serve-item-status {
       color: #047857;
     }
     .serve-item-btns {
-      display: flex; flex-wrap: wrap; gap: 4px;
+      display: flex; flex-wrap: wrap; gap: 6px;
     }
     .srv-step-btn {
-      border: 1px solid #d1d5db; background: #ffffff; color: #1f2937;
-      border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+      border: 1.5px solid #9ca3af; background: #ffffff; color: #111827;
+      border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
+    .srv-step-btn:active { transform: scale(0.96); }
     .srv-step-btn.hi {
       background: #fef3c7; border-color: #f59e0b; color: #92400e;
     }
     .srv-step-btn.done {
-      background: #10b981; border-color: #10b981; color: #fff;
+      background: #10b981; border-color: #059669; color: #fff;
     }
     .srv-step-btn.rst {
-      background: #f3f4f6; color: #6b7280;
+      background: #f3f4f6; color: #4b5563; border-color: #d1d5db;
     }
 
     /* Table & Queue Bar */
@@ -276,11 +278,11 @@
     }
     .section-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; font-size: 14px; font-weight: 700;
+      margin-bottom: 12px; font-size: 17px; font-weight: 700; gap: 8px; flex-wrap: wrap;
     }
     .rate-badge {
-      font-size: 11px; padding: 3px 10px; border-radius: 999px;
-      background: #fef3c7; color: #b45309; font-weight: 600;
+      font-size: 12px; padding: 4px 11px; border-radius: 999px;
+      background: #fef3c7; color: #b45309; font-weight: 700;
     }
     .rate-badge.delivery { background: #d1fae5; color: #065f46; }
 
@@ -379,8 +381,8 @@
 
     /* Other Pages (Stock / Summary / Expenses) */
     .panel-card {
-      background: var(--card); border-radius: 14px; padding: 14px;
-      border: 1px solid var(--border); margin-bottom: 12px;
+      background: var(--card); border-radius: 14px; padding: 16px;
+      border: 1px solid var(--border); margin-bottom: 14px;
     }
     .stock-row {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -395,23 +397,87 @@
       width: 65px; padding: 5px; border-radius: 7px; border: 1px solid #d1d5db; font-size: 12px;
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
     .stat-card {
-      background: var(--card); border-radius: 12px; padding: 12px; border: 1px solid var(--border);
+      background: var(--card); border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border);
     }
-    .stat-card small { font-size: 11px; color: var(--muted); }
-    .stat-card strong { display: block; font-size: 18px; margin-top: 4px; }
+    .stat-card small { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .stat-card strong { display: block; font-size: 24px; margin-top: 4px; }
 
-    .preset-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .day-title-text { font-size: 16px; font-weight: 700; color: #111827; }
+    .day-bills-text { font-size: 15px; font-weight: 600; color: #374151; }
+    .day-total-text { font-size: 17px; font-weight: 700; color: #ea580c; }
+    .day-exp-text { font-size: 17px; font-weight: 700; color: #dc2626; }
+
+    .daily-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .d-chip {
+      background: #f3f4f6; color: #1f2937; border: 1px solid #d1d5db;
+      padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      line-height: 1.3;
+    }
+    .d-chip strong { font-size: 15px; font-weight: 700; }
+    .d-chip.meat { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .d-chip.drink { background: #eff6ff; border-color: #60a5fa; color: #1e40af; }
+    .d-chip.exp { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    .filter-day-btn {
+      background: #f3f4f6; color: #1f2937; border: 1.5px solid #9ca3af;
+      padding: 8px 15px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-day-btn:active { transform: scale(0.97); }
+    .filter-day-btn.active-filter {
+      background: #18181b; color: #fbbf24; border-color: #18181b;
+    }
+
+    .big-csv-btn {
+      background: #0284c7; color: #fff; border: none;
+      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .big-del-btn {
+      background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5;
+      padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .big-del-btn:active { transform: scale(0.96); }
+
+    .preset-cats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .preset-cat-btn {
-      background: #f3f4f6; color: #374151; border: 1px solid #d1d5db;
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
+      background: #f3f4f6; color: #1f2937; border: 1.5px solid #d1d5db;
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .preset-cat-btn:hover { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f9fafb; font-weight: 700; }
+    .exp-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.5fr auto;
+      gap: 10px;
+    }
+    .exp-input {
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      width: 100%;
+    }
+    .exp-save-btn {
+      background: #ea580c;
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .exp-form-grid { grid-template-columns: 1fr; }
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: #f9fafb; font-weight: 700; font-size: 14px; color: #374151; }
 
     /* Modal */
     .modal-backdrop {
@@ -497,7 +563,7 @@
           <div class="menu-section">
             <div class="section-head">
               <span>🥤 เครื่องดื่ม</span>
-              <span style="font-size:11px;color:#6b7280;">กระป๋อง / ขวด</span>
+              <span style="font-size:13px;color:#6b7280;">กระป๋อง / ขวด</span>
             </div>
             <div class="menu-grid" id="drinkMenuGrid"></div>
           </div>
@@ -573,10 +639,33 @@
         <div class="stat-card"><small>จำนวนบิลวันนี้</small><strong id="statTodayBills">0 บิล</strong></div>
         <div class="stat-card"><small>ยอดขายสะสมทั้งหมด</small><strong id="statAllSales" style="color:#059669;">0.00 ฿</strong></div>
       </div>
+
+      <!-- Daily Sales & Item Breakdown Table -->
       <div class="panel-card">
         <div class="section-head">
-          <span>🧾 ประวัติบิลที่ปิดยอดแล้ว</span>
-          <button class="pill-btn" style="background:#0284c7;color:#fff;border:none;" onclick="exportCSV()">📥 โหลดไฟล์ Excel (CSV)</button>
+          <span>📅 สรุปยอดขายรายวัน & ยอดขายรายเมนูแต่ละวัน</span>
+          <button class="filter-day-btn" id="clearDayFilterBtn" style="display:none;" onclick="setSalesDayFilter('')">แสดงทุกวัน</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>วันที่</th>
+                <th>จำนวนบิล</th>
+                <th>ยอดขายรวม</th>
+                <th>สรุปยอดขายแต่ละรายการในวันนั้น</th>
+                <th>ดูบิล</th>
+              </tr>
+            </thead>
+            <tbody id="dailySalesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <span id="salesHistoryTitle">🧾 ประวัติบิลที่ปิดยอดแล้ว</span>
+          <button class="big-csv-btn" onclick="exportCSV()">📥 โหลดไฟล์ Excel (CSV)</button>
         </div>
         <div style="overflow-x:auto;">
           <table>
@@ -597,7 +686,7 @@
         <div class="stat-card"><small>กำไรสุทธิ</small><strong id="profitNet" style="color:#d97706;">0.00 ฿</strong></div>
       </div>
       <div class="panel-card">
-        <h3 style="font-size:14px;margin-bottom:8px;">➕ บันทึกรายจ่าย / ซื้อวัตถุดิบ</h3>
+        <h3 style="font-size:17px;margin-bottom:10px;">➕ บันทึกรายจ่าย / ซื้อวัตถุดิบ</h3>
         <div class="preset-cats">
           <button class="preset-cat-btn" onclick="pickExpCat('เนื้อ/หมู')">เนื้อ/หมู</button>
           <button class="preset-cat-btn" onclick="pickExpCat('กะทิ/เครื่องปรุง')">กะทิ/เครื่องปรุง</button>
@@ -605,19 +694,46 @@
           <button class="preset-cat-btn" onclick="pickExpCat('เครื่องดื่ม/น้ำแข็ง')">เครื่องดื่ม/น้ำแข็ง</button>
           <button class="preset-cat-btn" onclick="pickExpCat('ค่าแรง/จิปาถะ')">ค่าแรง/จิปาถะ</button>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr auto;gap:8px;flex-wrap:wrap;">
-          <input type="text" id="expCat" placeholder="หมวด (เช่น เนื้อ/หมู, ถ่าน)" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
-          <input type="number" id="expAmt" placeholder="จำนวนเงิน (บาท)" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
-          <input type="text" id="expNote" placeholder="รายละเอียดเพิ่มเติม" style="padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;" />
-          <button onclick="addExpense()" style="background:#ea580c;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">บันทึก</button>
+        <div class="exp-form-grid">
+          <input type="text" id="expCat" class="exp-input" placeholder="หมวด (เช่น เนื้อ/หมู, ถ่าน)" />
+          <input type="number" id="expAmt" class="exp-input" placeholder="จำนวนเงิน (บาท)" />
+          <input type="text" id="expNote" class="exp-input" placeholder="รายละเอียดเพิ่มเติม" />
+          <button class="exp-save-btn" onclick="addExpense()">บันทึก</button>
         </div>
       </div>
+
+      <!-- Daily Expenses Summary Table -->
       <div class="panel-card">
-        <h3 style="font-size:14px;margin-bottom:8px;">📋 รายการรายจ่ายล่าสุด</h3>
-        <table>
-          <thead><tr><th>วันที่</th><th>หมวด</th><th>รายละเอียด</th><th>จำนวนเงิน</th></tr></thead>
-          <tbody id="expenseTableBody"></tbody>
-        </table>
+        <div class="section-head">
+          <span>📅 สรุปรายจ่ายแยกเป็นวันๆ</span>
+          <button class="filter-day-btn" id="clearExpDayFilterBtn" style="display:none;" onclick="setExpenseDayFilter('')">แสดงทุกวัน</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>วันที่</th>
+                <th>จำนวนรายการ</th>
+                <th>รายจ่ายรวมวันนี้</th>
+                <th>รายการจ่ายในวันนั้น</th>
+                <th>ดูรายการ</th>
+              </tr>
+            </thead>
+            <tbody id="dailyExpenseTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-head">
+          <span id="expenseHistoryTitle">📋 รายการรายจ่ายล่าสุด</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>วันที่</th><th>หมวด</th><th>รายละเอียด</th><th>จำนวนเงิน</th></tr></thead>
+            <tbody id="expenseTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
@@ -667,7 +783,6 @@
       { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 85, steps: [1, 2, 3], stock: 24 }
     ];
 
-    // Only these 3 items have individual "served" tracking on queue cards
     const SERVE_TRACKED_IDS = ['beef', 'pork', 'bread'];
 
     // --- STATE ---
@@ -689,6 +804,8 @@
     let slotPushTimer = null;
     let isSyncing = false;
     let lastLocalSlotEdit = 0;
+    let selectedSalesDay = '';
+    let selectedExpenseDay = '';
 
     let savedActive = JSON.parse(localStorage.getItem('satay_active_slots_v2')) || JSON.parse(localStorage.getItem('satay_active_slots_v1')) || {};
     let counts = savedActive.counts || { dine: 6, take: 3, lm: 3, grab: 3 };
@@ -792,7 +909,6 @@
         }
       }
 
-      // Reconcile if items were reduced/removed from the bill (deduct from newest batch first)
       slotBatches = orderBatches.filter(b => b.slotKey === slot.key).sort((a, b) => b.createdAt - a.createdAt);
       const remainingTarget = { ...slot.items };
       for (const b of slotBatches) {
@@ -1327,8 +1443,43 @@
       inp.value = '';
     }
 
-    // --- SALES & EXPENSES ---
-    function renderSales() {
+    // --- SALES & DAILY BREAKDOWN ---
+    function extractDayKey(rec) {
+      const rawDate = String(rec.date || '').trim();
+      const rawTs = String(rec.timestamp || '').trim();
+
+      const isoMatch = (rawDate + ' ' + rawTs).match(/(\d{4}-\d{2}-\d{2})/);
+      if (isoMatch) return isoMatch[1];
+
+      const slashMatch = rawTs.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
+      if (slashMatch) {
+        const parts = slashMatch[1].split('/');
+        const dd = parts[0].padStart(2, '0');
+        const mm = parts[1].padStart(2, '0');
+        const yyyy = parts[2];
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return rawDate || rawTs.slice(0, 10) || 'ไม่ระบุวันที่';
+    }
+
+    function parseItemsFromText(itemsText) {
+      const map = {};
+      if (!itemsText) return map;
+      String(itemsText).split(',').forEach(part => {
+        const clean = part.trim();
+        const match = clean.match(/^(.*?)\s*x\s*(\d+(?:\.\d+)?)$/i);
+        if (match) {
+          const name = match[1].trim();
+          const qty = Number(match[2] || 0);
+          if (name && qty > 0) {
+            map[name] = (map[name] || 0) + qty;
+          }
+        }
+      });
+      return map;
+    }
+
+    function getTodayPatterns() {
       const now = new Date();
       const yAd = now.getFullYear();
       const yBe = yAd + 543;
@@ -1336,8 +1487,7 @@
       const d = String(now.getDate()).padStart(2, '0');
       const mNoZero = String(now.getMonth() + 1);
       const dNoZero = String(now.getDate());
-
-      const patterns = [
+      return [
         `${yAd}-${m}-${d}`,
         `${yBe}-${m}-${d}`,
         `${d}/${m}/${yBe}`,
@@ -1345,13 +1495,22 @@
         `${dNoZero}/${mNoZero}/${yBe}`,
         `${dNoZero}/${mNoZero}/${yAd}`
       ];
+    }
 
-      const todaySales = sales.filter(s => {
-        const rawDate = String(s.date || '').trim();
-        const rawTs = String(s.timestamp || '').trim();
-        return patterns.some(p => rawDate.startsWith(p) || rawDate.includes(p) || rawTs.startsWith(p) || rawTs.includes(p));
-      });
+    function isTodaySale(s) {
+      const patterns = getTodayPatterns();
+      const rawDate = String(s.date || '').trim();
+      const rawTs = String(s.timestamp || '').trim();
+      return patterns.some(p => rawDate.startsWith(p) || rawDate.includes(p) || rawTs.startsWith(p) || rawTs.includes(p));
+    }
 
+    function setSalesDayFilter(dayKey) {
+      selectedSalesDay = dayKey || '';
+      renderSales();
+    }
+
+    function renderSales() {
+      const todaySales = sales.filter(isTodaySale);
       const todaySum = todaySales.reduce((a, b) => a + Number(b.total || 0), 0);
       const allSum = sales.reduce((a, b) => a + Number(b.total || 0), 0);
 
@@ -1359,28 +1518,107 @@
       document.getElementById('statTodayBills').textContent = `${todaySales.length} บิล`;
       document.getElementById('statAllSales').textContent = `${allSum.toFixed(2)} ฿`;
 
-      document.getElementById('salesTableBody').innerHTML = sales.map((s, idx) => `
-        <tr>
-          <td>${s.timestamp}</td>
-          <td><strong>${s.slot}</strong></td>
-          <td>${s.items}</td>
-          <td>${s.payment}</td>
-          <td style="color:#ea580c;font-weight:700;">${Number(s.total || 0).toFixed(2)}</td>
-          <td><button onclick="deleteSale(${idx})" style="background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;">ลบ</button></td>
-        </tr>
-      `).join('');
+      const dayGroups = {};
+      sales.forEach(s => {
+        const dk = extractDayKey(s);
+        if (!dayGroups[dk]) {
+          dayGroups[dk] = { dayKey: dk, billCount: 0, totalAmt: 0, itemCounts: {} };
+        }
+        dayGroups[dk].billCount += 1;
+        dayGroups[dk].totalAmt += Number(s.total || 0);
+        const parsed = parseItemsFromText(s.items);
+        Object.entries(parsed).forEach(([name, qty]) => {
+          dayGroups[dk].itemCounts[name] = (dayGroups[dk].itemCounts[name] || 0) + qty;
+        });
+      });
+
+      const sortedDays = Object.values(dayGroups).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
+      const priorityOrder = [
+        'เนื้อสะเต๊ะ', 'หมูสะเต๊ะ', 'ขนมปังปิ้ง', 'ผงหมาล่า',
+        'โค้ก', 'โค้กซีโร่', 'เป๊ปซี่', 'สไปรท์', 'น้ำแดงแฟนต้า', 'น้ำเขียวแฟนต้า', 'น้ำดื่ม', 'เบียร์สิงห์'
+      ];
+
+      document.getElementById('dailySalesTableBody').innerHTML = sortedDays.length === 0
+        ? '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:18px;">ยังไม่มีข้อมูลยอดขาย</td></tr>'
+        : sortedDays.map(dg => {
+            const entries = Object.entries(dg.itemCounts).sort((a, b) => {
+              const ia = priorityOrder.indexOf(a[0]);
+              const ib = priorityOrder.indexOf(b[0]);
+              if (ia !== -1 && ib !== -1) return ia - ib;
+              if (ia !== -1) return -1;
+              if (ib !== -1) return 1;
+              return a[0].localeCompare(b[0], 'th');
+            });
+
+            const chipsHtml = entries.map(([name, qty]) => {
+              const defM = DEFAULT_MENUS.find(x => x.name === name);
+              const unitLabel = defM ? defM.unit : '';
+              const chipCls = defM && defM.cat === 'drink' ? 'd-chip drink' : 'd-chip meat';
+              return `<span class="${chipCls}">${name}: <strong>${qty}</strong> ${unitLabel}</span>`;
+            }).join('');
+
+            const isFiltered = selectedSalesDay === dg.dayKey;
+            return `
+              <tr style="${isFiltered ? 'background:#fffbeb;' : ''}">
+                <td><span class="day-title-text">${dg.dayKey}</span></td>
+                <td><span class="day-bills-text">${dg.billCount} บิล</span></td>
+                <td><span class="day-total-text">${dg.totalAmt.toFixed(2)} ฿</span></td>
+                <td><div class="daily-chips">${chipsHtml || '-'}</div></td>
+                <td>
+                  <button class="filter-day-btn ${isFiltered ? 'active-filter' : ''}" onclick="setSalesDayFilter('${isFiltered ? '' : dg.dayKey}')">
+                    ${isFiltered ? 'กำลังดูวันนี้ ✓' : 'ดูบิลวันนี้'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+      const clearBtn = document.getElementById('clearDayFilterBtn');
+      const titleEl = document.getElementById('salesHistoryTitle');
+      const filteredSales = selectedSalesDay
+        ? sales.filter(s => extractDayKey(s) === selectedSalesDay)
+        : sales;
+
+      if (selectedSalesDay) {
+        clearBtn.style.display = 'inline-block';
+        titleEl.textContent = `🧾 ประวัติบิลวันที่ ${selectedSalesDay} (${filteredSales.length} บิล)`;
+      } else {
+        clearBtn.style.display = 'none';
+        titleEl.textContent = '🧾 ประวัติบิลที่ปิดยอดแล้ว';
+      }
+
+      document.getElementById('salesTableBody').innerHTML = filteredSales.map(s => {
+        const realIdx = sales.indexOf(s);
+        return `
+          <tr>
+            <td>${s.timestamp}</td>
+            <td><strong>${s.slot}</strong></td>
+            <td>${s.items}</td>
+            <td>${s.payment}</td>
+            <td style="color:#ea580c;font-weight:700;font-size:16px;">${Number(s.total || 0).toFixed(2)}</td>
+            <td><button class="big-del-btn" onclick="deleteSale(${realIdx})">ลบ</button></td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function deleteSale(idx) {
+      if (idx < 0) return;
       if (!confirm('ต้องการลบบิลนี้ใช่ไหม?')) return;
       sales.splice(idx, 1);
       saveLocal();
       renderSales();
     }
 
+    // --- EXPENSES & DAILY BREAKDOWN ---
     function pickExpCat(catName) {
       document.getElementById('expCat').value = catName;
       document.getElementById('expAmt').focus();
+    }
+
+    function setExpenseDayFilter(dayKey) {
+      selectedExpenseDay = dayKey || '';
+      renderExpenses();
     }
 
     function addExpense() {
@@ -1405,8 +1643,64 @@
       document.getElementById('profitExp').textContent = `${exp.toFixed(2)} ฿`;
       document.getElementById('profitNet').textContent = `${(rev - exp).toFixed(2)} ฿`;
 
-      document.getElementById('expenseTableBody').innerHTML = expenses.map(e => `
-        <tr><td>${e.date}</td><td><strong>${e.category}</strong></td><td>${e.note || '-'}</td><td style="color:#dc2626;">-${Number(e.amount).toFixed(2)}</td></tr>
+      // Group expenses by day
+      const expDayGroups = {};
+      expenses.forEach(e => {
+        const dk = extractDayKey(e);
+        if (!expDayGroups[dk]) {
+          expDayGroups[dk] = { dayKey: dk, count: 0, totalExp: 0, catTotals: {} };
+        }
+        expDayGroups[dk].count += 1;
+        expDayGroups[dk].totalExp += Number(e.amount || 0);
+        const catName = String(e.category || 'อื่นๆ').trim();
+        expDayGroups[dk].catTotals[catName] = (expDayGroups[dk].catTotals[catName] || 0) + Number(e.amount || 0);
+      });
+
+      const sortedExpDays = Object.values(expDayGroups).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
+
+      document.getElementById('dailyExpenseTableBody').innerHTML = sortedExpDays.length === 0
+        ? '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:18px;">ยังไม่มีข้อมูลรายจ่าย</td></tr>'
+        : sortedExpDays.map(dg => {
+            const chipsHtml = Object.entries(dg.catTotals).map(([catName, sumAmt]) =>
+              `<span class="d-chip exp">${catName}: <strong>${Number(sumAmt).toFixed(0)}</strong> ฿</span>`
+            ).join('');
+            const isFiltered = selectedExpenseDay === dg.dayKey;
+            return `
+              <tr style="${isFiltered ? 'background:#fef2f2;' : ''}">
+                <td><span class="day-title-text">${dg.dayKey}</span></td>
+                <td><span class="day-bills-text">${dg.count} รายการ</span></td>
+                <td><span class="day-exp-text">-${dg.totalExp.toFixed(2)} ฿</span></td>
+                <td><div class="daily-chips">${chipsHtml || '-'}</div></td>
+                <td>
+                  <button class="filter-day-btn ${isFiltered ? 'active-filter' : ''}" onclick="setExpenseDayFilter('${isFiltered ? '' : dg.dayKey}')">
+                    ${isFiltered ? 'กำลังดูวันนี้ ✓' : 'ดูรายการวันนี้'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+      const clearExpBtn = document.getElementById('clearExpDayFilterBtn');
+      const expTitleEl = document.getElementById('expenseHistoryTitle');
+      const filteredExpenses = selectedExpenseDay
+        ? expenses.filter(e => extractDayKey(e) === selectedExpenseDay)
+        : expenses;
+
+      if (selectedExpenseDay) {
+        clearExpBtn.style.display = 'inline-block';
+        expTitleEl.textContent = `📋 รายการรายจ่ายวันที่ ${selectedExpenseDay} (${filteredExpenses.length} รายการ)`;
+      } else {
+        clearExpBtn.style.display = 'none';
+        expTitleEl.textContent = '📋 รายการรายจ่ายล่าสุด';
+      }
+
+      document.getElementById('expenseTableBody').innerHTML = filteredExpenses.map(e => `
+        <tr>
+          <td><strong>${e.date}</strong></td>
+          <td><strong>${e.category}</strong></td>
+          <td>${e.note || '-'}</td>
+          <td style="color:#dc2626;font-weight:700;font-size:16px;">-${Number(e.amount).toFixed(2)}</td>
+        </tr>
       `).join('');
     }
 
