@@ -155,7 +155,7 @@
       padding: 4px 8px; border-radius: 8px; font-weight: 700;
     }
 
-    /* Per-item serve rows for beef, pork, bread (Bigger & Easier) */
+    /* Per-item serve rows for beef, pork, bread */
     .serve-track-list {
       display: flex; flex-direction: column; gap: 8px;
       border-top: 1px dashed #d1d5db; padding-top: 8px;
@@ -291,15 +291,22 @@
       border: 1px solid var(--border); border-radius: 12px; padding: 10px;
       background: #fff; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .menu-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .menu-card.combo-card {
+      border: 1.5px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .menu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
     .menu-title { font-size: 13px; font-weight: 700; }
-    .menu-price { font-size: 11px; color: var(--orange-deep); font-weight: 600; }
+    .menu-sub { font-size: 10px; color: #6b7280; margin-top: 1px; }
+    .menu-price { font-size: 11px; color: var(--orange-deep); font-weight: 700; margin-top: 2px; }
     .stock-tag {
       font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #f3f4f6; color: #374151;
+      white-space: nowrap;
     }
     .stock-tag.low { background: #fef2f2; color: #dc2626; font-weight: 700; }
 
     .qty-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .qty-btns.combo-qty-btns { grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .qty-btns button {
       border: none; border-radius: 8px; padding: 7px 0; font-size: 12px; font-weight: 700; cursor: pointer;
     }
@@ -351,6 +358,10 @@
       padding: 5px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6;
     }
     .bill-row:last-child { border-bottom: none; }
+    .combo-disc-badge {
+      display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 4px;
+    }
 
     .note-input {
       width: 100%; padding: 7px 10px; border: 1px solid var(--border);
@@ -783,6 +794,9 @@
       { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 85, steps: [1, 2, 3], stock: 24 }
     ];
 
+    const COMBO_BEEF_QTY = 7;
+    const COMBO_PORK_QTY = 8;
+    const COMBO_PRICE = 100;
     const SERVE_TRACKED_IDS = ['beef', 'pork', 'bread'];
 
     // --- STATE ---
@@ -950,11 +964,12 @@
           if (!slots[k]) {
             slots[k] = {
               key: k, type: g.type, label: `${g.prefix}${i}`,
-              items: {}, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '',
+              items: {}, comboCount: 0, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '',
               orderedAt: null
             };
           } else {
             if (slots[k].orderedAt === undefined) slots[k].orderedAt = null;
+            if (slots[k].comboCount === undefined) slots[k].comboCount = 0;
           }
         }
       });
@@ -1137,10 +1152,18 @@
 
     function calcSlotAutoTotal(slot) {
       const deliv = isDeliverySlot(slot);
-      let sum = 0;
+      const comboSets = Math.max(0, Number(slot.comboCount || 0));
+      const beefInCombo = comboSets * COMBO_BEEF_QTY;
+      const porkInCombo = comboSets * COMBO_PORK_QTY;
+
+      let sum = comboSets * COMBO_PRICE;
       Object.entries(slot.items).forEach(([id, qty]) => {
         const m = menus.find(x => x.id === id);
-        if (m && qty > 0) sum += qty * (deliv ? m.deliveryPrice : m.price);
+        if (!m || qty <= 0) return;
+        let billableQty = Number(qty);
+        if (id === 'beef') billableQty = Math.max(0, billableQty - beefInCombo);
+        if (id === 'pork') billableQty = Math.max(0, billableQty - porkInCombo);
+        sum += billableQty * (deliv ? m.deliveryPrice : m.price);
       });
       return sum;
     }
@@ -1200,6 +1223,29 @@
       badge.textContent = deliv ? 'เรทเดลิเวอรี (เลือกเมนู + กรอกยอดเอง)' : 'ราคาหน้าร้าน';
       badge.className = deliv ? 'rate-badge delivery' : 'rate-badge';
 
+      const beefMenu = menus.find(x => x.id === 'beef');
+      const porkMenu = menus.find(x => x.id === 'pork');
+      const comboLow = (beefMenu && beefMenu.stock < COMBO_BEEF_QTY) || (porkMenu && porkMenu.stock < COMBO_PORK_QTY);
+      const curCombo = Number(slot.comboCount || 0);
+
+      const comboCardHtml = `
+        <div class="menu-card combo-card">
+          <div class="menu-top">
+            <div>
+              <div class="menu-title">Combo Set ${curCombo > 0 ? `(เลือก ${curCombo} เซ็ต)` : ''}</div>
+              <div class="menu-sub">เนื้อสะเต๊ะ 7 ไม้ + หมูสะเต๊ะ 8 ไม้</div>
+              <div class="menu-price">${COMBO_PRICE} บาท / เซ็ต</div>
+            </div>
+            <span class="stock-tag ${comboLow ? 'low' : ''}">เนื้อ ${beefMenu ? beefMenu.stock : 0} / หมู ${porkMenu ? porkMenu.stock : 0}</span>
+          </div>
+          <div class="qty-btns combo-qty-btns">
+            <button class="btn-minus" onclick="changeComboQty(-1)">-1</button>
+            <button class="btn-plus" onclick="changeComboQty(1)">+1</button>
+            <button class="btn-plus" onclick="changeComboQty(2)">+2</button>
+          </div>
+        </div>
+      `;
+
       const renderCard = (m) => {
         const p = deliv ? m.deliveryPrice : m.price;
         const lowClass = m.stock <= 10 ? 'low' : '';
@@ -1220,8 +1266,52 @@
         `;
       };
 
-      document.getElementById('foodMenuGrid').innerHTML = menus.filter(m => m.cat === 'food').map(renderCard).join('');
+      const foodCards = menus.filter(m => m.cat === 'food').map(renderCard);
+      foodCards.splice(2, 0, comboCardHtml);
+
+      document.getElementById('foodMenuGrid').innerHTML = foodCards.join('');
       document.getElementById('drinkMenuGrid').innerHTML = menus.filter(m => m.cat === 'drink').map(renderCard).join('');
+    }
+
+    function changeComboQty(deltaSets) {
+      const slot = slots[activeKey];
+      if (slot.status === 'paid') slot.status = 'open';
+
+      const prevSets = Math.max(0, Number(slot.comboCount || 0));
+      const nextSets = Math.max(0, prevSets + Number(deltaSets || 0));
+      const diffSets = nextSets - prevSets;
+
+      if (diffSets !== 0) {
+        const curBeef = Number(slot.items.beef || 0);
+        const curPork = Number(slot.items.pork || 0);
+        const nextBeef = Math.max(0, curBeef + diffSets * COMBO_BEEF_QTY);
+        const nextPork = Math.max(0, curPork + diffSets * COMBO_PORK_QTY);
+
+        if (nextBeef === 0) delete slot.items.beef;
+        else slot.items.beef = nextBeef;
+
+        if (nextPork === 0) delete slot.items.pork;
+        else slot.items.pork = nextPork;
+      }
+
+      slot.comboCount = nextSets;
+
+      const totQty = sumItemsMap(slot.items);
+      if (totQty > 0) {
+        if (slot.status === 'empty') slot.status = 'open';
+        if (!slot.orderedAt) slot.orderedAt = Date.now();
+      } else {
+        slot.status = 'empty';
+        slot.orderedAt = null;
+        slot.comboCount = 0;
+      }
+
+      reconcileAllBatches();
+      renderQueues();
+      renderOrderQueueStrip();
+      renderMenus();
+      renderBill();
+      scheduleSlotSync();
     }
 
     function changeQty(menuId, delta) {
@@ -1232,6 +1322,14 @@
       if (next === 0) delete slot.items[menuId];
       else slot.items[menuId] = next;
 
+      if (menuId === 'beef' || menuId === 'pork') {
+        const maxPossibleCombos = Math.min(
+          Math.floor(Number(slot.items.beef || 0) / COMBO_BEEF_QTY),
+          Math.floor(Number(slot.items.pork || 0) / COMBO_PORK_QTY)
+        );
+        slot.comboCount = Math.min(Number(slot.comboCount || 0), maxPossibleCombos);
+      }
+
       const totQty = sumItemsMap(slot.items);
       if (totQty > 0) {
         if (slot.status === 'empty') slot.status = 'open';
@@ -1239,6 +1337,7 @@
       } else {
         slot.status = 'empty';
         slot.orderedAt = null;
+        slot.comboCount = 0;
       }
 
       reconcileAllBatches();
@@ -1269,21 +1368,65 @@
       const listEl = document.getElementById('billItemsList');
       let totalQty = 0;
 
+      const comboSets = Math.max(0, Number(slot.comboCount || 0));
+      const beefInCombo = comboSets * COMBO_BEEF_QTY;
+      const porkInCombo = comboSets * COMBO_PORK_QTY;
+
       if (entries.length === 0) {
         listEl.innerHTML = '<div class="bill-empty">ยังไม่มีรายการในบิล กดปุ่ม + ด้านซ้ายเพื่อเลือกเมนู</div>';
       } else {
-        listEl.innerHTML = entries.map(([id, qty]) => {
+        const rowsHtml = entries.map(([id, qty]) => {
           const m = menus.find(x => x.id === id);
           if (!m) return '';
           totalQty += qty;
           const unitP = deliv ? m.deliveryPrice : m.price;
+
+          if (deliv) {
+            return `
+              <div class="bill-row">
+                <span><strong>${m.name}</strong> x ${qty} ${m.unit}</span>
+                <span>(ตัดสต็อก)</span>
+              </div>
+            `;
+          }
+
+          if (id === 'beef' && beefInCombo > 0) {
+            const cBeef = Math.min(qty, beefInCombo);
+            const extraBeef = Math.max(0, qty - cBeef);
+            const extraCost = extraBeef * unitP;
+            return `
+              <div class="bill-row">
+                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cBeef} + แยก ${extraBeef})</small></span>
+                <span>${extraCost.toFixed(2)} ฿</span>
+              </div>
+            `;
+          }
+
+          if (id === 'pork' && porkInCombo > 0) {
+            const cPork = Math.min(qty, porkInCombo);
+            const extraPork = Math.max(0, qty - cPork);
+            const extraCost = extraPork * unitP;
+            return `
+              <div class="bill-row">
+                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cPork} + แยก ${extraPork})</small></span>
+                <span>${extraCost.toFixed(2)} ฿</span>
+              </div>
+            `;
+          }
+
           return `
             <div class="bill-row">
               <span><strong>${m.name}</strong> x ${qty} ${m.unit}</span>
-              <span>${deliv ? '(ตัดสต็อก)' : (qty * unitP).toFixed(2) + ' ฿'}</span>
+              <span>${(qty * unitP).toFixed(2)} ฿</span>
             </div>
           `;
         }).join('');
+
+        const comboBanner = (!deliv && comboSets > 0)
+          ? `<div style="padding-top:6px;"><span class="combo-disc-badge">🎁 Combo Set x${comboSets} (เนื้อ ${beefInCombo} + หมู ${porkInCombo}) = ${(comboSets * COMBO_PRICE).toFixed(2)} ฿</span></div>`
+          : '';
+
+        listEl.innerHTML = rowsHtml + comboBanner;
       }
 
       document.getElementById('itemCountSummary').textContent = `${entries.length} เมนู (${totalQty} ชิ้น/ไม้)`;
@@ -1333,6 +1476,7 @@
     function clearCurrentSlot() {
       const slot = slots[activeKey];
       slot.items = {};
+      slot.comboCount = 0;
       slot.status = 'empty';
       slot.note = '';
       slot.orderNo = '';
@@ -1341,6 +1485,7 @@
       orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
       renderQueues();
       renderOrderQueueStrip();
+      renderMenus();
       renderBill();
       scheduleSlotSync();
     }
@@ -1379,6 +1524,7 @@
       sales.unshift(saleRecord);
 
       slot.items = {};
+      slot.comboCount = 0;
       slot.note = '';
       slot.orderNo = '';
       slot.manualTotal = '';
@@ -1576,7 +1722,7 @@
       const clearBtn = document.getElementById('clearDayFilterBtn');
       const titleEl = document.getElementById('salesHistoryTitle');
       const filteredSales = selectedSalesDay
-        ? sales.filter(s => extractDayKey(s) === selectedSalesDay)
+        ? sales.filter(s => extractSaleDayKey(s) === selectedSalesDay)
         : sales;
 
       if (selectedSalesDay) {
@@ -1643,7 +1789,6 @@
       document.getElementById('profitExp').textContent = `${exp.toFixed(2)} ฿`;
       document.getElementById('profitNet').textContent = `${(rev - exp).toFixed(2)} ฿`;
 
-      // Group expenses by day
       const expDayGroups = {};
       expenses.forEach(e => {
         const dk = extractDayKey(e);
