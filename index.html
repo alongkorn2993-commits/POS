@@ -18,6 +18,7 @@
       --green: #10b981;
       --red: #ef4444;
       --blue: #0284c7;
+      --purple: #7c3aed;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #e5e7eb;
@@ -285,6 +286,7 @@
       background: #fef3c7; color: #b45309; font-weight: 700;
     }
     .rate-badge.delivery { background: #d1fae5; color: #065f46; }
+    .rate-badge.family { background: #ede9fe; color: #5b21b6; }
 
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .menu-card {
@@ -299,11 +301,36 @@
     .menu-title { font-size: 13px; font-weight: 700; }
     .menu-sub { font-size: 10px; color: #6b7280; margin-top: 1px; }
     .menu-price { font-size: 11px; color: var(--orange-deep); font-weight: 700; margin-top: 2px; }
+    .menu-price.special-active { color: #5b21b6; }
     .stock-tag {
       font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #f3f4f6; color: #374151;
       white-space: nowrap;
     }
     .stock-tag.low { background: #fef2f2; color: #dc2626; font-weight: 700; }
+
+    .beer-special-row {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .beer-special-btn {
+      width: 100%;
+      border: 1.5px solid #a78bfa;
+      background: #f5f3ff;
+      color: #5b21b6;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .beer-special-btn.active {
+      background: #7c3aed;
+      border-color: #6d28d9;
+      color: #ffffff;
+    }
 
     .qty-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .qty-btns.combo-qty-btns { grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -332,6 +359,40 @@
     }
 
     .bill-body { padding: 12px; }
+    .mode-switch-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .mode-pill {
+      padding: 6px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .mode-pill.active-shop {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .mode-pill.active-deliv {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .mode-pill.active-family {
+      background: #ede9fe;
+      border-color: #7c3aed;
+      color: #5b21b6;
+    }
+
     .delivery-box {
       background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px;
       padding: 8px 10px; margin-bottom: 10px;
@@ -349,15 +410,32 @@
     .pay-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
 
     .bill-items {
-      max-height: 190px; overflow-y: auto; border-top: 1px solid var(--border);
+      max-height: 200px; overflow-y: auto; border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px;
     }
     .bill-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 0; }
     .bill-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 5px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6;
     }
     .bill-row:last-child { border-bottom: none; }
+    .inline-beer-btn {
+      border: 1.5px solid #a78bfa;
+      background: #f5f3ff;
+      color: #5b21b6;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .inline-beer-btn.active {
+      background: #7c3aed;
+      border-color: #6d28d9;
+      color: #fff;
+    }
+
     .combo-disc-badge {
       display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
       font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 4px;
@@ -591,6 +669,13 @@
           </div>
 
           <div class="bill-body">
+            <!-- Price Mode Selector: Shop / Delivery / Family -->
+            <div class="mode-switch-bar">
+              <button class="mode-pill" id="modeShopBtn" onclick="setSlotPriceMode('shop')">🏪 หน้าร้าน</button>
+              <button class="mode-pill" id="modeDelivBtn" onclick="setSlotPriceMode('delivery')">🛵 ราคาแอป</button>
+              <button class="mode-pill" id="modeFamilyBtn" onclick="setSlotPriceMode('family')">💜 คนรู้จัก<br><span style="font-size:9px;">หมู5/เนื้อ7/เบียร์65</span></button>
+            </div>
+
             <!-- Delivery Order Number Box -->
             <div class="delivery-box" id="deliveryInputBox" style="display:none;">
               <label>🔢 เลขออเดอร์ / รหัสไรเดอร์:</label>
@@ -780,8 +865,8 @@
   <script>
     // --- DEFAULT MENU DATA ---
     const DEFAULT_MENUS = [
-      { id: 'beef', name: 'เนื้อสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 7.5, deliveryPrice: 10, steps: [1, 5, 10], stock: 200 },
-      { id: 'pork', name: 'หมูสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 6, deliveryPrice: 8, steps: [1, 5, 10], stock: 300 },
+      { id: 'beef', name: 'เนื้อสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 7.5, deliveryPrice: 10, familyPrice: 7, steps: [1, 5, 10], stock: 200 },
+      { id: 'pork', name: 'หมูสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 6, deliveryPrice: 8, familyPrice: 5, steps: [1, 5, 10], stock: 300 },
       { id: 'bread', name: 'ขนมปังปิ้ง', unit: 'แผ่น', cat: 'food', price: 5, deliveryPrice: 7, steps: [1, 2, 5], stock: 100 },
       { id: 'mala', name: 'ผงหมาล่า', unit: 'ถ้วย', cat: 'food', price: 10, deliveryPrice: 15, steps: [1, 2, 5], stock: 50 },
       { id: 'water', name: 'น้ำดื่ม', unit: 'ขวด', cat: 'drink', price: 10, deliveryPrice: 15, steps: [1, 2, 5], stock: 48 },
@@ -791,7 +876,7 @@
       { id: 'sprite', name: 'สไปรท์', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
       { id: 'fanta_red', name: 'น้ำแดงแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
       { id: 'fanta_green', name: 'น้ำเขียวแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
-      { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 85, steps: [1, 2, 3], stock: 24 }
+      { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 85, familyPrice: 65, steps: [1, 2, 3], stock: 24 }
     ];
 
     const COMBO_BEEF_QTY = 7;
@@ -805,7 +890,13 @@
     if (storedMenus && Array.isArray(storedMenus)) {
       menus = DEFAULT_MENUS.map(def => {
         const old = storedMenus.find(x => x.id === def.id || (def.id === 'fanta_red' && x.id === 'fanta'));
-        return old ? { ...def, price: old.price, deliveryPrice: old.deliveryPrice, stock: old.stock } : def;
+        return old ? {
+          ...def,
+          price: old.price,
+          deliveryPrice: old.deliveryPrice,
+          familyPrice: old.familyPrice !== undefined ? old.familyPrice : def.familyPrice,
+          stock: old.stock
+        } : def;
       });
     } else {
       menus = [...DEFAULT_MENUS];
@@ -961,15 +1052,19 @@
       groups.forEach(g => {
         for (let i = 1; i <= counts[g.type]; i++) {
           const k = `${g.type}-${i}`;
+          const defaultMode = (g.type === 'lm' || g.type === 'grab') ? 'delivery' : 'shop';
           if (!slots[k]) {
             slots[k] = {
               key: k, type: g.type, label: `${g.prefix}${i}`,
-              items: {}, comboCount: 0, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '',
-              orderedAt: null
+              items: {}, comboCount: 0, status: 'empty', payment: 'เงินสด',
+              note: '', orderNo: '', manualTotal: '', orderedAt: null,
+              priceMode: defaultMode, singhaSpecial: false
             };
           } else {
             if (slots[k].orderedAt === undefined) slots[k].orderedAt = null;
             if (slots[k].comboCount === undefined) slots[k].comboCount = 0;
+            if (!slots[k].priceMode) slots[k].priceMode = defaultMode;
+            if (slots[k].singhaSpecial === undefined) slots[k].singhaSpecial = false;
           }
         }
       });
@@ -1129,7 +1224,7 @@
       }).join('');
     }
 
-    // --- QUEUE / TABLE RENDER ---
+    // --- QUEUE & PRICE MODE HELPERS ---
     function addQueue(type) {
       counts[type]++;
       initSlots();
@@ -1146,12 +1241,56 @@
       renderBill();
     }
 
+    function getEffectiveMode(slot) {
+      if (slot.priceMode === 'family') return 'family';
+      if (slot.type === 'lm' || slot.type === 'grab') return 'delivery';
+      if (slot.priceMode === 'delivery') return 'delivery';
+      return 'shop';
+    }
+
     function isDeliverySlot(slot) {
-      return slot.type === 'lm' || slot.type === 'grab';
+      return getEffectiveMode(slot) === 'delivery';
+    }
+
+    function getItemUnitPrice(slot, menuItem) {
+      const mode = getEffectiveMode(slot);
+      if (mode === 'family') {
+        if (menuItem.familyPrice !== undefined) return Number(menuItem.familyPrice);
+        return Number(menuItem.price);
+      }
+      if (mode === 'delivery') {
+        return Number(menuItem.deliveryPrice);
+      }
+      if (menuItem.id === 'singha' && slot.singhaSpecial) {
+        return menuItem.familyPrice !== undefined ? Number(menuItem.familyPrice) : 65;
+      }
+      return Number(menuItem.price);
+    }
+
+    function setSlotPriceMode(mode) {
+      const slot = slots[activeKey];
+      slot.priceMode = mode;
+      if (mode === 'family') {
+        slot.singhaSpecial = true;
+      } else if (mode === 'shop') {
+        slot.singhaSpecial = false;
+      }
+      renderQueues();
+      renderMenus();
+      renderBill();
+      scheduleSlotSync();
+    }
+
+    function toggleSinghaSpecial() {
+      const slot = slots[activeKey];
+      if (slot.priceMode === 'family') return;
+      slot.singhaSpecial = !slot.singhaSpecial;
+      renderMenus();
+      renderBill();
+      scheduleSlotSync();
     }
 
     function calcSlotAutoTotal(slot) {
-      const deliv = isDeliverySlot(slot);
       const comboSets = Math.max(0, Number(slot.comboCount || 0));
       const beefInCombo = comboSets * COMBO_BEEF_QTY;
       const porkInCombo = comboSets * COMBO_PORK_QTY;
@@ -1163,7 +1302,7 @@
         let billableQty = Number(qty);
         if (id === 'beef') billableQty = Math.max(0, billableQty - beefInCombo);
         if (id === 'pork') billableQty = Math.max(0, billableQty - porkInCombo);
-        sum += billableQty * (deliv ? m.deliveryPrice : m.price);
+        sum += billableQty * getItemUnitPrice(slot, m);
       });
       return sum;
     }
@@ -1201,6 +1340,8 @@
           if (s.status === 'open') subText = `${tot.toFixed(0)}฿`;
           if (s.status === 'paid') subText = 'จ่ายแล้ว ✓';
           if (s.orderNo) subText = `#${s.orderNo.replace(/^#/, '')}`;
+          else if (s.status !== 'open' && s.priceMode === 'family') subText = 'คนรู้จัก';
+          else if (s.status !== 'open' && s.singhaSpecial) subText = 'เบียร์65';
           btns += `<button class="q-btn ${sel} ${st}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${subText}</span></button>`;
         }
         return `
@@ -1218,10 +1359,24 @@
     // --- MENUS ---
     function renderMenus() {
       const slot = slots[activeKey];
-      const deliv = isDeliverySlot(slot);
+      const mode = getEffectiveMode(slot);
+      const deliv = mode === 'delivery';
+      const isFamily = mode === 'family';
       const badge = document.getElementById('rateModeBadge');
-      badge.textContent = deliv ? 'เรทเดลิเวอรี (เลือกเมนู + กรอกยอดเอง)' : 'ราคาหน้าร้าน';
-      badge.className = deliv ? 'rate-badge delivery' : 'rate-badge';
+
+      if (isFamily) {
+        badge.textContent = 'เรทคนรู้จัก / ครอบครัว (หมู 5 • เนื้อ 7 • เบียร์ 65)';
+        badge.className = 'rate-badge family';
+      } else if (deliv) {
+        badge.textContent = 'เรทเดลิเวอรี (เลือกเมนู + กรอกยอดเอง)';
+        badge.className = 'rate-badge delivery';
+      } else if (slot.singhaSpecial) {
+        badge.textContent = 'ราคาหน้าร้าน • ลดเฉพาะเบียร์สิงห์เหลือ 65฿';
+        badge.className = 'rate-badge family';
+      } else {
+        badge.textContent = 'ราคาหน้าร้าน';
+        badge.className = 'rate-badge';
+      }
 
       const beefMenu = menus.find(x => x.id === 'beef');
       const porkMenu = menus.find(x => x.id === 'pork');
@@ -1247,17 +1402,32 @@
       `;
 
       const renderCard = (m) => {
-        const p = deliv ? m.deliveryPrice : m.price;
+        const p = getItemUnitPrice(slot, m);
         const lowClass = m.stock <= 10 ? 'low' : '';
+        const isSpecialPrice = (isFamily && m.familyPrice !== undefined) || (m.id === 'singha' && slot.singhaSpecial);
+
+        let specialBtnHtml = '';
+        if (m.id === 'singha' && !deliv) {
+          const active65 = isFamily || slot.singhaSpecial;
+          specialBtnHtml = `
+            <div class="beer-special-row">
+              <button class="beer-special-btn ${active65 ? 'active' : ''}" onclick="toggleSinghaSpecial()">
+                ${active65 ? '✓ เบียร์สิงห์ 65฿/ขวด (กดกลับ 75฿)' : '🍺 เบียร์ 65฿/ขวด (หมู/เนื้อปกติ)'}
+              </button>
+            </div>
+          `;
+        }
+
         return `
           <div class="menu-card">
             <div class="menu-top">
               <div>
                 <div class="menu-title">${m.name}</div>
-                <div class="menu-price">${p} บาท / ${m.unit}</div>
+                <div class="menu-price ${isSpecialPrice ? 'special-active' : ''}">${p} บาท / ${m.unit} ${isSpecialPrice ? '(เรทพิเศษ)' : ''}</div>
               </div>
               <span class="stock-tag ${lowClass}">คลัง: ${m.stock}</span>
             </div>
+            ${specialBtnHtml}
             <div class="qty-btns">
               <button class="btn-minus" onclick="changeQty('${m.id}', -1)">-1</button>
               ${m.steps.map(st => `<button class="btn-plus" onclick="changeQty('${m.id}', ${st})">+${st}</button>`).join('')}
@@ -1350,12 +1520,24 @@
     // --- BILL PANEL ---
     function renderBill() {
       const slot = slots[activeKey];
-      const deliv = isDeliverySlot(slot);
+      const mode = getEffectiveMode(slot);
+      const deliv = mode === 'delivery';
+      const isFamily = mode === 'family';
+
+      document.getElementById('modeShopBtn').className = `mode-pill ${mode === 'shop' ? 'active-shop' : ''}`;
+      document.getElementById('modeDelivBtn').className = `mode-pill ${mode === 'delivery' ? 'active-deliv' : ''}`;
+      document.getElementById('modeFamilyBtn').className = `mode-pill ${mode === 'family' ? 'active-family' : ''}`;
 
       document.getElementById('activeSlotTitle').textContent = slot.label;
-      document.getElementById('activeSlotSub').textContent = deliv
-        ? 'เดลิเวอรี • กดเลือกเมนูเพื่อตัดสต็อก + กรอกยอดรับจริงเอง'
-        : 'ทานที่ร้าน / กลับบ้าน • ราคาหน้าร้าน';
+      if (isFamily) {
+        document.getElementById('activeSlotSub').textContent = 'เรทคนรู้จัก / ครอบครัว • หมู 5 / เนื้อ 7 / เบียร์สิงห์ 65';
+      } else if (deliv) {
+        document.getElementById('activeSlotSub').textContent = 'เดลิเวอรี • กดเลือกเมนูเพื่อตัดสต็อก + กรอกยอดรับจริงเอง';
+      } else {
+        document.getElementById('activeSlotSub').textContent = slot.singhaSpecial
+          ? 'ราคาหน้าร้าน • เบียร์สิงห์ 65฿ (หมู/เนื้อราคาปกติ)'
+          : 'ทานที่ร้าน / กลับบ้าน • ราคาหน้าร้าน';
+      }
 
       document.getElementById('deliveryInputBox').style.display = deliv ? 'block' : 'none';
       document.getElementById('deliveryOrderInput').value = slot.orderNo || '';
@@ -1379,7 +1561,7 @@
           const m = menus.find(x => x.id === id);
           if (!m) return '';
           totalQty += qty;
-          const unitP = deliv ? m.deliveryPrice : m.price;
+          const unitP = getItemUnitPrice(slot, m);
 
           if (deliv) {
             return `
@@ -1390,13 +1572,22 @@
             `;
           }
 
+          let extraInlineBtn = '';
+          if (id === 'singha' && !isFamily) {
+            extraInlineBtn = `
+              <button class="inline-beer-btn ${slot.singhaSpecial ? 'active' : ''}" onclick="toggleSinghaSpecial()">
+                ${slot.singhaSpecial ? '65฿/ขวด ✓' : 'ลดเหลือ 65฿'}
+              </button>
+            `;
+          }
+
           if (id === 'beef' && beefInCombo > 0) {
             const cBeef = Math.min(qty, beefInCombo);
             const extraBeef = Math.max(0, qty - cBeef);
             const extraCost = extraBeef * unitP;
             return `
               <div class="bill-row">
-                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cBeef} + แยก ${extraBeef})</small></span>
+                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cBeef} + แยก ${extraBeef} × ${unitP}฿)</small></span>
                 <span>${extraCost.toFixed(2)} ฿</span>
               </div>
             `;
@@ -1408,7 +1599,7 @@
             const extraCost = extraPork * unitP;
             return `
               <div class="bill-row">
-                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cPork} + แยก ${extraPork})</small></span>
+                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cPork} + แยก ${extraPork} × ${unitP}฿)</small></span>
                 <span>${extraCost.toFixed(2)} ฿</span>
               </div>
             `;
@@ -1416,7 +1607,7 @@
 
           return `
             <div class="bill-row">
-              <span><strong>${m.name}</strong> x ${qty} ${m.unit}</span>
+              <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#6b7280;">(${unitP}฿)</small>${extraInlineBtn}</span>
               <span>${(qty * unitP).toFixed(2)} ฿</span>
             </div>
           `;
@@ -1477,6 +1668,8 @@
       const slot = slots[activeKey];
       slot.items = {};
       slot.comboCount = 0;
+      slot.singhaSpecial = false;
+      slot.priceMode = (slot.type === 'lm' || slot.type === 'grab') ? 'delivery' : 'shop';
       slot.status = 'empty';
       slot.note = '';
       slot.orderNo = '';
@@ -1525,6 +1718,8 @@
 
       slot.items = {};
       slot.comboCount = 0;
+      slot.singhaSpecial = false;
+      slot.priceMode = (slot.type === 'lm' || slot.type === 'grab') ? 'delivery' : 'shop';
       slot.note = '';
       slot.orderNo = '';
       slot.manualTotal = '';
@@ -1722,7 +1917,7 @@
       const clearBtn = document.getElementById('clearDayFilterBtn');
       const titleEl = document.getElementById('salesHistoryTitle');
       const filteredSales = selectedSalesDay
-        ? sales.filter(s => extractSaleDayKey(s) === selectedSalesDay)
+        ? sales.filter(s => extractDayKey(s) === selectedSalesDay)
         : sales;
 
       if (selectedSalesDay) {
