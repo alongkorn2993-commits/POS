@@ -382,15 +382,8 @@
       width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid #a7f3d0; font-size: 12px;
     }
 
-    .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-    .pay-btn {
-      padding: 8px; border-radius: 9px; border: 1.5px solid var(--border);
-      background: #f9fafb; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .pay-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
-
     .bill-items {
-      max-height: 200px; overflow-y: auto; border-top: 1px solid var(--border);
+      max-height: 220px; overflow-y: auto; border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px;
     }
     .bill-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 0; }
@@ -440,14 +433,24 @@
       text-align: right; border: 2px solid #10b981; border-radius: 8px; color: #065f46;
     }
 
-    .action-btns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
-    .btn-save-open {
-      background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5;
-      padding: 11px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    /* Action Buttons: Separate Cash vs Transfer */
+    .action-stack { display: flex; flex-direction: column; gap: 8px; }
+    .pay-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-pay-cash {
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
+      padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
     }
-    .btn-close-bill {
-      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none;
-      padding: 11px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    .btn-pay-transfer {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none;
+      padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+    .btn-pay-cash:active, .btn-pay-transfer:active { transform: scale(0.97); }
+    .btn-save-open {
+      width: 100%;
+      background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5;
+      padding: 9px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     /* Other Pages */
@@ -548,20 +551,64 @@
     th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th { background: #f9fafb; font-weight: 700; font-size: 14px; color: #374151; }
 
-    /* Modal */
+    /* Modal & PIN / Cash Calculator Pop-up */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62);
       display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px;
     }
     .modal-backdrop.show { display: flex; }
     .modal {
-      background: #fff; border-radius: 16px; max-width: 520px; width: 100%;
-      max-height: 88vh; overflow-y: auto; padding: 16px;
+      background: #fff; border-radius: 18px; max-width: 480px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
     }
-    .modal h3 { font-size: 16px; margin-bottom: 10px; }
+    .modal h3 { font-size: 17px; margin-bottom: 10px; }
     .modal-close {
       background: #e5e7eb; border: none; padding: 6px 12px; border-radius: 8px;
       font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .pin-input {
+      width: 100%; padding: 12px; font-size: 26px; letter-spacing: 10px;
+      text-align: center; border: 2px solid #7c3aed; border-radius: 12px;
+      font-weight: 700; color: #111827; margin-top: 8px;
+    }
+    .pin-err-text {
+      color: #dc2626; font-size: 13px; font-weight: 700;
+      text-align: center; min-height: 20px; margin-top: 6px;
+    }
+
+    .cash-summary-card {
+      background: #f0fdf4; border: 2px solid #86efac; border-radius: 12px;
+      padding: 12px; text-align: center; margin-bottom: 12px;
+    }
+    .cash-due-val { font-size: 28px; font-weight: 700; color: #065f46; }
+    .quick-bills-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0;
+    }
+    .q-bill-btn {
+      background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
+      padding: 9px 4px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .q-bill-btn:active { transform: scale(0.95); }
+    .cash-recv-input {
+      width: 100%; padding: 10px 12px; font-size: 24px; font-weight: 700;
+      text-align: center; border: 2px solid #10b981; border-radius: 10px; color: #111827;
+    }
+    .change-box {
+      background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px;
+      padding: 12px; text-align: center; margin: 12px 0;
+    }
+    .change-box.short { background: #fef2f2; border-color: #fca5a5; }
+    .change-val { font-size: 32px; font-weight: 700; color: #ea580c; }
+    .change-box.short .change-val { color: #dc2626; font-size: 20px; }
+    .confirm-pay-btn {
+      width: 100%; border: none; padding: 13px; border-radius: 11px;
+      font-size: 16px; font-weight: 700; color: #fff; cursor: pointer;
+      background: #10b981;
+    }
+    .confirm-pay-btn:disabled {
+      background: #9ca3af; cursor: not-allowed;
     }
   </style>
 </head>
@@ -653,19 +700,13 @@
             <div class="mode-switch-bar">
               <button class="mode-pill" id="modeShopBtn" onclick="setSlotPriceMode('shop')">🏪 หน้าร้าน</button>
               <button class="mode-pill" id="modeDelivBtn" onclick="setSlotPriceMode('delivery')">🛵 ราคาแอป</button>
-              <button class="mode-pill" id="modeFamilyBtn" onclick="setSlotPriceMode('family')">💜 คนรู้จัก<br><span style="font-size:9px;">หมู5/เนื้อ7/เบียร์65</span></button>
+              <button class="mode-pill" id="modeFamilyBtn" onclick="onFamilyModeClick()">🔒 คนรู้จัก<br><span style="font-size:9px;">หมู5/เนื้อ7/เบียร์65</span></button>
             </div>
 
             <!-- Delivery Order Number Box -->
             <div class="delivery-box" id="deliveryInputBox" style="display:none;">
               <label>🔢 เลขออเดอร์ / รหัสไรเดอร์:</label>
               <input type="text" id="deliveryOrderInput" placeholder="เช่น #1045, LM-892, GF-310" oninput="updateSlotMeta()" />
-            </div>
-
-            <!-- Payment Method -->
-            <div class="pay-methods">
-              <button class="pay-btn active" id="payCashBtn" onclick="setPayment('เงินสด')">💵 เงินสด</button>
-              <button class="pay-btn" id="payTransferBtn" onclick="setPayment('โอนเงิน / แอป')">📱 โอนเงิน / แอป</button>
             </div>
 
             <!-- Items List -->
@@ -687,10 +728,13 @@
               </div>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="action-btns">
+            <!-- Action Buttons: Direct Choice at Checkout -->
+            <div class="action-stack">
+              <div class="pay-action-row">
+                <button class="btn-pay-cash" onclick="openCashModal()">💵 รับเงินสด</button>
+                <button class="btn-pay-transfer" onclick="openTransferModal()">📱 รับโอน / แอป</button>
+              </div>
               <button class="btn-save-open" onclick="markAsOpenTab()">🔴 พักบิล (ยังไม่จ่าย)</button>
-              <button class="btn-close-bill" onclick="closeAndPayBill()">✅ รับเงิน / ปิดบิล</button>
             </div>
           </div>
         </aside>
@@ -812,6 +856,63 @@
     </section>
   </main>
 
+  <!-- MODAL: PIN LOCK FOR SPECIAL RATES -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal" style="max-width:360px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3>🔒 ใส่รหัสผ่านเรทพิเศษ</h3>
+        <button class="modal-close" onclick="closeModal('pinModal')">ยกเลิก</button>
+      </div>
+      <p style="font-size:13px;color:#4b5563;" id="pinModalDesc">กรอกรหัส 4 หลักเพื่อเปิดใช้งานเรทพิเศษ</p>
+      <input type="password" inputmode="numeric" maxlength="6" id="pinCodeInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') submitPinModal()" />
+      <div class="pin-err-text" id="pinErrorText"></div>
+      <button onclick="submitPinModal()" style="width:100%;margin-top:6px;background:#7c3aed;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">🔓 ยืนยันรหัส</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CASH PAYMENT CALCULATOR -->
+  <div class="modal-backdrop" id="cashModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>💵 รับเงินสด — <span id="cashModalSlotLabel">โต๊ะ 1</span></h3>
+        <button class="modal-close" onclick="closeModal('cashModal')">ยกเลิก</button>
+      </div>
+      <div class="cash-summary-card">
+        <div style="font-size:12px;color:#065f46;font-weight:700;">ยอดที่ต้องชำระ</div>
+        <div class="cash-due-val" id="cashDueDisplay">0.00 ฿</div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">รับเงินสดมา (บาท):</div>
+      <input type="number" step="0.5" id="cashReceivedInput" class="cash-recv-input" placeholder="0" oninput="recalcCashChange()" />
+      <div class="quick-bills-grid">
+        <button class="q-bill-btn" onclick="setQuickCash('exact')">พอดีเป๊ะ</button>
+        <button class="q-bill-btn" onclick="setQuickCash(100)">100 ฿</button>
+        <button class="q-bill-btn" onclick="setQuickCash(500)">500 ฿</button>
+        <button class="q-bill-btn" onclick="setQuickCash(1000)">1,000 ฿</button>
+      </div>
+      <div class="change-box" id="changeDisplayBox">
+        <div style="font-size:13px;font-weight:700;color:#78350f;">เงินทอนลูกค้า</div>
+        <div class="change-val" id="cashChangeVal">0.00 ฿</div>
+      </div>
+      <button class="confirm-pay-btn" id="confirmCashBtn" onclick="confirmCashCheckout()">✅ OK ยืนยันรับเงินสด / ปิดบิล</button>
+    </div>
+  </div>
+
+  <!-- MODAL: TRANSFER / APP CONFIRMATION -->
+  <div class="modal-backdrop" id="transferModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>📱 รับโอนเงิน / แอป — <span id="transferModalSlotLabel">โต๊ะ 1</span></h3>
+        <button class="modal-close" onclick="closeModal('transferModal')">ยกเลิก</button>
+      </div>
+      <div style="background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px;">
+        <div style="font-size:13px;color:#1e40af;font-weight:700;">ตรวจสอบยอดเงินโอนเข้า / ยอดแอป</div>
+        <div style="font-size:32px;font-weight:700;color:#1d4ed8;margin:6px 0;" id="transferDueDisplay">0.00 ฿</div>
+        <div style="font-size:12px;color:#3b82f6;">กรุณาเช็กสลิปหรือยอดเงินเข้าก่อนกดยืนยัน</div>
+      </div>
+      <button class="confirm-pay-btn" style="background:#0284c7;" onclick="confirmTransferCheckout()">✅ เช็กยอดโอนแล้ว / ปิดบิล</button>
+    </div>
+  </div>
+
   <!-- MODAL: PRICE SETTINGS -->
   <div class="modal-backdrop" id="priceModal">
     <div class="modal">
@@ -841,6 +942,9 @@
   </div>
 
   <script>
+    const SPECIAL_RATE_PIN = '1234';
+    let pendingPinAction = null;
+
     // --- VISUAL SVG ARTWORK FOR EVERY MENU ITEM ---
     const MENU_ART = {
       combo: `<svg viewBox="0 0 64 64" fill="none">
@@ -925,13 +1029,10 @@
       </svg>`,
       singha: `<svg viewBox="0 0 64 64" fill="none">
         <rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FACC15" stroke-width="2"/>
-        <!-- แก้วเบียร์สีเหลืองทองฟองขาว -->
         <path d="M44 26H49C51.5 26 53 27.8 53 30.5V41.5C53 44.2 51.5 46 49 46H44" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
         <rect x="16" y="21" width="28" height="32" rx="5" fill="#FACC15" stroke="#B45309" stroke-width="2.2"/>
         <rect x="17.5" y="26" width="25" height="25.5" rx="3.5" fill="#F59E0B"/>
-        <!-- ฟองเบียร์ขาวฟูด้านบน -->
         <path d="M15 22C15 18 18 16 21 16C22.5 13 26.5 12 30 13.5C33.5 12 37.5 13 39 16C42 16 45 18 45 22C45 24.5 43 26 40 26H20C17 26 15 24.5 15 22Z" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
-        <!-- เหรียญโลโก้สิงห์สีทองกลางแก้ว -->
         <circle cx="30" cy="38" r="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
         <text x="30" y="41.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">สิงห์</text>
       </svg>`
@@ -990,12 +1091,39 @@
     let lastLocalSlotEdit = 0;
     let selectedSalesDay = '';
     let selectedExpenseDay = '';
+    let pendingCashDue = 0;
 
     let savedActive = JSON.parse(localStorage.getItem('satay_active_slots_v2')) || JSON.parse(localStorage.getItem('satay_active_slots_v1')) || {};
     let counts = savedActive.counts || { dine: 6, take: 3, lm: 3, grab: 3 };
     let slots = savedActive.slots || {};
     let orderBatches = Array.isArray(savedActive.orderBatches) ? savedActive.orderBatches : [];
     let activeKey = 'dine-1';
+
+    // --- PIN MODAL FOR SPECIAL RATES ---
+    function openPinModal(description, onSuccess) {
+      pendingPinAction = onSuccess;
+      document.getElementById('pinModalDesc').textContent = description;
+      document.getElementById('pinCodeInput').value = '';
+      document.getElementById('pinErrorText').textContent = '';
+      document.getElementById('pinModal').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('pinCodeInput').focus();
+      }, 100);
+    }
+
+    function submitPinModal() {
+      const entered = document.getElementById('pinCodeInput').value.trim();
+      if (entered === SPECIAL_RATE_PIN) {
+        const act = pendingPinAction;
+        pendingPinAction = null;
+        closeModal('pinModal');
+        if (typeof act === 'function') act();
+      } else {
+        document.getElementById('pinErrorText').textContent = 'รหัสไม่ถูกต้อง กรุณาลองใหม่';
+        document.getElementById('pinCodeInput').value = '';
+        document.getElementById('pinCodeInput').focus();
+      }
+    }
 
     function sumItemsMap(mapObj) {
       return Object.values(mapObj || {}).reduce((a, b) => a + Number(b || 0), 0);
@@ -1346,7 +1474,7 @@
       return Number(menuItem.price);
     }
 
-    function setSlotPriceMode(mode) {
+    function applyPriceMode(mode) {
       const slot = slots[activeKey];
       slot.priceMode = mode;
       if (mode === 'family') {
@@ -1360,13 +1488,41 @@
       scheduleSlotSync();
     }
 
+    function setSlotPriceMode(mode) {
+      if (mode === 'family') {
+        onFamilyModeClick();
+        return;
+      }
+      applyPriceMode(mode);
+    }
+
+    function onFamilyModeClick() {
+      const slot = slots[activeKey];
+      if (slot.priceMode === 'family') {
+        applyPriceMode('shop');
+        return;
+      }
+      openPinModal('กรอกรหัส 1234 เพื่อเข้าเรท "คนรู้จัก" (หมู 5 / เนื้อ 7 / เบียร์สิงห์ 65)', () => {
+        applyPriceMode('family');
+      });
+    }
+
     function toggleSinghaSpecial() {
       const slot = slots[activeKey];
       if (slot.priceMode === 'family') return;
-      slot.singhaSpecial = !slot.singhaSpecial;
-      renderMenus();
-      renderBill();
-      scheduleSlotSync();
+      if (slot.singhaSpecial) {
+        slot.singhaSpecial = false;
+        renderMenus();
+        renderBill();
+        scheduleSlotSync();
+        return;
+      }
+      openPinModal('กรอกรหัส 1234 เพื่อลดราคาเบียร์สิงห์เหลือ 65 บาท/ขวด', () => {
+        slot.singhaSpecial = true;
+        renderMenus();
+        renderBill();
+        scheduleSlotSync();
+      });
     }
 
     function calcSlotAutoTotal(slot) {
@@ -1494,7 +1650,7 @@
           specialBtnHtml = `
             <div class="beer-special-row">
               <button class="beer-special-btn ${active65 ? 'active' : ''}" onclick="toggleSinghaSpecial()">
-                ${active65 ? '✓ เบียร์สิงห์ 65฿/ขวด (กดกลับ 75฿)' : '🍺 เบียร์ 65฿/ขวด (หมู/เนื้อปกติ)'}
+                ${active65 ? '✓ เบียร์สิงห์ 65฿/ขวด (กดกลับ 75฿)' : '🔒 เบียร์ 65฿/ขวด (หมู/เนื้อปกติ)'}
               </button>
             </div>
           `;
@@ -1612,6 +1768,7 @@
       document.getElementById('modeShopBtn').className = `mode-pill ${mode === 'shop' ? 'active-shop' : ''}`;
       document.getElementById('modeDelivBtn').className = `mode-pill ${mode === 'delivery' ? 'active-deliv' : ''}`;
       document.getElementById('modeFamilyBtn').className = `mode-pill ${mode === 'family' ? 'active-family' : ''}`;
+      document.getElementById('modeFamilyBtn').innerHTML = `${isFamily ? '✓ คนรู้จัก' : '🔒 คนรู้จัก'}<br><span style="font-size:9px;">หมู5/เนื้อ7/เบียร์65</span>`;
 
       document.getElementById('activeSlotTitle').textContent = slot.label;
       if (isFamily) {
@@ -1627,9 +1784,6 @@
       document.getElementById('deliveryInputBox').style.display = deliv ? 'block' : 'none';
       document.getElementById('deliveryOrderInput').value = slot.orderNo || '';
       document.getElementById('billNoteInput').value = slot.note || '';
-
-      document.getElementById('payCashBtn').classList.toggle('active', slot.payment === 'เงินสด');
-      document.getElementById('payTransferBtn').classList.toggle('active', slot.payment !== 'เงินสด');
 
       const entries = Object.entries(slot.items);
       const listEl = document.getElementById('billItemsList');
@@ -1662,7 +1816,7 @@
           if (id === 'singha' && !isFamily) {
             extraInlineBtn = `
               <button class="inline-beer-btn ${slot.singhaSpecial ? 'active' : ''}" onclick="toggleSinghaSpecial()">
-                ${slot.singhaSpecial ? '65฿/ขวด ✓' : 'ลดเหลือ 65฿'}
+                ${slot.singhaSpecial ? '65฿/ขวด ✓' : '🔒 ลดเหลือ 65฿'}
               </button>
             `;
           }
@@ -1720,12 +1874,6 @@
       }
     }
 
-    function setPayment(method) {
-      slots[activeKey].payment = method;
-      renderBill();
-      scheduleSlotSync();
-    }
-
     function updateSlotMeta() {
       const slot = slots[activeKey];
       slot.orderNo = document.getElementById('deliveryOrderInput').value;
@@ -1769,16 +1917,97 @@
       scheduleSlotSync();
     }
 
-    function closeAndPayBill() {
-      const slot = slots[activeKey];
+    // --- CHECKOUT POP-UPS (CASH & TRANSFER) ---
+    function getSlotFinalAmount(slot) {
       const deliv = isDeliverySlot(slot);
-      const entries = Object.entries(slot.items);
-      if (entries.length === 0) return alert('ยังไม่มีรายการในบิลครับ');
+      return deliv ? Number(slot.manualTotal || 0) : calcSlotAutoTotal(slot);
+    }
 
-      const finalTotal = deliv ? Number(slot.manualTotal || 0) : calcSlotAutoTotal(slot);
-      if (deliv && finalTotal <= 0) {
+    function openCashModal() {
+      const slot = slots[activeKey];
+      if (Object.keys(slot.items).length === 0) return alert('ยังไม่มีรายการในบิลครับ');
+      const total = getSlotFinalAmount(slot);
+      if (isDeliverySlot(slot) && total <= 0) {
+        return alert('กรุณากรอกยอดเงินที่ได้รับจริงก่อนปิดบิลครับ');
+      }
+
+      pendingCashDue = total;
+      document.getElementById('cashModalSlotLabel').textContent = slot.label;
+      document.getElementById('cashDueDisplay').textContent = `${total.toFixed(2)} ฿`;
+      document.getElementById('cashReceivedInput').value = total;
+      recalcCashChange();
+      document.getElementById('cashModal').classList.add('show');
+      setTimeout(() => {
+        const inp = document.getElementById('cashReceivedInput');
+        inp.focus();
+        inp.select();
+      }, 100);
+    }
+
+    function setQuickCash(modeOrAmt) {
+      const inp = document.getElementById('cashReceivedInput');
+      if (modeOrAmt === 'exact') {
+        inp.value = pendingCashDue;
+      } else {
+        inp.value = Number(modeOrAmt);
+      }
+      recalcCashChange();
+    }
+
+    function recalcCashChange() {
+      const recv = Number(document.getElementById('cashReceivedInput').value || 0);
+      const diff = recv - pendingCashDue;
+      const box = document.getElementById('changeDisplayBox');
+      const valEl = document.getElementById('cashChangeVal');
+      const okBtn = document.getElementById('confirmCashBtn');
+
+      if (recv <= 0 && pendingCashDue > 0) {
+        box.classList.add('short');
+        valEl.textContent = 'กรุณากรอกยอดเงินที่รับมา';
+        okBtn.disabled = true;
+      } else if (diff < -0.001) {
+        box.classList.add('short');
+        valEl.textContent = `เงินขาดอีก ${Math.abs(diff).toFixed(2)} ฿`;
+        okBtn.disabled = true;
+      } else {
+        box.classList.remove('short');
+        valEl.textContent = `${diff.toFixed(2)} ฿`;
+        okBtn.disabled = false;
+      }
+    }
+
+    function confirmCashCheckout() {
+      const recv = Number(document.getElementById('cashReceivedInput').value || 0);
+      if (recv < pendingCashDue - 0.001) return;
+      closeModal('cashModal');
+      finalizeBillWithMethod('เงินสด');
+    }
+
+    function openTransferModal() {
+      const slot = slots[activeKey];
+      if (Object.keys(slot.items).length === 0) return alert('ยังไม่มีรายการในบิลครับ');
+      const total = getSlotFinalAmount(slot);
+      if (isDeliverySlot(slot) && total <= 0) {
         return alert('กรุณากรอกยอดเงินที่ได้รับจริงจาก LINE MAN / Grab ก่อนปิดบิลครับ');
       }
+
+      document.getElementById('transferModalSlotLabel').textContent = slot.label;
+      document.getElementById('transferDueDisplay').textContent = `${total.toFixed(2)} ฿`;
+      document.getElementById('transferModal').classList.add('show');
+    }
+
+    function confirmTransferCheckout() {
+      closeModal('transferModal');
+      finalizeBillWithMethod('โอนเงิน / แอป');
+    }
+
+    function finalizeBillWithMethod(paymentMethod) {
+      const slot = slots[activeKey];
+      const entries = Object.entries(slot.items);
+      if (entries.length === 0) return;
+
+      const finalTotal = getSlotFinalAmount(slot);
+      slot.payment = paymentMethod;
 
       const itemSummary = [];
       entries.forEach(([id, qty]) => {
@@ -1795,7 +2024,7 @@
         date: new Date().toISOString().slice(0, 10),
         slot: slot.orderNo ? `${slot.label} (#${slot.orderNo})` : slot.label,
         items: itemSummary.join(', '),
-        payment: slot.payment,
+        payment: paymentMethod,
         note: slot.note,
         total: finalTotal
       };
