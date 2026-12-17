@@ -80,7 +80,7 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    /* Priority Order Queue Strip (Bigger & Easier to Tap) */
+    /* Priority Order Queue Strip */
     .kds-strip {
       background: #fffbeb;
       border: 2px solid #f59e0b;
@@ -116,25 +116,11 @@
       cursor: pointer;
       transition: transform 0.12s;
     }
-    .kds-card.addon-batch {
-      border-style: dashed;
-      border-color: #ea580c;
-    }
-    .kds-card.urgent {
-      border-color: #dc2626;
-      background: #fef2f2;
-    }
-    .kds-card.all-served {
-      border-style: solid;
-      border-color: #10b981;
-      background: #ecfdf5;
-    }
-    .kds-card.selected-kds {
-      outline: 3px solid #18181b;
-    }
-    .kds-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .kds-card.addon-batch { border-style: dashed; border-color: #ea580c; }
+    .kds-card.urgent { border-color: #dc2626; background: #fef2f2; }
+    .kds-card.all-served { border-style: solid; border-color: #10b981; background: #ecfdf5; }
+    .kds-card.selected-kds { outline: 3px solid #18181b; }
+    .kds-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .kds-badge-wrap { display: flex; align-items: center; gap: 6px; }
     .kds-badge {
       background: #18181b; color: #fbbf24; font-size: 13px; font-weight: 700;
@@ -156,7 +142,6 @@
       padding: 4px 8px; border-radius: 8px; font-weight: 700;
     }
 
-    /* Per-item serve rows for beef, pork, bread */
     .serve-track-list {
       display: flex; flex-direction: column; gap: 8px;
       border-top: 1px dashed #d1d5db; padding-top: 8px;
@@ -165,37 +150,23 @@
       background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px;
       padding: 8px 10px;
     }
-    .serve-item-row.is-done {
-      background: #ecfdf5; border-color: #10b981;
-    }
+    .serve-item-row.is-done { background: #ecfdf5; border-color: #10b981; }
     .serve-item-head {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
       font-size: 15px; font-weight: 700; color: #1f2937; margin-bottom: 7px;
       flex-wrap: wrap;
     }
-    .serve-item-status {
-      font-size: 13px; font-weight: 700; color: #b45309;
-    }
-    .serve-item-row.is-done .serve-item-status {
-      color: #047857;
-    }
-    .serve-item-btns {
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
+    .serve-item-status { font-size: 13px; font-weight: 700; color: #b45309; }
+    .serve-item-row.is-done .serve-item-status { color: #047857; }
+    .serve-item-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .srv-step-btn {
       border: 1.5px solid #9ca3af; background: #ffffff; color: #111827;
       border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .srv-step-btn:active { transform: scale(0.96); }
-    .srv-step-btn.hi {
-      background: #fef3c7; border-color: #f59e0b; color: #92400e;
-    }
-    .srv-step-btn.done {
-      background: #10b981; border-color: #059669; color: #fff;
-    }
-    .srv-step-btn.rst {
-      background: #f3f4f6; color: #4b5563; border-color: #d1d5db;
-    }
+    .srv-step-btn.hi { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .srv-step-btn.done { background: #10b981; border-color: #059669; color: #fff; }
+    .srv-step-btn.rst { background: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
 
     /* Table & Queue Bar */
     .queue-box {
@@ -213,14 +184,8 @@
     .dot.open { background: var(--red); }
     .dot.paid { background: var(--green); }
 
-    .queue-groups {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .q-group {
-      border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #fafafa;
-    }
+    .queue-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .q-group { border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #fafafa; }
     .q-group-title {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 11px; font-weight: 700; margin-bottom: 6px;
@@ -241,7 +206,7 @@
     .q-btn.status-open { background: #fef2f2; border-color: var(--red); color: #b91c1c; }
     .q-btn.status-paid { background: #ecfdf5; border-color: var(--green); color: #047857; }
 
-    /* POS Main Grid: Desktop + Landscape Mobile/iPad = 2 Columns */
+    /* POS Main Grid */
     .pos-layout {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -249,13 +214,11 @@
       align-items: start;
     }
 
-    /* Portrait Phone Only (< 600px) stacks vertically */
     @media (max-width: 599px) and (orientation: portrait) {
       .queue-groups { grid-template-columns: 1fr 1fr; }
       .pos-layout { grid-template-columns: 1fr; }
     }
 
-    /* Landscape Mobile & iPad Optimization (600px - 1024px) */
     @media (min-width: 600px) and (max-width: 1024px) {
       .topbar { padding: 6px 12px; }
       .brand h1 { font-size: 13px; }
@@ -272,7 +235,7 @@
       .bill-panel { position: sticky; top: 52px; }
     }
 
-    /* Menu Cards */
+    /* Menu Cards with Visual Thumbnails */
     .menu-section {
       background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px;
       border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
@@ -290,16 +253,45 @@
 
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .menu-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+      border: 1.5px solid var(--border); border-radius: 13px; padding: 10px;
       background: #fff; display: flex; flex-direction: column; justify-content: space-between;
     }
     .menu-card.combo-card {
       border: 1.5px solid #f59e0b;
       background: #fffbeb;
     }
-    .menu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
-    .menu-title { font-size: 13px; font-weight: 700; }
-    .menu-sub { font-size: 10px; color: #6b7280; margin-top: 1px; }
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .menu-left-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .menu-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 11px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .menu-thumb svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+    .menu-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .menu-sub { font-size: 10px; color: #6b7280; margin-top: 2px; }
     .menu-price { font-size: 11px; color: var(--orange-deep); font-weight: 700; margin-top: 2px; }
     .menu-price.special-active { color: #5b21b6; }
     .stock-tag {
@@ -377,21 +369,9 @@
       line-height: 1.25;
       text-align: center;
     }
-    .mode-pill.active-shop {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      color: #92400e;
-    }
-    .mode-pill.active-deliv {
-      background: #d1fae5;
-      border-color: #10b981;
-      color: #065f46;
-    }
-    .mode-pill.active-family {
-      background: #ede9fe;
-      border-color: #7c3aed;
-      color: #5b21b6;
-    }
+    .mode-pill.active-shop { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .mode-pill.active-deliv { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .mode-pill.active-family { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; }
 
     .delivery-box {
       background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px;
@@ -419,6 +399,8 @@
       padding: 6px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6;
     }
     .bill-row:last-child { border-bottom: none; }
+    .bill-item-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bill-mini-thumb { width: 24px; height: 24px; flex-shrink: 0; }
     .inline-beer-btn {
       border: 1.5px solid #a78bfa;
       background: #f5f3ff;
@@ -468,7 +450,7 @@
       padding: 11px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
-    /* Other Pages (Stock / Summary / Expenses) */
+    /* Other Pages */
     .panel-card {
       background: var(--card); border-radius: 14px; padding: 16px;
       border: 1px solid var(--border); margin-bottom: 14px;
@@ -515,9 +497,7 @@
       white-space: nowrap;
     }
     .filter-day-btn:active { transform: scale(0.97); }
-    .filter-day-btn.active-filter {
-      background: #18181b; color: #fbbf24; border-color: #18181b;
-    }
+    .filter-day-btn.active-filter { background: #18181b; color: #fbbf24; border-color: #18181b; }
 
     .big-csv-btn {
       background: #0284c7; color: #fff; border: none;
@@ -736,7 +716,6 @@
         <div class="stat-card"><small>ยอดขายสะสมทั้งหมด</small><strong id="statAllSales" style="color:#059669;">0.00 ฿</strong></div>
       </div>
 
-      <!-- Daily Sales & Item Breakdown Table -->
       <div class="panel-card">
         <div class="section-head">
           <span>📅 สรุปยอดขายรายวัน & ยอดขายรายเมนูแต่ละวัน</span>
@@ -798,7 +777,6 @@
         </div>
       </div>
 
-      <!-- Daily Expenses Summary Table -->
       <div class="panel-card">
         <div class="section-head">
           <span>📅 สรุปรายจ่ายแยกเป็นวันๆ</span>
@@ -863,6 +841,107 @@
   </div>
 
   <script>
+    // --- VISUAL SVG ARTWORK FOR EVERY MENU ITEM ---
+    const MENU_ART = {
+      combo: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF3C7"/>
+        <line x1="12" y1="50" x2="40" y2="14" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="20" y="24" width="14" height="9" rx="4" transform="rotate(-53 27 28)" fill="#991B1B"/>
+        <rect x="26" y="16" width="14" height="9" rx="4" transform="rotate(-53 33 20)" fill="#7F1D1D"/>
+        <line x1="26" y1="52" x2="52" y2="18" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="33" y="30" width="15" height="9" rx="4" transform="rotate(-53 40 34)" fill="#F97316"/>
+        <rect x="39" y="22" width="15" height="9" rx="4" transform="rotate(-53 46 26)" fill="#EA580C"/>
+      </svg>`,
+      beef: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2"/>
+        <line x1="14" y1="52" x2="48" y2="12" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+        <rect x="20" y="31" width="17" height="10" rx="4.5" transform="rotate(-50 28 36)" fill="#991B1B"/>
+        <rect x="27" y="22" width="17" height="10" rx="4.5" transform="rotate(-50 35 27)" fill="#7F1D1D"/>
+        <rect x="34" y="13" width="15" height="9" rx="4" transform="rotate(-50 41 17)" fill="#B91C1C"/>
+      </svg>`,
+      pork: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FFEDD5"/>
+        <line x1="14" y1="52" x2="48" y2="12" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+        <rect x="20" y="31" width="17" height="10" rx="4.5" transform="rotate(-50 28 36)" fill="#FB923C"/>
+        <rect x="27" y="22" width="17" height="10" rx="4.5" transform="rotate(-50 35 27)" fill="#EA580C"/>
+        <rect x="34" y="13" width="15" height="9" rx="4" transform="rotate(-50 41 17)" fill="#FDBA74"/>
+      </svg>`,
+      bread: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3"/>
+        <path d="M14 25C14 19 20 15 28 15H38C45 15 50 19 50 25V44C50 47 47 49 44 49H20C17 49 14 47 14 44V25Z" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
+        <path d="M18 25C18 21 22 18 28 18H38C43 18 46 21 46 25" stroke="#A16207" stroke-width="2" stroke-linecap="round"/>
+        <line x1="23" y1="29" x2="41" y2="29" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+        <line x1="23" y1="36" x2="41" y2="36" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      mala: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2"/>
+        <path d="M14 34H50C50 44 42 50 32 50C22 50 14 44 14 34Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+        <path d="M16 34C16 26 23 22 32 22C41 22 48 26 48 34H16Z" fill="#EF4444"/>
+        <circle cx="25" cy="28" r="2" fill="#FDE047"/>
+        <circle cx="33" cy="26" r="2" fill="#FBBF24"/>
+        <circle cx="39" cy="29" r="2" fill="#FEF08A"/>
+      </svg>`,
+      water: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#E0F2FE"/>
+        <rect x="27" y="10" width="10" height="6" rx="2" fill="#0284C7"/>
+        <path d="M23 20C23 17 26 16 32 16C38 16 41 17 41 20L43 25V50C43 52 41 54 39 54H25C23 54 21 52 21 50V25L23 20Z" fill="#BAE6FD" stroke="#0369A1" stroke-width="2"/>
+        <rect x="22" y="29" width="20" height="12" fill="#38BDF8"/>
+      </svg>`,
+      pepsi: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#DBEAFE"/>
+        <rect x="20" y="13" width="24" height="38" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/>
+        <path d="M20 26C26 22 38 30 44 26V36C38 40 26 32 20 36V26Z" fill="#EF4444"/>
+        <line x1="20" y1="31" x2="44" y2="31" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>`,
+      coke: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2"/>
+        <rect x="20" y="13" width="24" height="38" rx="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+        <rect x="21" y="26" width="22" height="11" fill="#F3F4F6"/>
+        <path d="M22 31.5C27 29 37 34 42 31.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      coke_zero: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#E5E7EB"/>
+        <rect x="20" y="13" width="24" height="38" rx="5" fill="#18181B" stroke="#09090B" stroke-width="2"/>
+        <rect x="21" y="26" width="22" height="11" fill="#EF4444"/>
+        <path d="M22 31.5C27 29 37 34 42 31.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      sprite: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#DCFCE7"/>
+        <rect x="20" y="13" width="24" height="38" rx="5" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+        <rect x="21" y="25" width="22" height="13" fill="#FEF08A"/>
+        <circle cx="32" cy="31.5" r="4" fill="#22C55E"/>
+      </svg>`,
+      fanta_red: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FFE4E6"/>
+        <rect x="20" y="13" width="24" height="38" rx="5" fill="#E11D48" stroke="#881337" stroke-width="2"/>
+        <circle cx="32" cy="31.5" r="7" fill="#FDA4AF"/>
+        <circle cx="32" cy="31.5" r="3.5" fill="#BE123C"/>
+      </svg>`,
+      fanta_green: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#D1FAE5"/>
+        <rect x="20" y="13" width="24" height="38" rx="5" fill="#059669" stroke="#064E3B" stroke-width="2"/>
+        <circle cx="32" cy="31.5" r="7" fill="#6EE7B7"/>
+        <circle cx="32" cy="31.5" r="3.5" fill="#047857"/>
+      </svg>`,
+      singha: `<svg viewBox="0 0 64 64" fill="none">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FACC15" stroke-width="2"/>
+        <!-- แก้วเบียร์สีเหลืองทองฟองขาว -->
+        <path d="M44 26H49C51.5 26 53 27.8 53 30.5V41.5C53 44.2 51.5 46 49 46H44" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="16" y="21" width="28" height="32" rx="5" fill="#FACC15" stroke="#B45309" stroke-width="2.2"/>
+        <rect x="17.5" y="26" width="25" height="25.5" rx="3.5" fill="#F59E0B"/>
+        <!-- ฟองเบียร์ขาวฟูด้านบน -->
+        <path d="M15 22C15 18 18 16 21 16C22.5 13 26.5 12 30 13.5C33.5 12 37.5 13 39 16C42 16 45 18 45 22C45 24.5 43 26 40 26H20C17 26 15 24.5 15 22Z" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+        <!-- เหรียญโลโก้สิงห์สีทองกลางแก้ว -->
+        <circle cx="30" cy="38" r="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+        <text x="30" y="41.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309">สิงห์</text>
+      </svg>`
+    };
+
+    function getMenuThumbHtml(id, sizeClass = 'menu-thumb') {
+      const svg = MENU_ART[id] || MENU_ART.beef;
+      return `<div class="${sizeClass}">${svg}</div>`;
+    }
+
     // --- DEFAULT MENU DATA ---
     const DEFAULT_MENUS = [
       { id: 'beef', name: 'เนื้อสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 7.5, deliveryPrice: 10, familyPrice: 7, steps: [1, 5, 10], stock: 200 },
@@ -1114,7 +1193,7 @@
       if (pageId === 'expense') renderExpenses();
     }
 
-    // --- PER-ITEM SERVE TRACKING (BEEF / PORK / BREAD) ---
+    // --- PER-ITEM SERVE TRACKING ---
     function serveBatchItemBy(batchId, itemId, deltaQty, event) {
       event.stopPropagation();
       if (!SERVE_TRACKED_IDS.includes(itemId)) return;
@@ -1187,7 +1266,7 @@
           return `
             <div class="serve-item-row ${itemDone ? 'is-done' : ''}">
               <div class="serve-item-head">
-                <span>${m.name}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;">${getMenuThumbHtml(itemId, 'bill-mini-thumb')}${m.name}</span>
                 <span class="serve-item-status">${itemDone ? `เสิร์ฟครบ ${ordered}/${ordered} ${m.unit} ✓` : `เสิร์ฟแล้ว ${served}/${ordered} (เหลือ ${rem})`}</span>
               </div>
               <div class="serve-item-btns">
@@ -1386,10 +1465,13 @@
       const comboCardHtml = `
         <div class="menu-card combo-card">
           <div class="menu-top">
-            <div>
-              <div class="menu-title">Combo Set ${curCombo > 0 ? `(เลือก ${curCombo} เซ็ต)` : ''}</div>
-              <div class="menu-sub">เนื้อสะเต๊ะ 7 ไม้ + หมูสะเต๊ะ 8 ไม้</div>
-              <div class="menu-price">${COMBO_PRICE} บาท / เซ็ต</div>
+            <div class="menu-left-row">
+              ${getMenuThumbHtml('combo')}
+              <div>
+                <div class="menu-title">Combo Set ${curCombo > 0 ? `(เลือก ${curCombo} เซ็ต)` : ''}</div>
+                <div class="menu-sub">เนื้อสะเต๊ะ 7 ไม้ + หมูสะเต๊ะ 8 ไม้</div>
+                <div class="menu-price">${COMBO_PRICE} บาท / เซ็ต</div>
+              </div>
             </div>
             <span class="stock-tag ${comboLow ? 'low' : ''}">เนื้อ ${beefMenu ? beefMenu.stock : 0} / หมู ${porkMenu ? porkMenu.stock : 0}</span>
           </div>
@@ -1421,9 +1503,12 @@
         return `
           <div class="menu-card">
             <div class="menu-top">
-              <div>
-                <div class="menu-title">${m.name}</div>
-                <div class="menu-price ${isSpecialPrice ? 'special-active' : ''}">${p} บาท / ${m.unit} ${isSpecialPrice ? '(เรทพิเศษ)' : ''}</div>
+              <div class="menu-left-row">
+                ${getMenuThumbHtml(m.id)}
+                <div>
+                  <div class="menu-title">${m.name}</div>
+                  <div class="menu-price ${isSpecialPrice ? 'special-active' : ''}">${p} บาท / ${m.unit} ${isSpecialPrice ? '(เรทพิเศษ)' : ''}</div>
+                </div>
               </div>
               <span class="stock-tag ${lowClass}">คลัง: ${m.stock}</span>
             </div>
@@ -1562,11 +1647,12 @@
           if (!m) return '';
           totalQty += qty;
           const unitP = getItemUnitPrice(slot, m);
+          const miniArt = getMenuThumbHtml(id, 'bill-mini-thumb');
 
           if (deliv) {
             return `
               <div class="bill-row">
-                <span><strong>${m.name}</strong> x ${qty} ${m.unit}</span>
+                <span class="bill-item-wrap">${miniArt}<strong>${m.name}</strong> x ${qty} ${m.unit}</span>
                 <span>(ตัดสต็อก)</span>
               </div>
             `;
@@ -1587,7 +1673,7 @@
             const extraCost = extraBeef * unitP;
             return `
               <div class="bill-row">
-                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cBeef} + แยก ${extraBeef} × ${unitP}฿)</small></span>
+                <span class="bill-item-wrap">${miniArt}<span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cBeef} + แยก ${extraBeef} × ${unitP}฿)</small></span></span>
                 <span>${extraCost.toFixed(2)} ฿</span>
               </div>
             `;
@@ -1599,7 +1685,7 @@
             const extraCost = extraPork * unitP;
             return `
               <div class="bill-row">
-                <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cPork} + แยก ${extraPork} × ${unitP}฿)</small></span>
+                <span class="bill-item-wrap">${miniArt}<span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#92400e;">(ใน Combo ${cPork} + แยก ${extraPork} × ${unitP}฿)</small></span></span>
                 <span>${extraCost.toFixed(2)} ฿</span>
               </div>
             `;
@@ -1607,7 +1693,7 @@
 
           return `
             <div class="bill-row">
-              <span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#6b7280;">(${unitP}฿)</small>${extraInlineBtn}</span>
+              <span class="bill-item-wrap">${miniArt}<span><strong>${m.name}</strong> x ${qty} ${m.unit} <small style="color:#6b7280;">(${unitP}฿)</small>${extraInlineBtn}</span></span>
               <span>${(qty * unitP).toFixed(2)} ฿</span>
             </div>
           `;
@@ -1751,9 +1837,12 @@
     function renderStock() {
       document.getElementById('stockListContainer').innerHTML = menus.map(m => `
         <div class="stock-row">
-          <div>
-            <strong>${m.name}</strong>
-            <div style="font-size:11px;color:#6b7280;">คงเหลือ: <strong style="color:${m.stock <= 10 ? '#dc2626' : '#059669'};font-size:14px;">${m.stock}</strong> ${m.unit}</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${getMenuThumbHtml(m.id, 'menu-thumb')}
+            <div>
+              <strong>${m.name}</strong>
+              <div style="font-size:11px;color:#6b7280;">คงเหลือ: <strong style="color:${m.stock <= 10 ? '#dc2626' : '#059669'};font-size:14px;">${m.stock}</strong> ${m.unit}</div>
+            </div>
           </div>
           <div class="stock-controls">
             <button onclick="adjustStock('${m.id}', 10)">+10</button>
