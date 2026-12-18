@@ -201,6 +201,7 @@
       display: flex; flex-direction: column; align-items: center; min-width: 58px;
       transition: all 0.12s;
     }
+    .q-btn.home-table { border-style: dashed; border-color: #7c3aed; background: #faf5ff; color: #4c1d95; }
     .q-btn span.sub { font-size: 9px; font-weight: 500; opacity: 0.9; }
     .q-btn.selected { outline: 2.5px solid #111827; transform: translateY(-1px); }
     .q-btn.status-open { background: #fef2f2; border-color: var(--red); color: #b91c1c; }
@@ -945,6 +946,24 @@
     const SPECIAL_RATE_PIN = '1234';
     let pendingPinAction = null;
 
+    const DINE_LABELS = {
+      1: 'โต๊ะ 1',
+      2: 'โต๊ะ 2',
+      3: 'โต๊ะ 3 (ข้างเคาเตอร์)',
+      4: 'โต๊ะ 4 (ใต้ต้นไม้)',
+      5: 'โต๊ะ 5 (โต๊ะเสา)',
+      6: 'โต๊ะ 6 (หน้าทีวี)',
+      7: 'โต๊ะ 7 (โต๊ะหน้ายิม)'
+    };
+
+    function getDineLabel(i) {
+      return DINE_LABELS[i] || `โต๊ะ ${i}`;
+    }
+
+    function getHomeLabel(i) {
+      return i === 1 ? 'โต๊ะในบ้าน' : `โต๊ะในบ้าน ${i}`;
+    }
+
     // --- VISUAL SVG ARTWORK FOR EVERY MENU ITEM ---
     const MENU_ART = {
       combo: `<svg viewBox="0 0 64 64" fill="none">
@@ -1094,7 +1113,10 @@
     let pendingCashDue = 0;
 
     let savedActive = JSON.parse(localStorage.getItem('satay_active_slots_v2')) || JSON.parse(localStorage.getItem('satay_active_slots_v1')) || {};
-    let counts = savedActive.counts || { dine: 6, take: 3, lm: 3, grab: 3 };
+    let counts = Object.assign({ dine: 7, home: 1, take: 3, lm: 3, grab: 3 }, savedActive.counts || {});
+    if (Number(counts.dine || 0) < 7) counts.dine = 7;
+    if (Number(counts.home || 0) < 1) counts.home = 1;
+
     let slots = savedActive.slots || {};
     let orderBatches = Array.isArray(savedActive.orderBatches) ? savedActive.orderBatches : [];
     let activeKey = 'dine-1';
@@ -1251,23 +1273,27 @@
 
     function initSlots() {
       const groups = [
-        { type: 'dine', prefix: 'โต๊ะ ' },
-        { type: 'take', prefix: 'กลับบ้าน ' },
-        { type: 'lm', prefix: 'LM ' },
-        { type: 'grab', prefix: 'Grab ' }
+        { type: 'dine', getLabel: getDineLabel },
+        { type: 'home', getLabel: getHomeLabel },
+        { type: 'take', getLabel: (i) => `กลับบ้าน ${i}` },
+        { type: 'lm', getLabel: (i) => `LM ${i}` },
+        { type: 'grab', getLabel: (i) => `Grab ${i}` }
       ];
       groups.forEach(g => {
         for (let i = 1; i <= counts[g.type]; i++) {
           const k = `${g.type}-${i}`;
           const defaultMode = (g.type === 'lm' || g.type === 'grab') ? 'delivery' : 'shop';
+          const expectedLabel = g.getLabel(i);
           if (!slots[k]) {
             slots[k] = {
-              key: k, type: g.type, label: `${g.prefix}${i}`,
+              key: k, type: g.type, label: expectedLabel,
               items: {}, comboCount: 0, status: 'empty', payment: 'เงินสด',
               note: '', orderNo: '', manualTotal: '', orderedAt: null,
               priceMode: defaultMode, singhaSpecial: false
             };
           } else {
+            if (g.type === 'dine' && i >= 3 && i <= 7) slots[k].label = expectedLabel;
+            if (g.type === 'home' && i === 1) slots[k].label = expectedLabel;
             if (slots[k].orderedAt === undefined) slots[k].orderedAt = null;
             if (slots[k].comboCount === undefined) slots[k].comboCount = 0;
             if (!slots[k].priceMode) slots[k].priceMode = defaultMode;
@@ -1545,25 +1571,64 @@
     function renderQueues() {
       initSlots();
       const container = document.getElementById('queueGroupsContainer');
-      const defs = [
-        { type: 'dine', title: '🍽️ ทานที่ร้าน', addable: false },
-        { type: 'take', title: '🛍️ กลับบ้าน', addable: true },
-        { type: 'lm', title: '🟢 LINE MAN', addable: true },
-        { type: 'grab', title: '🟩 Grab', addable: true }
-      ];
 
       let seatedDineCount = 0;
       let openCount = 0;
       Object.values(slots).forEach(s => {
         if (s.status === 'open') {
           openCount++;
-          if (s.type === 'dine') seatedDineCount++;
+          if (s.type === 'dine' || s.type === 'home') seatedDineCount++;
         }
       });
       document.getElementById('seatedCountBadge').textContent = `นั่งอยู่: ${seatedDineCount} โต๊ะ`;
       document.getElementById('openCountBadge').textContent = `ค้างจ่าย: ${openCount}`;
 
-      container.innerHTML = defs.map(d => {
+      // Group 1: ทานที่ร้าน (โต๊ะ 1-7 + โต๊ะในบ้าน อยู่ท้ายสุด)
+      let dineBtns = '';
+      for (let i = 1; i <= counts.dine; i++) {
+        const k = `dine-${i}`;
+        const s = slots[k];
+        const sel = k === activeKey ? 'selected' : '';
+        const st = s.status === 'open' ? 'status-open' : (s.status === 'paid' ? 'status-paid' : '');
+        const tot = s.manualTotal !== '' ? Number(s.manualTotal) : calcSlotAutoTotal(s);
+        let subText = 'ว่าง';
+        if (s.status === 'open') subText = `${tot.toFixed(0)}฿`;
+        if (s.status === 'paid') subText = 'จ่ายแล้ว ✓';
+        else if (s.priceMode === 'family') subText = 'คนรู้จัก';
+        else if (s.singhaSpecial) subText = 'เบียร์65';
+        dineBtns += `<button class="q-btn ${sel} ${st}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${subText}</span></button>`;
+      }
+      for (let i = 1; i <= counts.home; i++) {
+        const k = `home-${i}`;
+        const s = slots[k];
+        const sel = k === activeKey ? 'selected' : '';
+        const st = s.status === 'open' ? 'status-open' : (s.status === 'paid' ? 'status-paid' : '');
+        const tot = s.manualTotal !== '' ? Number(s.manualTotal) : calcSlotAutoTotal(s);
+        let subText = 'กินในบ้าน';
+        if (s.status === 'open') subText = `${tot.toFixed(0)}฿`;
+        if (s.status === 'paid') subText = 'จ่ายแล้ว ✓';
+        else if (s.priceMode === 'family') subText = 'คนรู้จัก';
+        else if (s.singhaSpecial) subText = 'เบียร์65';
+        dineBtns += `<button class="q-btn home-table ${sel} ${st}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${subText}</span></button>`;
+      }
+
+      const dineGroupHtml = `
+        <div class="q-group">
+          <div class="q-group-title">
+            <span>🍽️ ทานที่ร้าน</span>
+            <button class="add-q-btn" onclick="addQueue('home')">+ โต๊ะในบ้าน</button>
+          </div>
+          <div class="q-buttons">${dineBtns}</div>
+        </div>
+      `;
+
+      const otherDefs = [
+        { type: 'take', title: '🛍️ กลับบ้าน', addable: true },
+        { type: 'lm', title: '🟢 LINE MAN', addable: true },
+        { type: 'grab', title: '🟩 Grab', addable: true }
+      ];
+
+      const otherGroupsHtml = otherDefs.map(d => {
         let btns = '';
         for (let i = 1; i <= counts[d.type]; i++) {
           const k = `${d.type}-${i}`;
@@ -1589,6 +1654,8 @@
           </div>
         `;
       }).join('');
+
+      container.innerHTML = dineGroupHtml + otherGroupsHtml;
     }
 
     // --- MENUS ---
@@ -1771,7 +1838,9 @@
       document.getElementById('modeFamilyBtn').innerHTML = `${isFamily ? '✓ คนรู้จัก' : '🔒 คนรู้จัก'}<br><span style="font-size:9px;">หมู5/เนื้อ7/เบียร์65</span>`;
 
       document.getElementById('activeSlotTitle').textContent = slot.label;
-      if (isFamily) {
+      if (slot.type === 'home') {
+        document.getElementById('activeSlotSub').textContent = 'เฉพาะสั่งกินในบ้าน • ราคาหน้าร้าน';
+      } else if (isFamily) {
         document.getElementById('activeSlotSub').textContent = 'เรทคนรู้จัก / ครอบครัว • หมู 5 / เนื้อ 7 / เบียร์สิงห์ 65';
       } else if (deliv) {
         document.getElementById('activeSlotSub').textContent = 'เดลิเวอรี • กดเลือกเมนูเพื่อตัดสต็อก + กรอกยอดรับจริงเอง';
@@ -2467,7 +2536,9 @@
             });
             const currentStr = JSON.stringify({ counts, slots, orderBatches });
             if (incomingStr !== currentStr) {
-              counts = data.activeState.counts || counts;
+              counts = Object.assign({ dine: 7, home: 1, take: 3, lm: 3, grab: 3 }, data.activeState.counts || {});
+              if (Number(counts.dine || 0) < 7) counts.dine = 7;
+              if (Number(counts.home || 0) < 1) counts.home = 1;
               slots = data.activeState.slots;
               orderBatches = Array.isArray(data.activeState.orderBatches) ? data.activeState.orderBatches : [];
               initSlots();
