@@ -455,6 +455,13 @@
     .mode-pill.active-shop { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .mode-pill.active-deliv { background: #d1fae5; border-color: #10b981; color: #065f46; }
     .mode-pill.active-family { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; }
+    .mode-pill:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      background: #e5e7eb;
+      border-color: #d1d5db;
+      color: #9ca3af;
+    }
 
     .delivery-box {
       background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px;
@@ -765,7 +772,7 @@
 
     <div class="top-actions">
       <button class="pill-btn sms-pill" onclick="openSmsHistoryModal()">💸 ประวัติเงินโอนเข้า (<span id="smsCountBadge">0</span>)</button>
-      <button class="pill-btn" onclick="openPriceModal()">⚙️ ตั้งราคาหน้าร้าน / แอป</button>
+      <button class="pill-btn" onclick="openPriceModal()">⚙️ ตั้งราคาสินค้า (หน้าร้าน & แอป)</button>
       <button class="pill-btn" id="syncStatusBtn" onclick="openSyncModal()">☁️ เชื่อมหลายเครื่อง</button>
     </div>
 
@@ -1082,7 +1089,7 @@
   <div class="modal-backdrop" id="priceModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3>⚙️ ตั้งราคาขาย (หน้าร้าน vs Grab / LINE MAN)</h3>
+        <h3>⚙️ ตั้งราคาขาย (ใช้ราคาเดียวกันทั้งหน้าร้าน & แอป)</h3>
         <button class="modal-close" onclick="closeModal('priceModal')">ปิด</button>
       </div>
       <div id="priceEditorList"></div>
@@ -1229,18 +1236,18 @@
 
     // --- DEFAULT MENU DATA ---
     const DEFAULT_MENUS = [
-      { id: 'beef', name: 'เนื้อสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 7.5, deliveryPrice: 10, familyPrice: 7, steps: [1, 5, 10], stock: 200 },
-      { id: 'pork', name: 'หมูสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 6, deliveryPrice: 8, familyPrice: 5, steps: [1, 5, 10], stock: 300 },
-      { id: 'bread', name: 'ขนมปังปิ้ง', unit: 'แผ่น', cat: 'food', price: 5, deliveryPrice: 7, steps: [1, 2, 5], stock: 100 },
-      { id: 'mala', name: 'ผงหมาล่า', unit: 'ถ้วย', cat: 'food', price: 10, deliveryPrice: 15, steps: [1, 2, 5], stock: 50 },
-      { id: 'water', name: 'น้ำดื่ม', unit: 'ขวด', cat: 'drink', price: 10, deliveryPrice: 15, steps: [1, 2, 5], stock: 48 },
-      { id: 'pepsi', name: 'เป๊ปซี่', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
-      { id: 'coke', name: 'โค้ก', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
-      { id: 'coke_zero', name: 'โค้กซีโร่', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
-      { id: 'sprite', name: 'สไปรท์', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
-      { id: 'fanta_red', name: 'น้ำแดงแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
-      { id: 'fanta_green', name: 'น้ำเขียวแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 25, steps: [1, 2, 5], stock: 24 },
-      { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 85, familyPrice: 65, steps: [1, 2, 3], stock: 24 }
+      { id: 'beef', name: 'เนื้อสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 7.5, deliveryPrice: 7.5, familyPrice: 7, steps: [1, 5, 10], stock: 200 },
+      { id: 'pork', name: 'หมูสะเต๊ะ', unit: 'ไม้', cat: 'food', price: 6, deliveryPrice: 6, familyPrice: 5, steps: [1, 5, 10], stock: 300 },
+      { id: 'bread', name: 'ขนมปังปิ้ง', unit: 'แผ่น', cat: 'food', price: 5, deliveryPrice: 5, steps: [1, 2, 5], stock: 100 },
+      { id: 'mala', name: 'ผงหมาล่า', unit: 'ถ้วย', cat: 'food', price: 10, deliveryPrice: 10, steps: [1, 2, 5], stock: 50 },
+      { id: 'water', name: 'น้ำดื่ม', unit: 'ขวด', cat: 'drink', price: 10, deliveryPrice: 10, steps: [1, 2, 5], stock: 48 },
+      { id: 'pepsi', name: 'เป๊ปซี่', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 20, steps: [1, 2, 5], stock: 24 },
+      { id: 'coke', name: 'โค้ก', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 20, steps: [1, 2, 5], stock: 24 },
+      { id: 'coke_zero', name: 'โค้กซีโร่', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 20, steps: [1, 2, 5], stock: 24 },
+      { id: 'sprite', name: 'สไปรท์', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 20, steps: [1, 2, 5], stock: 24 },
+      { id: 'fanta_red', name: 'น้ำแดงแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 20, steps: [1, 2, 5], stock: 24 },
+      { id: 'fanta_green', name: 'น้ำเขียวแฟนต้า', unit: 'กระป๋อง', cat: 'drink', price: 20, deliveryPrice: 20, steps: [1, 2, 5], stock: 24 },
+      { id: 'singha', name: 'เบียร์สิงห์', unit: 'ขวด', cat: 'drink', price: 75, deliveryPrice: 75, familyPrice: 65, steps: [1, 2, 3], stock: 24 }
     ];
 
     const COMBO_BEEF_QTY = 7;
@@ -1257,7 +1264,7 @@
         return old ? {
           ...def,
           price: old.price,
-          deliveryPrice: old.deliveryPrice,
+          deliveryPrice: old.price,
           familyPrice: old.familyPrice !== undefined ? old.familyPrice : def.familyPrice,
           stock: old.stock
         } : def;
@@ -1275,8 +1282,10 @@
     let expensePayMethod = 'ตัดเงินสด';
 
     let autoSyncTimer = null;
+    let smsSyncTimer = null;
     let slotPushTimer = null;
     let isSyncing = false;
+    let isSyncingSms = false;
     let lastLocalSlotEdit = 0;
     let selectedSalesDay = '';
     let selectedExpenseDay = '';
@@ -1801,9 +1810,14 @@
       renderBill();
     }
 
+    function isShopOrTakeSlot(slot) {
+      return slot && (slot.type === 'dine' || slot.type === 'home' || slot.type === 'take');
+    }
+
     function getEffectiveMode(slot) {
       if (slot.priceMode === 'family') return 'family';
       if (slot.type === 'lm' || slot.type === 'grab') return 'delivery';
+      if (isShopOrTakeSlot(slot)) return 'shop';
       if (slot.priceMode === 'delivery') return 'delivery';
       return 'shop';
     }
@@ -1818,9 +1832,6 @@
         if (menuItem.familyPrice !== undefined) return Number(menuItem.familyPrice);
         return Number(menuItem.price);
       }
-      if (mode === 'delivery') {
-        return Number(menuItem.deliveryPrice);
-      }
       if (menuItem.id === 'singha' && slot.singhaSpecial) {
         return menuItem.familyPrice !== undefined ? Number(menuItem.familyPrice) : 65;
       }
@@ -1829,6 +1840,7 @@
 
     function applyPriceMode(mode) {
       const slot = slots[activeKey];
+      if (mode === 'delivery' && isShopOrTakeSlot(slot)) return;
       slot.priceMode = mode;
       if (mode === 'family') {
         slot.singhaSpecial = true;
@@ -1842,6 +1854,8 @@
     }
 
     function setSlotPriceMode(mode) {
+      const slot = slots[activeKey];
+      if (mode === 'delivery' && isShopOrTakeSlot(slot)) return;
       if (mode === 'family') {
         onFamilyModeClick();
         return;
@@ -2160,8 +2174,12 @@
       const isFamily = mode === 'family';
       const isAppChannel = slot.type === 'lm' || slot.type === 'grab';
 
+      const lockDeliveryBtn = isShopOrTakeSlot(slot);
+      const delivBtnEl = document.getElementById('modeDelivBtn');
       document.getElementById('modeShopBtn').className = `mode-pill ${mode === 'shop' ? 'active-shop' : ''}`;
-      document.getElementById('modeDelivBtn').className = `mode-pill ${mode === 'delivery' ? 'active-deliv' : ''}`;
+      delivBtnEl.className = `mode-pill ${mode === 'delivery' ? 'active-deliv' : ''}`;
+      delivBtnEl.disabled = lockDeliveryBtn;
+      delivBtnEl.innerHTML = lockDeliveryBtn ? '🔒 ราคาแอป' : '🛵 ราคาแอป';
       document.getElementById('modeFamilyBtn').className = `mode-pill ${mode === 'family' ? 'active-family' : ''}`;
       document.getElementById('modeFamilyBtn').innerHTML = `${isFamily ? '✓ คนรู้จัก' : '🔒 คนรู้จัก'}<br><span style="font-size:9px;">หมู5/เนื้อ7/เบียร์65</span>`;
 
@@ -2798,10 +2816,9 @@
     // --- MODALS & REAL-TIME CLOUD SYNC ---
     function openPriceModal() {
       document.getElementById('priceEditorList').innerHTML = menus.map(m => `
-        <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f3f4f6;font-size:12px;">
-          <strong>${m.name}</strong>
-          <div><small>หน้าร้าน:</small><input type="number" step="0.5" id="pr-shop-${m.id}" value="${m.price}" style="width:100%;padding:5px;border:1px solid #d1d5db;border-radius:6px;" /></div>
-          <div><small>ราคาแอป:</small><input type="number" step="0.5" id="pr-del-${m.id}" value="${m.deliveryPrice}" style="width:100%;padding:5px;border:1px solid #d1d5db;border-radius:6px;" /></div>
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:13px;">
+          <strong>${m.name} <small style="color:#6b7280;">(/${m.unit})</small></strong>
+          <div><small style="color:#6b7280;">ราคา (หน้าร้าน & แอป):</small><input type="number" step="0.5" id="pr-shop-${m.id}" value="${m.price}" style="width:100%;padding:6px;border:1px solid #d1d5db;border-radius:6px;font-weight:700;" /></div>
         </div>
       `).join('');
       document.getElementById('priceModal').classList.add('show');
@@ -2809,8 +2826,9 @@
 
     function saveCustomPrices() {
       menus.forEach(m => {
-        m.price = Number(document.getElementById(`pr-shop-${m.id}`).value) || m.price;
-        m.deliveryPrice = Number(document.getElementById(`pr-del-${m.id}`).value) || m.deliveryPrice;
+        const newPrice = Number(document.getElementById(`pr-shop-${m.id}`).value) || m.price;
+        m.price = newPrice;
+        m.deliveryPrice = newPrice;
       });
       saveLocal();
       closeModal('priceModal');
@@ -2856,26 +2874,46 @@
       }).catch(() => {});
     }
 
-    function syncFromCloud(isSilent = false) {
-      if (!gasUrl || isSyncing) return;
-      isSyncing = true;
-      const smsEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}action=sms`;
-      const fetchMain = fetch(gasUrl).then(r => r.json()).catch(() => ({}));
-      const fetchSms = fetch(smsEndpoint).then(r => r.json()).catch(() => ({}));
+    function fetchJsonWithTimeout(url, timeoutMs = 6500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { signal: controller.signal, cache: 'no-store' })
+        .then(r => r.json())
+        .finally(() => clearTimeout(timer));
+    }
 
-      Promise.all([fetchMain, fetchSms])
-        .then(([data, smsData]) => {
+    function syncSmsOnly() {
+      if (!gasUrl || isSyncingSms) return;
+      isSyncingSms = true;
+      const smsEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}action=sms&limit=25&_t=${Date.now()}`;
+      fetchJsonWithTimeout(smsEndpoint, 6500)
+        .then(smsData => {
+          const incomingSms = (smsData && Array.isArray(smsData.rows))
+            ? smsData.rows
+            : (smsData && Array.isArray(smsData.sms) ? smsData.sms : null);
+          if (incomingSms) {
+            processIncomingSmsList(incomingSms);
+          }
+        })
+        .catch(() => {})
+        .finally(() => { isSyncingSms = false; });
+    }
+
+    function syncFromCloud(isSilent = false) {
+      if (!gasUrl) return;
+      syncSmsOnly();
+      if (isSyncing) return;
+      isSyncing = true;
+      const mainEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+
+      fetchJsonWithTimeout(mainEndpoint, 9000)
+        .then(data => {
+          if (!data || typeof data !== 'object') return;
           let changed = false;
           let slotsChanged = false;
 
-          const incomingSms = (smsData && Array.isArray(smsData.rows))
-            ? smsData.rows
-            : ((smsData && Array.isArray(smsData.sms))
-              ? smsData.sms
-              : (data && Array.isArray(data.sms) ? data.sms : null));
-
-          if (incomingSms) {
-            processIncomingSmsList(incomingSms);
+          if (Array.isArray(data.sms)) {
+            processIncomingSmsList(data.sms);
           }
 
           if (data.sales && JSON.stringify(data.sales) !== JSON.stringify(sales)) {
@@ -2934,7 +2972,16 @@
     }
 
     function startAutoSync() {
+      if (smsSyncTimer) clearInterval(smsSyncTimer);
       if (autoSyncTimer) clearInterval(autoSyncTimer);
+
+      // Fast loop (3s): poll lightweight SMS_Log tail only
+      smsSyncTimer = setInterval(() => {
+        if (!gasUrl) return;
+        syncSmsOnly();
+      }, 3000);
+
+      // Background loop (25s): sync full tables/sales/stock without blocking SMS popups
       autoSyncTimer = setInterval(() => {
         if (!gasUrl) return;
         const activeEl = document.activeElement;
@@ -2943,7 +2990,7 @@
         if (!isTyping && !hasOpenModal) {
           syncFromCloud(true);
         }
-      }, 4000);
+      }, 25000);
     }
 
     function copyGasScript() {
@@ -2953,19 +3000,33 @@
 
   if (action === 'sms') {
     const sh = ss.getSheetByName('SMS_Log');
-    const rows = sh ? sh.getDataRange().getValues() : [];
+    if (!sh) {
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', rows: [] })).setMimeType(ContentService.MimeType.JSON);
+    }
+    const lastRow = sh.getLastRow();
+    if (lastRow < 2) {
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', rows: [] })).setMimeType(ContentService.MimeType.JSON);
+    }
+    const limit = Math.min(50, Math.max(5, Number((e && e.parameter && e.parameter.limit) || 25)));
+    const startRow = Math.max(2, lastRow - limit + 1);
+    const numRows = lastRow - startRow + 1;
+    const rows = sh.getRange(startRow, 1, numRows, 3).getValues();
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'ok', rows: rows }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  const getRows = (name) => {
+  const getRows = (name, maxTail) => {
     const sh = ss.getSheetByName(name);
     if (!sh) return [];
-    const data = sh.getDataRange().getValues();
-    if (data.length < 2) return [];
-    const headers = data[0];
-    return data.slice(1).map(r => {
+    const lastRow = sh.getLastRow();
+    const lastCol = sh.getLastColumn();
+    if (lastRow < 2 || lastCol < 1) return [];
+    const headers = sh.getRange(1, 1, 1, lastCol).getValues()[0];
+    const startRow = maxTail ? Math.max(2, lastRow - maxTail + 1) : 2;
+    const numRows = lastRow - startRow + 1;
+    const data = sh.getRange(startRow, 1, numRows, lastCol).getValues();
+    return data.map(r => {
       let obj = {};
       headers.forEach((h, i) => obj[h] = r[i]);
       return obj;
@@ -2981,10 +3042,10 @@
   }
   return ContentService.createTextOutput(JSON.stringify({
     status: 'ok',
-    sales: getRows('Sales').reverse(),
-    expenses: getRows('Expenses').reverse(),
+    sales: getRows('Sales', 120).reverse(),
+    expenses: getRows('Expenses', 120).reverse(),
     stock: getRows('Stock'),
-    sms: getRows('SMS_Log'),
+    sms: getRows('SMS_Log', 25),
     activeState: activeState
   })).setMimeType(ContentService.MimeType.JSON);
 }
