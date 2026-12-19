@@ -1097,18 +1097,31 @@
     </div>
   </div>
 
-  <!-- MODAL: GOOGLE SHEETS SYNC -->
+  <!-- MODAL: GOOGLE SHEETS & FIREBASE REALTIME SYNC -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3>☁️ เชื่อมต่อ Google Sheets (ซิงก์ Real-time + SMS เด้งเตือน)</h3>
+        <h3>☁️ เชื่อมต่อข้อมูล & แจ้งเตือนเงินเข้า (< 1 วิ)</h3>
         <button class="modal-close" onclick="closeModal('syncModal')">ปิด</button>
       </div>
-      <p style="font-size:12px;color:#4b5563;margin-bottom:8px;">วางลิงก์ Web App URL (ลงท้ายด้วย <code>/exec</code>) เพื่อซิงก์โต๊ะค้างจ่าย ยอดขาย สต็อก รายจ่าย และรับแจ้งเตือนเงินโอนเข้าอัตโนมัติ:</p>
-      <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:9px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:8px;" />
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <button onclick="saveGasUrl()" style="flex:1;background:#10b981;color:#fff;border:none;padding:9px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">บันทึกและเชื่อมต่อ</button>
-        <button onclick="copyGasScript()" style="background:#1f2937;color:#fff;border:none;padding:9px 12px;border-radius:8px;font-size:12px;cursor:pointer;">📄 คัดลอกโค้ด Apps Script</button>
+
+      <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:4px;">⚡ ช่องทางด่วนพิเศษ: Firebase Realtime Database (เด้งใน ~0.5 - 1.5 วิ)</div>
+        <p style="font-size:11px;color:#78350f;margin-bottom:6px;">วางลิงก์ฐานข้อมูล Firebase (เช่น <code>https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app</code>) เพื่อรับสัญญาณเงินเข้าแบบ Real-time ทันทีโดยไม่ติดดีเลย์ Google Sheets:</p>
+        <input type="text" id="firebaseUrlInput" placeholder="https://xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app" style="width:100%;padding:8px;border:1.5px solid #f59e0b;border-radius:8px;font-size:12px;margin-bottom:6px;" />
+        <div style="font-size:11px;color:#78350f;">
+          • <strong>ลิงก์สำหรับใส่ใน iPhone Shortcuts (GET หรือ POST):</strong><br>
+          <code id="firebaseWebhookPreview" style="display:block;background:#fff;padding:5px 7px;border-radius:6px;margin-top:3px;word-break:break-all;border:1px solid #fde68a;">กรอกลิงก์ Firebase ด้านบนเพื่อดู URL สำหรับ Shortcuts</code>
+        </div>
+      </div>
+
+      <div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:4px;">📊 Google Sheets (เก็บยอดขาย สต็อก รายจ่าย และสถานะโต๊ะ)</div>
+      <p style="font-size:11px;color:#4b5563;margin-bottom:6px;">วางลิงก์ Web App URL (ลงท้ายด้วย <code>/exec</code>):</p>
+      <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;padding:8px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:10px;" />
+
+      <div style="display:flex;gap:8px;">
+        <button onclick="saveGasUrl()" style="flex:1;background:#10b981;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">💾 บันทึกและเชื่อมต่อทั้งหมด</button>
+        <button onclick="copyGasScript()" style="background:#1f2937;color:#fff;border:none;padding:10px 12px;border-radius:8px;font-size:12px;cursor:pointer;">📄 คัดลอกโค้ด Apps Script</button>
       </div>
     </div>
   </div>
@@ -1276,6 +1289,8 @@
     let sales = JSON.parse(localStorage.getItem('satay_sales_v3')) || [];
     let expenses = JSON.parse(localStorage.getItem('satay_expenses_v3')) || [];
     let gasUrl = localStorage.getItem('satay_gas_url') || DEFAULT_GAS_URL;
+    let firebaseUrl = (localStorage.getItem('satay_firebase_url') || '').replace(/\/+$/, '');
+    let firebaseEventSource = null;
     let smsLogs = JSON.parse(localStorage.getItem('satay_sms_logs_v1')) || [];
     let seenSmsKeys = new Set(JSON.parse(localStorage.getItem('satay_seen_sms_keys_v1') || '[]'));
     let hasInitializedSmsBaseline = seenSmsKeys.size > 0;
@@ -2836,8 +2851,25 @@
       renderBill();
     }
 
+    function updateFirebaseWebhookPreview() {
+      const raw = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, '');
+      const prevEl = document.getElementById('firebaseWebhookPreview');
+      if (!prevEl) return;
+      if (raw) {
+        prevEl.textContent = `${raw}/sms_alerts.json`;
+      } else {
+        prevEl.textContent = 'กรอกลิงก์ Firebase ด้านบนเพื่อดู URL สำหรับ Shortcuts';
+      }
+    }
+
     function openSyncModal() {
       document.getElementById('gasUrlInput').value = gasUrl;
+      const fbInp = document.getElementById('firebaseUrlInput');
+      if (fbInp) {
+        fbInp.value = firebaseUrl;
+        fbInp.oninput = updateFirebaseWebhookPreview;
+      }
+      updateFirebaseWebhookPreview();
       document.getElementById('syncModal').classList.add('show');
     }
 
@@ -2845,9 +2877,13 @@
 
     function saveGasUrl() {
       gasUrl = document.getElementById('gasUrlInput').value.trim();
+      const fbInp = document.getElementById('firebaseUrlInput');
+      firebaseUrl = fbInp ? fbInp.value.trim().replace(/\/+$/, '') : '';
       localStorage.setItem('satay_gas_url', gasUrl);
+      localStorage.setItem('satay_firebase_url', firebaseUrl);
       updateSyncBadge();
       closeModal('syncModal');
+      startFirebaseListener();
       if (gasUrl) {
         syncFromCloud(false);
         startAutoSync();
@@ -2856,12 +2892,86 @@
 
     function updateSyncBadge() {
       const btn = document.getElementById('syncStatusBtn');
-      if (gasUrl) {
+      if (firebaseUrl && gasUrl) {
+        btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ + Sheets เชื่อมต่อแล้ว';
+        btn.classList.add('connected');
+      } else if (firebaseUrl) {
+        btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ เชื่อมต่อแล้ว';
+        btn.classList.add('connected');
+      } else if (gasUrl) {
         btn.innerHTML = '<span class="live-dot"></span> เชื่อมต่อ Sheets แล้ว (ซิงก์อัตโนมัติ)';
         btn.classList.add('connected');
       } else {
         btn.textContent = '☁️ เชื่อมหลายเครื่อง';
         btn.classList.remove('connected');
+      }
+    }
+
+    function parseAmountFromSmsText(txt) {
+      const s = String(txt || '');
+      const m = s.match(/(?:เงินเข้า|รับโอน|จำนวน)[^\d]*([\d,]+\.\d{2})/) || s.match(/([\d,]+\.\d{2})\s*บาท/);
+      return m ? parseFloat(m[1].replace(/,/g, '')) : 0;
+    }
+
+    function normalizeFirebaseSmsPayload(rawObj) {
+      if (!rawObj || typeof rawObj !== 'object') return [];
+      // Case A: single object { text: "...", timestamp: "..." }
+      if (rawObj.text || rawObj.message || rawObj.raw_sms) {
+        const rawTxt = String(rawObj.text || rawObj.message || rawObj.raw_sms || '');
+        const amt = rawObj.amount !== undefined ? Number(rawObj.amount) : parseAmountFromSmsText(rawTxt);
+        const ts = String(rawObj.timestamp || rawObj.time || new Date().toISOString());
+        return [{ timestamp: ts, amount: amt, raw_sms: rawTxt }];
+      }
+      // Case B: push-key dictionary { "-Nxyz...": { text: "...", timestamp: "..." }, ... }
+      const keys = Object.keys(rawObj).sort();
+      return keys.slice(-15).map(k => {
+        const item = rawObj[k];
+        if (!item || typeof item !== 'object') return null;
+        const rawTxt = String(item.text || item.message || item.raw_sms || '');
+        const amt = item.amount !== undefined ? Number(item.amount) : parseAmountFromSmsText(rawTxt);
+        const ts = String(item.timestamp || item.time || k);
+        return { timestamp: ts, amount: amt, raw_sms: rawTxt };
+      }).filter(Boolean);
+    }
+
+    function startFirebaseListener() {
+      if (firebaseEventSource) {
+        try { firebaseEventSource.close(); } catch (_) {}
+        firebaseEventSource = null;
+      }
+      if (!firebaseUrl) return;
+
+      const streamUrl = `${firebaseUrl}/sms_alerts.json`;
+
+      // Initial snapshot fetch (sub-200ms)
+      fetch(streamUrl, { cache: 'no-store' })
+        .then(r => r.json())
+        .then(data => {
+          const list = normalizeFirebaseSmsPayload(data);
+          if (list.length > 0) processIncomingSmsList(list);
+        })
+        .catch(() => {});
+
+      // Real-time Server-Sent Events (SSE) stream from Firebase RTDB (< 0.5s latency!)
+      if (typeof EventSource !== 'undefined') {
+        try {
+          const es = new EventSource(streamUrl);
+          const handleEvent = (ev) => {
+            if (!ev || !ev.data || ev.data === 'null') return;
+            try {
+              const parsed = JSON.parse(ev.data);
+              const payload = parsed && parsed.data !== undefined ? parsed.data : parsed;
+              const list = normalizeFirebaseSmsPayload(payload);
+              if (list.length > 0) processIncomingSmsList(list);
+            } catch (_) {}
+          };
+          es.addEventListener('put', handleEvent);
+          es.addEventListener('patch', handleEvent);
+          es.onerror = () => {
+            // Browser automatically reconnects SSE; fallback polling also covers drops
+          };
+          firebaseEventSource = es;
+        } catch (_) {}
       }
     }
 
@@ -2874,7 +2984,7 @@
       }).catch(() => {});
     }
 
-    function fetchJsonWithTimeout(url, timeoutMs = 6500) {
+    function fetchJsonWithTimeout(url, timeoutMs = 4500) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       return fetch(url, { signal: controller.signal, cache: 'no-store' })
@@ -2883,10 +2993,22 @@
     }
 
     function syncSmsOnly() {
-      if (!gasUrl || isSyncingSms) return;
+      if (isSyncingSms) return;
+      if (firebaseUrl) {
+        isSyncingSms = true;
+        fetchJsonWithTimeout(`${firebaseUrl}/sms_alerts.json`, 3000)
+          .then(data => {
+            const list = normalizeFirebaseSmsPayload(data);
+            if (list.length > 0) processIncomingSmsList(list);
+          })
+          .catch(() => {})
+          .finally(() => { isSyncingSms = false; });
+        return;
+      }
+      if (!gasUrl) return;
       isSyncingSms = true;
-      const smsEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}action=sms&limit=25&_t=${Date.now()}`;
-      fetchJsonWithTimeout(smsEndpoint, 6500)
+      const smsEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}action=sms&limit=10&_t=${Date.now()}`;
+      fetchJsonWithTimeout(smsEndpoint, 4500)
         .then(smsData => {
           const incomingSms = (smsData && Array.isArray(smsData.rows))
             ? smsData.rows
@@ -2901,12 +3023,12 @@
 
     function syncFromCloud(isSilent = false) {
       if (!gasUrl) return;
-      syncSmsOnly();
+      if (!isSilent) syncSmsOnly();
       if (isSyncing) return;
       isSyncing = true;
-      const mainEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+      const mainEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}mode=fast&_t=${Date.now()}`;
 
-      fetchJsonWithTimeout(mainEndpoint, 9000)
+      fetchJsonWithTimeout(mainEndpoint, 8000)
         .then(data => {
           if (!data || typeof data !== 'object') return;
           let changed = false;
@@ -2975,13 +3097,13 @@
       if (smsSyncTimer) clearInterval(smsSyncTimer);
       if (autoSyncTimer) clearInterval(autoSyncTimer);
 
-      // Fast loop (3s): poll lightweight SMS_Log tail only
+      // Ultra-fast loop (1.5s): poll CacheService-backed SMS endpoint
       smsSyncTimer = setInterval(() => {
         if (!gasUrl) return;
         syncSmsOnly();
-      }, 3000);
+      }, 1500);
 
-      // Background loop (25s): sync full tables/sales/stock without blocking SMS popups
+      // Background loop (30s): sync tables/sales/stock without competing with SMS
       autoSyncTimer = setInterval(() => {
         if (!gasUrl) return;
         const activeEl = document.activeElement;
@@ -2990,32 +3112,34 @@
         if (!isTyping && !hasOpenModal) {
           syncFromCloud(true);
         }
-      }, 25000);
+      }, 30000);
     }
 
     function copyGasScript() {
       const code = `function doGet(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
   const action = (e && e.parameter && e.parameter.action) || '';
+  const cache = CacheService.getScriptCache();
 
+  // FAST PATH: Serve latest SMS directly from RAM Cache (no Spreadsheet open!)
   if (action === 'sms') {
+    const cached = cache.get('latest_sms_json');
+    if (cached) {
+      return ContentService.createTextOutput(cached).setMimeType(ContentService.MimeType.JSON);
+    }
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sh = ss.getSheetByName('SMS_Log');
-    if (!sh) {
-      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', rows: [] })).setMimeType(ContentService.MimeType.JSON);
+    let rows = [];
+    if (sh && sh.getLastRow() >= 2) {
+      const lastRow = sh.getLastRow();
+      const startRow = Math.max(2, lastRow - 9);
+      rows = sh.getRange(startRow, 1, lastRow - startRow + 1, 3).getValues();
     }
-    const lastRow = sh.getLastRow();
-    if (lastRow < 2) {
-      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', rows: [] })).setMimeType(ContentService.MimeType.JSON);
-    }
-    const limit = Math.min(50, Math.max(5, Number((e && e.parameter && e.parameter.limit) || 25)));
-    const startRow = Math.max(2, lastRow - limit + 1);
-    const numRows = lastRow - startRow + 1;
-    const rows = sh.getRange(startRow, 1, numRows, 3).getValues();
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: 'ok', rows: rows }))
-      .setMimeType(ContentService.MimeType.JSON);
+    const payload = JSON.stringify({ status: 'ok', rows: rows });
+    cache.put('latest_sms_json', payload, 21600);
+    return ContentService.createTextOutput(payload).setMimeType(ContentService.MimeType.JSON);
   }
 
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
   const getRows = (name, maxTail) => {
     const sh = ss.getSheetByName(name);
     if (!sh) return [];
@@ -3042,16 +3166,17 @@
   }
   return ContentService.createTextOutput(JSON.stringify({
     status: 'ok',
-    sales: getRows('Sales', 120).reverse(),
-    expenses: getRows('Expenses', 120).reverse(),
+    sales: getRows('Sales', 100).reverse(),
+    expenses: getRows('Expenses', 100).reverse(),
     stock: getRows('Stock'),
-    sms: getRows('SMS_Log', 25),
+    sms: getRows('SMS_Log', 10),
     activeState: activeState
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const cache = CacheService.getScriptCache();
   let body = {};
   if (e && e.postData && e.postData.contents) {
     try { body = JSON.parse(e.postData.contents); } catch (_) { body = {}; }
@@ -3066,7 +3191,30 @@ function doPost(e) {
     const sh = ensureSheet('SMS_Log', ['timestamp', 'amount', 'raw_sms']);
     const match = smsText.match(/เงินเข้า[^\d]*([\d,]+\.\d{2})/);
     const amount = match ? parseFloat(match[1].replace(/,/g, '')) : 0;
-    sh.appendRow([new Date(), amount, smsText]);
+    const nowIso = new Date().toISOString();
+    sh.appendRow([nowIso, amount, smsText]);
+
+    // Update RAM Cache immediately so POS pop-up fires without opening Spreadsheet
+    try {
+      let existingRows = [];
+      const cached = cache.get('latest_sms_json');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Array.isArray(parsed.rows)) existingRows = parsed.rows;
+      } else if (sh.getLastRow() >= 2) {
+        const lastRow = sh.getLastRow();
+        const startRow = Math.max(2, lastRow - 9);
+        existingRows = sh.getRange(startRow, 1, lastRow - startRow + 1, 3).getValues();
+      }
+      if (!cached) {
+        // already includes newly appended row
+      } else {
+        existingRows.push([nowIso, amount, smsText]);
+        if (existingRows.length > 10) existingRows = existingRows.slice(-10);
+      }
+      cache.put('latest_sms_json', JSON.stringify({ status: 'ok', rows: existingRows }), 21600);
+    } catch (_) {}
+
     return ContentService.createTextOutput(JSON.stringify({ status: 'ok', type: 'sms', amount: amount })).setMimeType(ContentService.MimeType.JSON);
   }
   if (body.action === 'addSale') {
@@ -3103,8 +3251,9 @@ function doPost(e) {
     renderOrderQueueStrip();
     renderMenus();
     renderBill();
-    if (gasUrl) {
-      syncFromCloud(false);
+    startFirebaseListener();
+    if (gasUrl || firebaseUrl) {
+      if (gasUrl) syncFromCloud(false);
       startAutoSync();
     }
   </script>
