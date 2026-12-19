@@ -1368,7 +1368,12 @@
           amount: Number(r.amount || 0),
           raw_sms: String(r.raw_sms || '')
         };
-      }).filter(x => x.timestamp || x.raw_sms || x.amount > 0);
+      }).filter(x => {
+        const tsLow = x.timestamp.trim().toLowerCase();
+        const rawLow = x.raw_sms.trim().toLowerCase();
+        if (tsLow === 'timestamp' && rawLow === 'raw_sms') return false;
+        return Boolean(x.timestamp || x.raw_sms || x.amount > 0);
+      });
 
       smsLogs = normalized.slice().reverse();
       localStorage.setItem('satay_sms_logs_v1', JSON.stringify(smsLogs));
@@ -2854,14 +2859,23 @@
     function syncFromCloud(isSilent = false) {
       if (!gasUrl || isSyncing) return;
       isSyncing = true;
-      fetch(gasUrl)
-        .then(r => r.json())
-        .then(data => {
+      const smsEndpoint = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}action=sms`;
+      const fetchMain = fetch(gasUrl).then(r => r.json()).catch(() => ({}));
+      const fetchSms = fetch(smsEndpoint).then(r => r.json()).catch(() => ({}));
+
+      Promise.all([fetchMain, fetchSms])
+        .then(([data, smsData]) => {
           let changed = false;
           let slotsChanged = false;
 
-          if (data.sms) {
-            processIncomingSmsList(data.sms);
+          const incomingSms = (smsData && Array.isArray(smsData.rows))
+            ? smsData.rows
+            : ((smsData && Array.isArray(smsData.sms))
+              ? smsData.sms
+              : (data && Array.isArray(data.sms) ? data.sms : null));
+
+          if (incomingSms) {
+            processIncomingSmsList(incomingSms);
           }
 
           if (data.sales && JSON.stringify(data.sales) !== JSON.stringify(sales)) {
@@ -2933,8 +2947,18 @@
     }
 
     function copyGasScript() {
-      const code = `function doGet() {
+      const code = `function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const action = (e && e.parameter && e.parameter.action) || '';
+
+  if (action === 'sms') {
+    const sh = ss.getSheetByName('SMS_Log');
+    const rows = sh ? sh.getDataRange().getValues() : [];
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok', rows: rows }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
   const getRows = (name) => {
     const sh = ss.getSheetByName(name);
     if (!sh) return [];
@@ -2952,10 +2976,11 @@
   if (stSh && stSh.getLastRow() >= 1) {
     const raw = stSh.getRange(1, 1).getValue();
     if (raw) {
-      try { activeState = JSON.parse(raw); } catch (e) {}
+      try { activeState = JSON.parse(raw); } catch (err) {}
     }
   }
   return ContentService.createTextOutput(JSON.stringify({
+    status: 'ok',
     sales: getRows('Sales').reverse(),
     expenses: getRows('Expenses').reverse(),
     stock: getRows('Stock'),
