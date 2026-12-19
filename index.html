@@ -1129,6 +1129,7 @@
   <script>
     const SPECIAL_RATE_PIN = '1234';
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwvw8OYRpvIsJF3IKM6uT_8pMr2Qltrxffe7zejGH5yhorW03JGQoDQZeUDFATHvSIJwQ/exec';
+    const DEFAULT_FIREBASE_URL = 'https://satay-pos-default-rtdb.asia-southeast1.firebasedatabase.app';
     let pendingPinAction = null;
 
     const DINE_LABELS = {
@@ -1289,7 +1290,7 @@
     let sales = JSON.parse(localStorage.getItem('satay_sales_v3')) || [];
     let expenses = JSON.parse(localStorage.getItem('satay_expenses_v3')) || [];
     let gasUrl = localStorage.getItem('satay_gas_url') || DEFAULT_GAS_URL;
-    let firebaseUrl = (localStorage.getItem('satay_firebase_url') || '').replace(/\/+$/, '');
+    let firebaseUrl = (localStorage.getItem('satay_firebase_url') || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
     let firebaseEventSource = null;
     let smsLogs = JSON.parse(localStorage.getItem('satay_sms_logs_v1')) || [];
     let seenSmsKeys = new Set(JSON.parse(localStorage.getItem('satay_seen_sms_keys_v1') || '[]'));
