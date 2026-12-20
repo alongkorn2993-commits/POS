@@ -159,18 +159,18 @@
     .stat-card { background: var(--card); border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border); }
     .stat-card small { font-size: 14px; color: var(--muted); font-weight: 600; }
     .stat-card strong { display: block; font-size: 24px; margin-top: 4px; }
-    .day-title-text { font-size: 16px; font-weight: 700; color: #111827; }
-    .day-bills-text { font-size: 15px; font-weight: 600; color: #374151; }
-    .day-total-text { font-size: 17px; font-weight: 700; color: #ea580c; }
-    .day-exp-text { font-size: 17px; font-weight: 700; color: #dc2626; }
+    .day-title-text { font-size: 16px; font-weight: 700; color: #111827; white-space: nowrap; }
+    .day-bills-text { font-size: 15px; font-weight: 600; color: #374151; white-space: nowrap; }
+    .day-total-text { font-size: 17px; font-weight: 700; color: #ea580c; white-space: nowrap; }
+    .day-exp-text { font-size: 17px; font-weight: 700; color: #dc2626; white-space: nowrap; }
     .daily-chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .d-chip { background: #f3f4f6; color: #1f2937; border: 1px solid #d1d5db; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
     .d-chip.meat { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
     .d-chip.exp { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
-    .filter-day-btn { background: #f3f4f6; color: #1f2937; border: 1.5px solid #9ca3af; padding: 8px 15px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .filter-day-btn { background: #f3f4f6; color: #1f2937; border: 1.5px solid #9ca3af; padding: 8px 15px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; min-width: 82px; text-align: center; }
     .filter-day-btn.active-filter { background: #18181b; color: #fbbf24; border-color: #18181b; }
-    .big-csv-btn { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .big-del-btn { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .big-csv-btn { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .big-del-btn { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .preset-cats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .preset-cat-btn { background: #f3f4f6; color: #1f2937; border: 1.5px solid #d1d5db; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .exp-method-bar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -183,7 +183,7 @@
     @media (max-width: 768px) { .exp-form-grid { grid-template-columns: 1fr; } }
     table { width: 100%; border-collapse: collapse; font-size: 15px; }
     th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: #f9fafb; font-weight: 700; font-size: 14px; color: #374151; }
+    th { background: #f9fafb; font-weight: 700; font-size: 14px; color: #374151; white-space: nowrap; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px; }
     .modal-backdrop.show { display: flex; }
     .modal { background: #fff; border-radius: 18px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px; }
@@ -381,7 +381,6 @@
     const getDineLabel = (i) => DINE_LABELS[i] || `โต๊ะ ${i}`;
     const getHomeLabel = (i) => i === 1 ? 'โต๊ะในบ้าน' : `โต๊ะในบ้าน ${i}`;
 
-    // รูป SVG ตัวเต็มพร้อมดีเทลครบทุกเมนู
     const MENU_ART = {
       combo: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/><line x1="12" y1="52" x2="43" y2="12" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/><rect x="19" y="25" width="15" height="9" rx="4" transform="rotate(-52 26 29)" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.2"/><line x1="25" y1="53" x2="53" y2="17" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/><rect x="33" y="30" width="15" height="9" rx="4" transform="rotate(-52 40 34)" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/><circle cx="24" cy="31" r="1.4" fill="#FCA5A5"/><circle cx="42" cy="33" r="1.4" fill="#FFEDD5"/></svg>`,
       beef: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><line x1="12" y1="53" x2="50" y2="11" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><rect x="19" y="31" width="17" height="10" rx="4.5" transform="rotate(-48 27 36)" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.4"/><rect x="28" y="21" width="17" height="10" rx="4.5" transform="rotate(-48 36 26)" fill="#7F1D1D" stroke="#450A0A" stroke-width="1.4"/><path d="M23 36L28 31M32 26L37 21" stroke="#FCA5A5" stroke-width="1.4" stroke-linecap="round"/></svg>`,
@@ -420,7 +419,36 @@
       ? DEFAULT_MENUS.map(def => { const old = storedMenus.find(x => x && (x.id === def.id || (def.id === 'fanta_red' && x.id === 'fanta'))); return old ? { ...def, price: Number(old.price) || def.price, deliveryPrice: Number(old.price) || def.price, familyPrice: Number(old.familyPrice ?? def.familyPrice), stock: Number(old.stock ?? def.stock) } : def; })
       : [...DEFAULT_MENUS];
 
-    // ระบบกันบิลซ้ำและจำบิลที่กดลบแล้ว
+    // แปลงวันที่ให้เป็นมาตรฐาน YYYY-MM-DD (ค.ศ.) เสมอ ไม่ว่าจะมาเป็น 2026-12-20, 2569-12-20 หรือ 20/12/2569
+    const normYearCE = (y) => { const n = Number(y); return n > 2400 ? n - 543 : n; };
+    function extractDayKey(r) {
+      if (!r) return 'ไม่ระบุวันที่';
+      const candidates = [String(r.date || '').trim(), String(r.timestamp || '').trim()];
+      for (const raw of candidates) {
+        if (!raw) continue;
+        const mIso = raw.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (mIso) {
+          return `${normYearCE(mIso[1])}-${String(mIso[2]).padStart(2, '0')}-${String(mIso[3]).padStart(2, '0')}`;
+        }
+        const mSlash = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (mSlash) {
+          return `${normYearCE(mSlash[3])}-${String(mSlash[2]).padStart(2, '0')}-${String(mSlash[1]).padStart(2, '0')}`;
+        }
+      }
+      if (r.id && /^S\d{12,}$/.test(String(r.id))) {
+        const d = new Date(Number(String(r.id).slice(1, 14)));
+        if (!isNaN(d.getTime())) {
+          return `${normYearCE(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+      return candidates[0].slice(0, 10) || 'ไม่ระบุวันที่';
+    }
+    function getTodayCEKey() {
+      const now = new Date();
+      return `${normYearCE(now.getFullYear())}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+    const isTodaySale = (s) => extractDayKey(s) === getTodayCEKey();
+
     let deletedSaleIds = new Set(safeParseJson(localStorage.getItem('satay_deleted_sale_ids_v1'), []));
     let deletedSaleSigs = new Set(safeParseJson(localStorage.getItem('satay_deleted_sale_sigs_v1'), []));
     function saveDeletedSalesRegistry() {
@@ -442,8 +470,7 @@
       }
       const m = ts.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
       if (m) {
-        let y = Number(m[3]); if (y > 2400) y -= 543;
-        return new Date(y, Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5]), Number(m[6] || 0)).getTime();
+        return new Date(normYearCE(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5]), Number(m[6] || 0)).getTime();
       }
       return 0;
     }
@@ -462,15 +489,14 @@
 
         const cKey = buildSaleContentKey(item);
         const tMs = parseRecordEpochMs(item);
-        // กันบิลซ้ำจาก 2 เครื่องที่ปิดบิลเดียวกันไล่เลี่ยกันภายใน 90 วินาที
         const isNearDup = seenContentTimes.some(prev => prev.cKey === cKey && (tMs === 0 || prev.tMs === 0 || Math.abs(tMs - prev.tMs) <= 90000));
         if (isNearDup) continue;
 
         if (idStr) seenIds.add(idStr);
         seenContentTimes.push({ cKey, tMs });
-        cleaned.push(item);
+        cleaned.push({ ...item, date: extractDayKey(item) });
       }
-      return cleaned;
+      return cleaned.sort((a, b) => parseRecordEpochMs(b) - parseRecordEpochMs(a));
     }
 
     let sales = dedupeAndFilterSales(safeParseJson(localStorage.getItem('satay_sales_v3'), []));
@@ -799,12 +825,11 @@
       const itemsText = itemSummary.join(', ');
       const lockKey = `${slotName}|${itemsText}|${Number(finalTotal).toFixed(2)}`;
       const nowMs = Date.now();
-      // กันกดเบิ้ลหรือ 2 เครื่องกดปิดบิลเดียวกันพร้อมกัน
       if (lockKey === lastCheckoutLockKey && nowMs - lastCheckoutLockAt < 10000) return;
       lastCheckoutLockKey = lockKey; lastCheckoutLockAt = nowMs;
 
       entries.forEach(([id, qty]) => { const m = menus.find(x => x.id === id); if (m) m.stock = Math.max(0, m.stock - qty); });
-      const saleRecord = { id: 'S' + nowMs + '-' + DEVICE_ID.slice(-3), timestamp: new Date().toLocaleString('th-TH'), date: new Date().toISOString().slice(0, 10), slot: slotName, items: itemsText, payment: paymentMethod, note: slot.note, total: Number(finalTotal) };
+      const saleRecord = { id: 'S' + nowMs + '-' + DEVICE_ID.slice(-3), timestamp: new Date().toLocaleString('th-TH'), date: getTodayCEKey(), slot: slotName, items: itemsText, payment: paymentMethod, note: slot.note, total: Number(finalTotal) };
       sales = dedupeAndFilterSales([saleRecord, ...sales]);
       Object.assign(slot, { items: {}, comboCount: 0, singhaSpecial: false, priceMode: (slot.type === 'lm' || slot.type === 'grab') ? 'delivery' : 'shop', note: '', orderNo: '', manualTotal: '', orderedAt: null, status: 'paid', payment: paymentMethod });
       orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
@@ -817,9 +842,7 @@
     function adjustStock(id, amt) { const m = menus.find(x => x.id === id); if (!m) return; m.stock = Math.max(0, m.stock + amt); saveLocal(); pushToCloud('updateStock', { menus }); renderStock(); renderMenus(); }
     function addCustomStock(id) { const inp = document.getElementById('stk-in-' + id); const v = Number(inp.value); if (!v) return; adjustStock(id, v); inp.value = ''; }
 
-    const extractDayKey = (r) => { const m1 = (String(r.date || '') + ' ' + String(r.timestamp || '')).match(/(\d{4}-\d{2}-\d{2})/); if (m1) return m1[1]; const m2 = String(r.timestamp || '').match(/(\d{1,2}\/\d{1,2}\/\d{4})/); if (m2) { const p = m2[1].split('/'); return `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`; } return String(r.date || r.timestamp || '').slice(0, 10) || 'ไม่ระบุวันที่'; };
     const parseItemsFromText = (t) => { const map = {}; if (!t) return map; String(t).split(',').forEach(p => { const m = p.trim().match(/^(.*?)\s*x\s*(\d+(?:\.\d+)?)$/i); if (m) map[m[1].trim()] = (map[m[1].trim()] || 0) + Number(m[2]); }); return map; };
-    const isTodaySale = (s) => { const now = new Date(), y = now.getFullYear(), yb = y + 543, m = String(now.getMonth()+1).padStart(2,'0'), d = String(now.getDate()).padStart(2,'0'); return [`${y}-${m}-${d}`, `${yb}-${m}-${d}`, `${d}/${m}/${yb}`, `${d}/${m}/${y}`].some(p => String(s.date || '').includes(p) || String(s.timestamp || '').includes(p)); };
     function setSalesDayFilter(k) { selectedSalesDay = k || ''; renderSales(); }
     function renderSales() {
       sales = dedupeAndFilterSales(sales);
@@ -827,7 +850,14 @@
       document.getElementById('statTodaySales').textContent = `${todaySales.reduce((a, b) => a + Number(b.total || 0), 0).toFixed(2)} ฿`;
       document.getElementById('statTodayBills').textContent = `${todaySales.length} บิล`;
       document.getElementById('statAllSales').textContent = `${sales.reduce((a, b) => a + Number(b.total || 0), 0).toFixed(2)} ฿`;
-      const groups = {}; sales.forEach(s => { const dk = extractDayKey(s); if (!groups[dk]) groups[dk] = { dayKey: dk, billCount: 0, totalAmt: 0, itemCounts: {} }; groups[dk].billCount++; groups[dk].totalAmt += Number(s.total || 0); Object.entries(parseItemsFromText(s.items)).forEach(([k, q]) => { groups[dk].itemCounts[k] = (groups[dk].itemCounts[k] || 0) + q; }); });
+      const groups = {};
+      sales.forEach(s => {
+        const dk = extractDayKey(s);
+        if (!groups[dk]) groups[dk] = { dayKey: dk, billCount: 0, totalAmt: 0, itemCounts: {} };
+        groups[dk].billCount++;
+        groups[dk].totalAmt += Number(s.total || 0);
+        Object.entries(parseItemsFromText(s.items)).forEach(([k, q]) => { groups[dk].itemCounts[k] = (groups[dk].itemCounts[k] || 0) + q; });
+      });
       const sorted = Object.values(groups).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
       document.getElementById('dailySalesTableBody').innerHTML = sorted.length === 0 ? '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:18px;">ยังไม่มีข้อมูลยอดขาย</td></tr>' : sorted.map(dg => `<tr><td><span class="day-title-text">${dg.dayKey}</span></td><td><span class="day-bills-text">${dg.billCount} บิล</span></td><td><span class="day-total-text">${dg.totalAmt.toFixed(2)} ฿</span></td><td><div class="daily-chips">${Object.entries(dg.itemCounts).map(([n, q]) => `<span class="d-chip meat">${n}: <strong>${q}</strong></span>`).join('')}</div></td><td><button class="filter-day-btn ${selectedSalesDay === dg.dayKey ? 'active-filter' : ''}" onclick="setSalesDayFilter('${selectedSalesDay === dg.dayKey ? '' : dg.dayKey}')">${selectedSalesDay === dg.dayKey ? 'กำลังดู ✓' : 'ดูบิล'}</button></td></tr>`).join('');
       document.getElementById('clearDayFilterBtn').style.display = selectedSalesDay ? 'inline-block' : 'none';
@@ -850,7 +880,7 @@
     function setExpensePayMethod(m) { expensePayMethod = m; document.getElementById('expMethodCashBtn').className = `exp-method-btn ${m === 'ตัดเงินสด' ? 'active-cash' : ''}`; document.getElementById('expMethodTransferBtn').className = `exp-method-btn ${m === 'โอนออก' ? 'active-transfer' : ''}`; }
     function pickExpCat(c) { document.getElementById('expCat').value = c; document.getElementById('expAmt').focus(); }
     function setExpenseDayFilter(k) { selectedExpenseDay = k || ''; renderExpenses(); }
-    function addExpense() { const cat = document.getElementById('expCat').value.trim(), amt = Number(document.getElementById('expAmt').value), note = document.getElementById('expNote').value.trim(); if (!cat || !amt) return alert('กรุณากรอกหมวดและจำนวนเงิน'); const rec = { id: 'E' + Date.now(), date: new Date().toISOString().slice(0, 10), category: cat, amount: amt, note: note ? `[${expensePayMethod}] ${note}` : `[${expensePayMethod}]` }; expenses.unshift(rec); saveLocal(); pushToCloud('addExpense', rec); document.getElementById('expCat').value = ''; document.getElementById('expAmt').value = ''; document.getElementById('expNote').value = ''; renderExpenses(); }
+    function addExpense() { const cat = document.getElementById('expCat').value.trim(), amt = Number(document.getElementById('expAmt').value), note = document.getElementById('expNote').value.trim(); if (!cat || !amt) return alert('กรุณากรอกหมวดและจำนวนเงิน'); const rec = { id: 'E' + Date.now(), date: getTodayCEKey(), category: cat, amount: amt, note: note ? `[${expensePayMethod}] ${note}` : `[${expensePayMethod}]` }; expenses.unshift(rec); saveLocal(); pushToCloud('addExpense', rec); document.getElementById('expCat').value = ''; document.getElementById('expAmt').value = ''; document.getElementById('expNote').value = ''; renderExpenses(); }
     function renderExpenses() {
       const rev = sales.reduce((a, b) => a + Number(b.total || 0), 0), exp = expenses.reduce((a, b) => a + Number(b.amount || 0), 0);
       document.getElementById('profitRev').textContent = `${rev.toFixed(2)} ฿`; document.getElementById('profitExp').textContent = `${exp.toFixed(2)} ฿`; document.getElementById('profitNet').textContent = `${(rev - exp).toFixed(2)} ฿`;
@@ -859,9 +889,9 @@
       document.getElementById('dailyExpenseTableBody').innerHTML = sorted.length === 0 ? '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:18px;">ยังไม่มีข้อมูลรายจ่าย</td></tr>' : sorted.map(dg => `<tr><td><span class="day-title-text">${dg.dayKey}</span></td><td><span class="day-bills-text">${dg.count} รายการ</span></td><td><span class="day-exp-text">-${dg.totalExp.toFixed(2)} ฿</span></td><td><div class="daily-chips">${Object.entries(dg.catTotals).map(([c, a]) => `<span class="d-chip exp">${c}: <strong>${Number(a).toFixed(0)}</strong> ฿</span>`).join('')}</div></td><td><button class="filter-day-btn ${selectedExpenseDay === dg.dayKey ? 'active-filter' : ''}" onclick="setExpenseDayFilter('${selectedExpenseDay === dg.dayKey ? '' : dg.dayKey}')">${selectedExpenseDay === dg.dayKey ? 'กำลังดู ✓' : 'ดูรายการ'}</button></td></tr>`).join('');
       document.getElementById('clearExpDayFilterBtn').style.display = selectedExpenseDay ? 'inline-block' : 'none';
       const filtered = selectedExpenseDay ? expenses.filter(e => extractDayKey(e) === selectedExpenseDay) : expenses;
-      document.getElementById('expenseTableBody').innerHTML = filtered.map(e => `<tr><td><strong>${e.date}</strong></td><td><strong>${e.category}</strong></td><td>${e.note || '-'}</td><td style="color:#dc2626;font-weight:700;">-${Number(e.amount).toFixed(2)}</td></tr>`).join('');
+      document.getElementById('expenseTableBody').innerHTML = filtered.map(e => `<tr><td><strong>${extractDayKey(e)}</strong></td><td><strong>${e.category}</strong></td><td>${e.note || '-'}</td><td style="color:#dc2626;font-weight:700;">-${Number(e.amount).toFixed(2)}</td></tr>`).join('');
     }
-    function exportCSV() { let csv = '\uFEFFเวลา,โต๊ะ/คิว,รายการ,ช่องทางชำระ,ยอดเงิน\n'; sales.forEach(s => { csv += `"${s.timestamp}","${s.slot}","${s.items}","${s.payment}",${s.total}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `ยอดขายสะเต๊ะ_${new Date().toISOString().slice(0,10)}.csv`; a.click(); }
+    function exportCSV() { let csv = '\uFEFFเวลา,โต๊ะ/คิว,รายการ,ช่องทางชำระ,ยอดเงิน\n'; sales.forEach(s => { csv += `"${s.timestamp}","${s.slot}","${s.items}","${s.payment}",${s.total}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `ยอดขายสะเต๊ะ_${getTodayCEKey()}.csv`; a.click(); }
     function openPriceModal() { document.getElementById('priceEditorList').innerHTML = menus.map(m => `<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:13px;"><strong>${m.name}</strong><input type="number" step="0.5" id="pr-shop-${m.id}" value="${m.price}" style="width:100%;padding:6px;border:1px solid #d1d5db;border-radius:6px;font-weight:700;" /></div>`).join(''); document.getElementById('priceModal').classList.add('show'); }
     function saveCustomPrices() { menus.forEach(m => { const p = Number(document.getElementById(`pr-shop-${m.id}`).value) || m.price; m.price = p; m.deliveryPrice = p; }); saveLocal(); closeModal('priceModal'); renderMenus(); renderBill(); }
     function updateFirebaseWebhookPreview() { const raw = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); document.getElementById('firebaseWebhookPreview').textContent = raw ? `${raw}/sms_alerts.json` : '-'; }
