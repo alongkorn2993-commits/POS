@@ -26,20 +26,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg); color: var(--text); padding-bottom: 24px; }
 
-    /* Top Header */
     .topbar {
-      background: var(--dark);
-      color: #fff;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      background: var(--dark); color: #fff; padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
@@ -68,77 +58,47 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    .nav-tabs {
-      display: flex; background: var(--dark-soft); padding: 4px; border-radius: 12px; gap: 4px;
-    }
+    .nav-tabs { display: flex; background: var(--dark-soft); padding: 4px; border-radius: 12px; gap: 4px; }
     .nav-tab {
       border: none; background: transparent; color: #d1d5db; padding: 7px 13px;
       border-radius: 9px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
     }
     .nav-tab.active { background: var(--orange); color: #111827; font-weight: 700; }
 
-    /* Container */
     .container { max-width: 1380px; margin: 12px auto; padding: 0 12px; }
     .page { display: none; }
     .page.active { display: block; }
 
-    /* Incoming Transfer Pop-up Toast Stack */
     .sms-popup-stack {
-      position: fixed;
-      top: 66px;
-      right: 14px;
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
-      width: calc(100vw - 28px);
-      pointer-events: none;
+      position: fixed; top: 66px; right: 14px; z-index: 120;
+      display: flex; flex-direction: column; gap: 10px; max-width: 360px;
+      width: calc(100vw - 28px); pointer-events: none;
     }
     .sms-popup-card {
-      pointer-events: auto;
-      background: linear-gradient(135deg, #064e3b, #065f46);
-      color: #ffffff;
-      border: 2.5px solid #34d399;
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 0 12px 28px rgba(6, 78, 59, 0.42);
+      pointer-events: auto; background: linear-gradient(135deg, #064e3b, #065f46);
+      color: #ffffff; border: 2.5px solid #34d399; border-radius: 16px;
+      padding: 14px 16px; box-shadow: 0 12px 28px rgba(6, 78, 59, 0.42);
       animation: popSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes popSlideIn {
       from { opacity: 0; transform: translateY(-18px) scale(0.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .sms-pop-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;
-    }
-    .sms-pop-badge {
-      background: #10b981; color: #022c22; font-size: 11px; font-weight: 700;
-      padding: 2px 9px; border-radius: 999px;
-    }
-    .sms-pop-close {
-      background: rgba(255,255,255,0.18); color: #fff; border: none;
-      border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .sms-pop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .sms-pop-badge { background: #10b981; color: #022c22; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .sms-pop-close { background: rgba(255,255,255,0.18); color: #fff; border: none; border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .sms-pop-amt { font-size: 28px; font-weight: 700; color: #6ee7b7; line-height: 1.2; margin: 2px 0; }
     .sms-pop-raw { font-size: 12px; color: #d1fae5; word-break: break-word; margin-bottom: 8px; }
     .sms-pop-actions { display: flex; gap: 6px; }
-    .sms-pop-btn {
-      flex: 1; border: none; border-radius: 9px; padding: 7px 10px;
-      font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .sms-pop-btn { flex: 1; border: none; border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .sms-pop-btn.ok { background: #34d399; color: #022c22; }
     .sms-pop-btn.log { background: rgba(255,255,255,0.16); color: #fff; }
 
-    /* Priority Order Queue Strip */
     .kds-strip {
       background: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px;
       padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.14);
     }
-    .kds-head {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
-    }
+    .kds-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .kds-head h2 { font-size: 16px; font-weight: 700; color: #92400e; }
     .kds-hint { font-size: 14px; font-weight: 700; color: #78350f; }
     .kds-cards { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
@@ -154,80 +114,43 @@
     .kds-card.selected-kds { outline: 3px solid #18181b; }
     .kds-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .kds-badge-wrap { display: flex; align-items: center; gap: 6px; }
-    .kds-badge {
-      background: #18181b; color: #fbbf24; font-size: 13px; font-weight: 700;
-      padding: 3px 10px; border-radius: 999px;
-    }
-    .kds-addon-tag {
-      background: #ffedd5; color: #c2410c; border: 1px solid #fdba74;
-      font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-    }
+    .kds-badge { background: #18181b; color: #fbbf24; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .kds-addon-tag { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .kds-table { font-size: 19px; font-weight: 700; color: #111827; line-height: 1.25; }
     .kds-wait { font-size: 13px; font-weight: 700; color: #b91c1c; }
     .kds-card.all-served .kds-wait { color: #047857; }
-    .kds-other-items {
-      font-size: 13px; color: #374151; line-height: 1.4;
-      background: #f9fafb; padding: 6px 8px; border-radius: 8px; font-weight: 500;
-    }
-    .kds-note {
-      font-size: 13px; color: #b45309; background: #fef3c7;
-      padding: 4px 8px; border-radius: 8px; font-weight: 700;
-    }
+    .kds-other-items { font-size: 13px; color: #374151; line-height: 1.4; background: #f9fafb; padding: 6px 8px; border-radius: 8px; font-weight: 500; }
+    .kds-note { font-size: 13px; color: #b45309; background: #fef3c7; padding: 4px 8px; border-radius: 8px; font-weight: 700; }
 
-    .serve-track-list {
-      display: flex; flex-direction: column; gap: 8px;
-      border-top: 1px dashed #d1d5db; padding-top: 8px;
-    }
+    .serve-track-list { display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed #d1d5db; padding-top: 8px; }
     .serve-item-row { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 8px 10px; }
     .serve-item-row.is-done { background: #ecfdf5; border-color: #10b981; }
-    .serve-item-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      font-size: 15px; font-weight: 700; color: #1f2937; margin-bottom: 7px; flex-wrap: wrap;
-    }
+    .serve-item-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #1f2937; margin-bottom: 7px; flex-wrap: wrap; }
     .serve-item-status { font-size: 13px; font-weight: 700; color: #b45309; }
     .serve-item-row.is-done .serve-item-status { color: #047857; }
     .serve-item-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-    .srv-step-btn {
-      border: 1.5px solid #9ca3af; background: #ffffff; color: #111827;
-      border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
+    .srv-step-btn { border: 1.5px solid #9ca3af; background: #ffffff; color: #111827; border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .srv-step-btn:active { transform: scale(0.96); }
     .srv-step-btn.hi { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .srv-step-btn.done { background: #10b981; border-color: #059669; color: #fff; }
     .srv-step-btn.rst { background: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
 
-    /* Table & Queue Bar */
-    .queue-box {
-      background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid var(--border);
-    }
-    .queue-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 10px;
-    }
+    .queue-box { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+    .queue-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .queue-header h2 { font-size: 14px; font-weight: 700; }
     .legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); align-items: center; flex-wrap: wrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
-    .dot.empty { background: #d1d5db; }
-    .dot.open { background: var(--red); }
-    .dot.paid { background: var(--green); }
+    .dot.empty { background: #d1d5db; } .dot.open { background: var(--red); } .dot.paid { background: var(--green); }
 
     .queue-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .q-group { border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #fafafa; }
-    .q-group-title {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 11px; font-weight: 700; margin-bottom: 6px;
-    }
-    .add-q-btn {
-      font-size: 10px; padding: 2px 7px; border-radius: 6px; border: 1px solid #d1d5db;
-      background: #fff; cursor: pointer; font-weight: 600;
-    }
+    .q-group-title { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .add-q-btn { font-size: 10px; padding: 2px 7px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-weight: 600; }
     .q-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
     .q-btn {
-      padding: 6px 8px; border-radius: 8px; border: 1.5px solid #d1d5db;
-      background: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; min-width: 58px;
-      transition: all 0.12s;
+      padding: 6px 8px; border-radius: 8px; border: 1.5px solid #d1d5db; background: #fff;
+      font-size: 11px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; min-width: 58px; transition: all 0.12s;
     }
     .q-btn.home-table { border-style: dashed; border-color: #7c3aed; background: #faf5ff; color: #4c1d95; }
     .q-btn span.sub { font-size: 9px; font-weight: 500; opacity: 0.9; }
@@ -235,104 +158,55 @@
     .q-btn.status-open { background: #fef2f2; border-color: var(--red); color: #b91c1c; }
     .q-btn.status-paid { background: #ecfdf5; border-color: var(--green); color: #047857; }
 
-    /* POS Main Grid */
     .pos-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; align-items: start; }
-
-    @media (max-width: 599px) and (orientation: portrait) {
-      .queue-groups { grid-template-columns: 1fr 1fr; }
-      .pos-layout { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 599px) and (orientation: portrait) { .queue-groups { grid-template-columns: 1fr 1fr; } .pos-layout { grid-template-columns: 1fr; } }
     @media (min-width: 600px) and (max-width: 1024px) {
-      .topbar { padding: 6px 12px; }
-      .brand h1 { font-size: 13px; }
-      .nav-tab { padding: 5px 9px; font-size: 11px; }
-      .container { margin: 8px auto; padding: 0 8px; }
-      .queue-box { padding: 8px 10px; margin-bottom: 8px; }
-      .queue-groups { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-      .q-group { padding: 6px; }
-      .q-btn { padding: 4px 6px; font-size: 10px; min-width: 50px; }
-      .pos-layout { grid-template-columns: 1.35fr 1fr; gap: 10px; }
-      .menu-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-      .menu-card { padding: 8px !important; }
-      .qty-btns button { padding: 5px 0 !important; font-size: 11px !important; }
-      .bill-panel { position: sticky; top: 52px; }
+      .topbar { padding: 6px 12px; } .brand h1 { font-size: 13px; } .nav-tab { padding: 5px 9px; font-size: 11px; }
+      .container { margin: 8px auto; padding: 0 8px; } .queue-box { padding: 8px 10px; margin-bottom: 8px; }
+      .queue-groups { grid-template-columns: repeat(4, 1fr); gap: 6px; } .q-group { padding: 6px; }
+      .q-btn { padding: 4px 6px; font-size: 10px; min-width: 50px; } .pos-layout { grid-template-columns: 1.35fr 1fr; gap: 10px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; } .menu-card { padding: 8px !important; }
+      .qty-btns button { padding: 5px 0 !important; font-size: 11px !important; } .bill-panel { position: sticky; top: 52px; }
     }
 
-    /* Menu Cards */
-    .menu-section {
-      background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px;
-      border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-    }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; font-size: 17px; font-weight: 700; gap: 8px; flex-wrap: wrap;
-    }
-    .rate-badge {
-      font-size: 12px; padding: 4px 11px; border-radius: 999px;
-      background: #fef3c7; color: #b45309; font-weight: 700;
-    }
-    .rate-badge.delivery { background: #d1fae5; color: #065f46; }
-    .rate-badge.family { background: #ede9fe; color: #5b21b6; }
+    .menu-section { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 17px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
+    .rate-badge { font-size: 12px; padding: 4px 11px; border-radius: 999px; background: #fef3c7; color: #b45309; font-weight: 700; }
+    .rate-badge.delivery { background: #d1fae5; color: #065f46; } .rate-badge.family { background: #ede9fe; color: #5b21b6; }
 
     .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .menu-card {
-      border: 1.5px solid var(--border); border-radius: 13px; padding: 10px;
-      background: #fff; display: flex; flex-direction: column; justify-content: space-between;
-    }
+    .menu-card { border: 1.5px solid var(--border); border-radius: 13px; padding: 10px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
     .menu-card.combo-card { border: 1.5px solid #f59e0b; background: #fffbeb; }
     .menu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .menu-left-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .menu-thumb {
-      width: 52px; height: 52px; border-radius: 11px; border: 1px solid #e5e7eb;
-      background: #f9fafb; display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; overflow: hidden;
-    }
+    .menu-thumb { width: 52px; height: 52px; border-radius: 11px; border: 1px solid #e5e7eb; background: #f9fafb; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
     .menu-thumb svg { width: 48px; height: 48px; display: block; }
     .menu-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
     .menu-sub { font-size: 10px; color: #6b7280; margin-top: 2px; }
     .menu-price { font-size: 11px; color: var(--orange-deep); font-weight: 700; margin-top: 2px; }
     .menu-price.special-active { color: #5b21b6; }
-    .stock-tag {
-      font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #f3f4f6; color: #374151;
-      white-space: nowrap;
-    }
+    .stock-tag { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: #f3f4f6; color: #374151; white-space: nowrap; }
     .stock-tag.low { background: #fef2f2; color: #dc2626; font-weight: 700; }
 
     .beer-special-row { margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .beer-special-btn {
-      width: 100%; border: 1.5px solid #a78bfa; background: #f5f3ff; color: #5b21b6;
-      border-radius: 8px; padding: 6px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .beer-special-btn { width: 100%; border: 1.5px solid #a78bfa; background: #f5f3ff; color: #5b21b6; border-radius: 8px; padding: 6px 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .beer-special-btn.active { background: #7c3aed; border-color: #6d28d9; color: #ffffff; }
 
     .qty-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .qty-btns.combo-qty-btns { grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .qty-btns button { border: none; border-radius: 8px; padding: 7px 0; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-minus { background: #e5e7eb; color: #374151; }
-    .btn-plus { background: var(--orange); color: #fff; }
+    .btn-minus { background: #e5e7eb; color: #374151; } .btn-plus { background: var(--orange); color: #fff; }
     .btn-plus:active, .btn-minus:active { transform: scale(0.95); }
 
-    /* Bill Panel */
-    .bill-panel {
-      background: var(--card); border-radius: 14px; border: 1.5px solid #f59e0b;
-      overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); position: sticky; top: 64px;
-    }
-    .bill-head {
-      background: var(--dark); color: #fff; padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .bill-panel { background: var(--card); border-radius: 14px; border: 1.5px solid #f59e0b; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); position: sticky; top: 64px; }
+    .bill-head { background: var(--dark); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
     .bill-head h3 { font-size: 15px; font-weight: 700; color: #fbbf24; }
     .bill-head small { font-size: 11px; color: #d1d5db; display: block; }
     .clear-bill-btn { background: #3f3f46; color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; }
 
     .bill-body { padding: 12px; }
     .mode-switch-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
-    .mode-pill {
-      padding: 6px 6px; border-radius: 8px; border: 1.5px solid #d1d5db;
-      background: #f9fafb; color: #374151; font-size: 11px; font-weight: 700;
-      cursor: pointer; line-height: 1.25; text-align: center;
-    }
+    .mode-pill { padding: 6px 6px; border-radius: 8px; border: 1.5px solid #d1d5db; background: #f9fafb; color: #374151; font-size: 11px; font-weight: 700; cursor: pointer; line-height: 1.25; text-align: center; }
     .mode-pill.active-shop { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .mode-pill.active-deliv { background: #d1fae5; border-color: #10b981; color: #065f46; }
     .mode-pill.active-family { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; }
@@ -342,63 +216,27 @@
     .delivery-box label { display: block; font-size: 11px; font-weight: 700; color: #065f46; margin-bottom: 4px; }
     .delivery-box input { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid #a7f3d0; font-size: 12px; }
 
-    .bill-items {
-      max-height: 220px; overflow-y: auto; border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px;
-    }
+    .bill-items { max-height: 220px; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px; }
     .bill-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 0; }
-    .bill-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 6px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6;
-    }
+    .bill-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6; }
     .bill-row:last-child { border-bottom: none; }
     .bill-item-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .bill-mini-thumb { width: 24px; height: 24px; flex-shrink: 0; }
-    .inline-beer-btn {
-      border: 1.5px solid #a78bfa; background: #f5f3ff; color: #5b21b6;
-      border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; margin-left: 4px;
-    }
-    .inline-beer-btn.active { background: #7c3aed; border-color: #6d28d9; color: #fff; }
-
-    .combo-disc-badge {
-      display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
-      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 4px;
-    }
-
+    .combo-disc-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 4px; }
     .note-input { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; margin-bottom: 10px; }
 
-    .total-box {
-      background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
-      padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
-    }
+    .total-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .total-amount { font-size: 22px; font-weight: 700; color: var(--orange-deep); }
     .manual-total-wrap { display: flex; align-items: center; gap: 6px; }
-    .manual-total-input {
-      width: 110px; padding: 6px 8px; font-size: 18px; font-weight: 700;
-      text-align: right; border: 2px solid #10b981; border-radius: 8px; color: #065f46;
-    }
+    .manual-total-input { width: 110px; padding: 6px 8px; font-size: 18px; font-weight: 700; text-align: right; border: 2px solid #10b981; border-radius: 8px; color: #065f46; }
 
     .action-stack { display: flex; flex-direction: column; gap: 8px; }
     .pay-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-pay-cash {
-      background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
-      padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .btn-pay-transfer {
-      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none;
-      padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .btn-direct-done {
-      width: 100%; background: linear-gradient(135deg, #10b981, #047857); color: #fff; border: none;
-      padding: 13px 10px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-    .btn-pay-cash:active, .btn-pay-transfer:active, .btn-direct-done:active { transform: scale(0.97); }
-    .btn-save-open {
-      width: 100%; background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5;
-      padding: 9px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .btn-pay-cash { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-pay-transfer { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-direct-done { width: 100%; background: linear-gradient(135deg, #10b981, #047857); color: #fff; border: none; padding: 13px 10px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-save-open { width: 100%; background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; padding: 9px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* Other Pages */
     .panel-card { background: var(--card); border-radius: 14px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
     .stock-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .stock-controls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
@@ -414,41 +252,21 @@
     .day-bills-text { font-size: 15px; font-weight: 600; color: #374151; }
     .day-total-text { font-size: 17px; font-weight: 700; color: #ea580c; }
     .day-exp-text { font-size: 17px; font-weight: 700; color: #dc2626; }
-
     .daily-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .d-chip {
-      background: #f3f4f6; color: #1f2937; border: 1px solid #d1d5db;
-      padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.3;
-    }
-    .d-chip strong { font-size: 15px; font-weight: 700; }
+    .d-chip { background: #f3f4f6; color: #1f2937; border: 1px solid #d1d5db; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
     .d-chip.meat { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
-    .d-chip.drink { background: #eff6ff; border-color: #60a5fa; color: #1e40af; }
     .d-chip.exp { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
-
-    .filter-day-btn {
-      background: #f3f4f6; color: #1f2937; border: 1.5px solid #9ca3af;
-      padding: 8px 15px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
+    .filter-day-btn { background: #f3f4f6; color: #1f2937; border: 1.5px solid #9ca3af; padding: 8px 15px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .filter-day-btn.active-filter { background: #18181b; color: #fbbf24; border-color: #18181b; }
-
     .big-csv-btn { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .big-del-btn { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
 
     .preset-cats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .preset-cat-btn {
-      background: #f3f4f6; color: #1f2937; border: 1.5px solid #d1d5db;
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-
+    .preset-cat-btn { background: #f3f4f6; color: #1f2937; border: 1.5px solid #d1d5db; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .exp-method-bar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .exp-method-btn {
-      flex: 1; min-width: 140px; padding: 10px 14px; border-radius: 10px;
-      border: 2px solid #d1d5db; background: #f9fafb; color: #374151;
-      font-size: 14px; font-weight: 700; cursor: pointer; text-align: center;
-    }
+    .exp-method-btn { flex: 1; min-width: 140px; padding: 10px 14px; border-radius: 10px; border: 2px solid #d1d5db; background: #f9fafb; color: #374151; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; }
     .exp-method-btn.active-cash { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .exp-method-btn.active-transfer { background: #e0f2fe; border-color: #0284c7; color: #075985; }
-
     .exp-form-grid { display: grid; grid-template-columns: 1fr 1fr 1.5fr auto; gap: 10px; }
     .exp-input { padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-weight: 500; width: 100%; }
     .exp-save-btn { background: #10b981; color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; white-space: nowrap; }
@@ -458,25 +276,13 @@
     th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th { background: #f9fafb; font-weight: 700; font-size: 14px; color: #374151; }
 
-    /* Modal & Cash Calculator */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.62);
-      display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: none; align-items: center; justify-content: center; z-index: 100; padding: 12px; }
     .modal-backdrop.show { display: flex; }
-    .modal {
-      background: #fff; border-radius: 18px; max-width: 480px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-    }
+    .modal { background: #fff; border-radius: 18px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.28); }
     .modal h3 { font-size: 17px; margin-bottom: 10px; }
     .modal-close { background: #e5e7eb; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-
-    .pin-input {
-      width: 100%; padding: 12px; font-size: 26px; letter-spacing: 10px;
-      text-align: center; border: 2px solid #7c3aed; border-radius: 12px; font-weight: 700; color: #111827; margin-top: 8px;
-    }
+    .pin-input { width: 100%; padding: 12px; font-size: 26px; letter-spacing: 10px; text-align: center; border: 2px solid #7c3aed; border-radius: 12px; font-weight: 700; color: #111827; margin-top: 8px; }
     .pin-err-text { color: #dc2626; font-size: 13px; font-weight: 700; text-align: center; min-height: 20px; margin-top: 6px; }
-
     .cash-summary-card { background: #f0fdf4; border: 2px solid #86efac; border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
     .cash-due-val { font-size: 28px; font-weight: 700; color: #065f46; }
     .quick-bills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
@@ -491,6 +297,7 @@
     .recent-sms-box { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; text-align: left; }
     .recent-sms-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px dashed #bbf7d0; font-size: 13px; }
     .recent-sms-row:last-child { border-bottom: none; }
+    .recent-sms-row.match-hit { background: #dcfce7; border-radius: 8px; padding: 6px 8px; border: 1px solid #10b981; }
   </style>
 </head>
 <body>
@@ -522,7 +329,6 @@
   </header>
 
   <main class="container">
-    <!-- PAGE 1: POS -->
     <section id="page-pos" class="page active">
       <div class="kds-strip" id="kdsStrip" style="display:none;">
         <div class="kds-head">
@@ -534,7 +340,7 @@
 
       <div class="queue-box">
         <div class="queue-header">
-          <h2>🪑 เลือกโต๊ะ / คิวลูกค้า (ซิงก์สถานะโต๊ะและออเดอร์ค้างข้ามทุกเครื่อง)</h2>
+          <h2>🪑 เลือกโต๊ะ / คิวลูกค้า (ซิงก์ Real-time 1–3 วิ ข้ามทุกเครื่อง)</h2>
           <div class="legend">
             <span><i class="dot empty"></i>ว่าง</span>
             <span><i class="dot open"></i>ยังไม่จ่าย</span>
@@ -587,7 +393,6 @@
             </div>
 
             <div class="bill-items" id="billItemsList"></div>
-
             <input type="text" class="note-input" id="billNoteInput" placeholder="หมายเหตุ (เช่น แยกน้ำจิ้ม, ไม่ใส่แตงกวา)" oninput="updateSlotMeta()" />
 
             <div class="total-box">
@@ -617,7 +422,6 @@
       </div>
     </section>
 
-    <!-- PAGE 2: STOCK -->
     <section id="page-stock" class="page">
       <div class="panel-card">
         <div class="section-head">
@@ -628,14 +432,12 @@
       </div>
     </section>
 
-    <!-- PAGE 3: SALES SUMMARY -->
     <section id="page-sales" class="page">
       <div class="stats-grid">
         <div class="stat-card"><small>ยอดขายวันนี้</small><strong id="statTodaySales" style="color:#ea580c;">0.00 ฿</strong></div>
         <div class="stat-card"><small>จำนวนบิลวันนี้</small><strong id="statTodayBills">0 บิล</strong></div>
         <div class="stat-card"><small>ยอดขายสะสมทั้งหมด</small><strong id="statAllSales" style="color:#059669;">0.00 ฿</strong></div>
       </div>
-
       <div class="panel-card">
         <div class="section-head">
           <span>📅 สรุปยอดขายรายวัน & ยอดขายรายเมนูแต่ละวัน</span>
@@ -643,16 +445,11 @@
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr>
-                <th>วันที่</th><th>จำนวนบิล</th><th>ยอดขายรวม</th><th>สรุปยอดขายแต่ละรายการในวันนั้น</th><th>ดูบิล</th>
-              </tr>
-            </thead>
+            <thead><tr><th>วันที่</th><th>จำนวนบิล</th><th>ยอดขายรวม</th><th>สรุปยอดขายแต่ละรายการในวันนั้น</th><th>ดูบิล</th></tr></thead>
             <tbody id="dailySalesTableBody"></tbody>
           </table>
         </div>
       </div>
-
       <div class="panel-card">
         <div class="section-head">
           <span id="salesHistoryTitle">🧾 ประวัติบิลที่ปิดยอดแล้ว</span>
@@ -660,16 +457,13 @@
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr><th>เวลา</th><th>โต๊ะ/คิว</th><th>รายการ</th><th>ชำระ</th><th>ยอดเงิน</th><th>จัดการ</th></tr>
-            </thead>
+            <thead><tr><th>เวลา</th><th>โต๊ะ/คิว</th><th>รายการ</th><th>ชำระ</th><th>ยอดเงิน</th><th>จัดการ</th></tr></thead>
             <tbody id="salesTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 4: EXPENSES & PROFIT -->
     <section id="page-expense" class="page">
       <div class="stats-grid">
         <div class="stat-card"><small>รายรับรวม</small><strong id="profitRev" style="color:#059669;">0.00 ฿</strong></div>
@@ -696,7 +490,6 @@
           <button class="exp-save-btn" onclick="addExpense()">✅ ส่งสำเร็จ</button>
         </div>
       </div>
-
       <div class="panel-card">
         <div class="section-head">
           <span>📅 สรุปรายจ่ายแยกเป็นวันๆ</span>
@@ -704,14 +497,11 @@
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr><th>วันที่</th><th>จำนวนรายการ</th><th>รายจ่ายรวมวันนี้</th><th>รายการจ่ายในวันนั้น</th><th>ดูรายการ</th></tr>
-            </thead>
+            <thead><tr><th>วันที่</th><th>จำนวนรายการ</th><th>รายจ่ายรวมวันนี้</th><th>รายการจ่ายในวันนั้น</th><th>ดูรายการ</th></tr></thead>
             <tbody id="dailyExpenseTableBody"></tbody>
           </table>
         </div>
       </div>
-
       <div class="panel-card">
         <div class="section-head"><span id="expenseHistoryTitle">📋 รายการรายจ่ายล่าสุด</span></div>
         <div style="overflow-x:auto;">
@@ -771,12 +561,12 @@
         <button class="modal-close" onclick="closeModal('transferModal')">ยกเลิก</button>
       </div>
       <div style="background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;">
-        <div style="font-size:13px;color:#1e40af;font-weight:700;">ยอดที่ลูกค้าต้องโอน</div>
+        <div style="font-size:13px;color:#1e40af;font-weight:700;">ยอดที่ลูกค้าต้องโอน (ปัดเศษ ±0.50 ฿)</div>
         <div style="font-size:32px;font-weight:700;color:#1d4ed8;margin:6px 0;" id="transferDueDisplay">0.00 ฿</div>
-        <div style="font-size:12px;color:#3b82f6;">ระบบจะเด้งแจ้งเตือนอัตโนมัติเมื่อมี SMS เงินเข้า</div>
+        <div style="font-size:12px;color:#3b82f6;" id="transferRawHint">ยอดดิบ: 0.00 ฿</div>
       </div>
       <div class="recent-sms-box">
-        <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:6px;">💸 ยอดเงินโอนเข้าล่าสุด (จาก SMS_Log):</div>
+        <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:6px;">💸 ยอดเงินโอนเข้าล่าสุด (ไฮไลต์ยอดที่ตรง ±0.50 ฿):</div>
         <div id="transferModalSmsList"><div style="font-size:12px;color:#6b7280;">ยังไม่มีรายการเงินโอนเข้า</div></div>
       </div>
       <button class="confirm-pay-btn" style="background:#0284c7;" onclick="confirmTransferCheckout()">✅ เช็กยอดโอนแล้ว / ปิดบิล</button>
@@ -789,7 +579,6 @@
         <h3>💸 ประวัติ SMS เงินเข้าบัญชี (แจ้งเตือนอย่างเดียว)</h3>
         <button class="modal-close" onclick="closeModal('smsHistoryModal')">ปิด</button>
       </div>
-      <p style="font-size:12px;color:#6b7280;margin-bottom:10px;">แสดงยอดเงินโอนเข้าจาก iPhone Shortcuts (แยกจากยอดขายร้าน โอนส่วนตัวเข้ามาไม่กระทบยอดขาย)</p>
       <div id="smsHistoryList" style="max-height:55vh;overflow-y:auto;"></div>
     </div>
   </div>
@@ -808,14 +597,14 @@
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3>☁️ เชื่อมต่อข้อมูล & แจ้งเตือนเงินเข้า (< 1 วิ)</h3>
+        <h3>☁️ เชื่อมต่อข้อมูล & แจ้งเตือนเงินเข้า (1–3 วิ)</h3>
         <button class="modal-close" onclick="closeModal('syncModal')">ปิด</button>
       </div>
       <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;">
         <div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:4px;">⚡ ช่องทางด่วนพิเศษ: Firebase Realtime Database</div>
         <input type="text" id="firebaseUrlInput" placeholder="https://xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app" style="width:100%;padding:8px;border:1.5px solid #f59e0b;border-radius:8px;font-size:12px;margin-bottom:6px;" />
         <div style="font-size:11px;color:#78350f;">
-          • <strong>ลิงก์สำหรับใส่ใน iPhone Shortcuts:</strong>
+          • <strong>ลิงก์ SMS Webhook:</strong>
           <code id="firebaseWebhookPreview" style="display:block;background:#fff;padding:5px 7px;border-radius:6px;margin-top:3px;word-break:break-all;border:1px solid #fde68a;">กรอกลิงก์ Firebase ด้านบน</code>
         </div>
       </div>
@@ -832,6 +621,7 @@
     const SPECIAL_RATE_PIN = '1234';
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwvw8OYRpvIsJF3IKM6uT_8pMr2Qltrxffe7zejGH5yhorW03JGQoDQZeUDFATHvSIJwQ/exec';
     const DEFAULT_FIREBASE_URL = 'https://satay-pos-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const DEVICE_ID = 'dev-' + Math.random().toString(36).slice(2, 8);
     let pendingPinAction = null;
 
     const DINE_LABELS = {
@@ -841,20 +631,21 @@
     const getDineLabel = (i) => DINE_LABELS[i] || `โต๊ะ ${i}`;
     const getHomeLabel = (i) => i === 1 ? 'โต๊ะในบ้าน' : `โต๊ะในบ้าน ${i}`;
 
+    // คืนดีเทล SVG ให้ใกล้เคียงชุดเดิม
     const MENU_ART = {
-      combo: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF3C7"/><line x1="12" y1="50" x2="40" y2="14" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/><rect x="20" y="24" width="14" height="9" rx="4" transform="rotate(-53 27 28)" fill="#991B1B"/><line x1="26" y1="52" x2="52" y2="18" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/><rect x="33" y="30" width="15" height="9" rx="4" transform="rotate(-53 40 34)" fill="#F97316"/></svg>`,
-      beef: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2"/><line x1="14" y1="52" x2="48" y2="12" stroke="#92400E" stroke-width="4" stroke-linecap="round"/><rect x="20" y="31" width="17" height="10" rx="4.5" transform="rotate(-50 28 36)" fill="#991B1B"/><rect x="27" y="22" width="17" height="10" rx="4.5" transform="rotate(-50 35 27)" fill="#7F1D1D"/></svg>`,
-      pork: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFEDD5"/><line x1="14" y1="52" x2="48" y2="12" stroke="#92400E" stroke-width="4" stroke-linecap="round"/><rect x="20" y="31" width="17" height="10" rx="4.5" transform="rotate(-50 28 36)" fill="#FB923C"/><rect x="27" y="22" width="17" height="10" rx="4.5" transform="rotate(-50 35 27)" fill="#EA580C"/></svg>`,
-      bread: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3"/><path d="M14 25C14 19 20 15 28 15H38C45 15 50 19 50 25V44C50 47 47 49 44 49H20C17 49 14 47 14 44V25Z" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/></svg>`,
-      mala: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2"/><path d="M14 34H50C50 44 42 50 32 50C22 50 14 44 14 34Z" fill="#DC2626"/></svg>`,
-      water: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E0F2FE"/><path d="M23 20C23 17 26 16 32 16C38 16 41 17 41 20L43 25V50H21V25L23 20Z" fill="#38BDF8"/></svg>`,
-      pepsi: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DBEAFE"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#1D4ED8"/></svg>`,
-      coke: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#DC2626"/></svg>`,
-      coke_zero: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E5E7EB"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#18181B"/></svg>`,
-      sprite: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DCFCE7"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#16A34A"/></svg>`,
-      fanta_red: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFE4E6"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#E11D48"/></svg>`,
-      fanta_green: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#D1FAE5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#059669"/></svg>`,
-      singha: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3"/><rect x="16" y="21" width="28" height="32" rx="5" fill="#F59E0B"/><text x="30" y="41.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">สิงห์</text></svg>`
+      combo: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/><line x1="12" y1="52" x2="43" y2="12" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/><rect x="19" y="25" width="15" height="9" rx="4" transform="rotate(-52 26 29)" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.2"/><line x1="25" y1="53" x2="53" y2="17" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/><rect x="33" y="30" width="15" height="9" rx="4" transform="rotate(-52 40 34)" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/><circle cx="24" cy="31" r="1.4" fill="#FCA5A5"/><circle cx="42" cy="33" r="1.4" fill="#FFEDD5"/></svg>`,
+      beef: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><line x1="12" y1="53" x2="50" y2="11" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><rect x="19" y="31" width="17" height="10" rx="4.5" transform="rotate(-48 27 36)" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.4"/><rect x="28" y="21" width="17" height="10" rx="4.5" transform="rotate(-48 36 26)" fill="#7F1D1D" stroke="#450A0A" stroke-width="1.4"/><path d="M23 36L28 31M32 26L37 21" stroke="#FCA5A5" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      pork: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.5"/><line x1="12" y1="53" x2="50" y2="11" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><rect x="19" y="31" width="17" height="10" rx="4.5" transform="rotate(-48 27 36)" fill="#FB923C" stroke="#C2410C" stroke-width="1.4"/><rect x="28" y="21" width="17" height="10" rx="4.5" transform="rotate(-48 36 26)" fill="#EA580C" stroke="#9A3412" stroke-width="1.4"/><path d="M23 36L28 31M32 26L37 21" stroke="#FFEDD5" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      bread: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FDE047" stroke-width="1.5"/><path d="M14 25C14 19 20 15 28 15H38C45 15 50 19 50 25V44C50 47 47 49 44 49H20C17 49 14 47 14 44V25Z" fill="#FDE047" stroke="#B45309" stroke-width="2.5"/><path d="M22 25H42M22 33H38M22 41H40" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      mala: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><ellipse cx="32" cy="33" rx="18" ry="6" fill="#FDE047" stroke="#B91C1C" stroke-width="2"/><path d="M14 33H50C49 44 41 50 32 50C23 50 15 44 14 33Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/><circle cx="26" cy="33" r="1.8" fill="#991B1B"/><circle cx="33" cy="32" r="1.8" fill="#991B1B"/><circle cx="39" cy="34" r="1.6" fill="#15803D"/></svg>`,
+      water: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.5"/><rect x="26" y="11" width="12" height="5" rx="2" fill="#0284C7"/><path d="M23 20C23 17 26 16 32 16C38 16 41 17 41 20L43 25V50H21V25L23 20Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/><rect x="23" y="30" width="18" height="11" fill="#E0F2FE"/></svg>`,
+      pepsi: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/><path d="M21 29C27 25 37 33 43 28V36C37 41 27 33 21 37V29Z" fill="#EF4444"/><line x1="21" y1="29" x2="43" y2="28" stroke="#FFFFFF" stroke-width="2.5"/></svg>`,
+      coke: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#FFFFFF"/><path d="M24 32.5H40" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      coke_zero: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#18181B" stroke="#09090B" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#EF4444"/><path d="M24 32.5H40" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      sprite: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#16A34A" stroke="#14532D" stroke-width="2"/><rect x="21" y="26" width="22" height="13" fill="#FACC15"/><circle cx="32" cy="32.5" r="3.5" fill="#16A34A"/></svg>`,
+      fanta_red: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#E11D48" stroke="#881337" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#FFF1F2"/><circle cx="32" cy="32.5" r="3.5" fill="#E11D48"/></svg>`,
+      fanta_green: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#059669" stroke="#064E3B" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#ECFDF5"/><circle cx="32" cy="32.5" r="3.5" fill="#059669"/></svg>`,
+      singha: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FACC15" stroke-width="1.5"/><rect x="14" y="20" width="30" height="33" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><path d="M44 27H50C52 27 53 29 53 31V41C53 43 52 45 50 45H44" stroke="#B45309" stroke-width="3" stroke-linecap="round"/><path d="M15 22C15 16 20 13 29 13C38 13 43 16 43 22H15Z" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/><text x="29" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">สิงห์</text></svg>`
     };
     const getMenuThumbHtml = (id, cls = 'menu-thumb') => `<div class="${cls}">${MENU_ART[id] || MENU_ART.beef}</div>`;
 
@@ -888,16 +679,16 @@
     let expenses = JSON.parse(localStorage.getItem('satay_expenses_v3')) || [];
     let gasUrl = localStorage.getItem('satay_gas_url') || DEFAULT_GAS_URL;
     let firebaseUrl = (localStorage.getItem('satay_firebase_url') || DEFAULT_FIREBASE_URL).replace(/\/+$/, '');
-    let firebaseEventSource = null;
-    let audioCtx = null;
-    let audioUnlocked = false;
+    let smsEventSource = null, slotsEventSource = null;
+    let audioCtx = null, audioUnlocked = false;
     let smsLogs = JSON.parse(localStorage.getItem('satay_sms_logs_v1')) || [];
     let seenSmsKeys = new Set(JSON.parse(localStorage.getItem('satay_seen_sms_keys_v1') || '[]'));
     let hasInitializedSmsBaseline = seenSmsKeys.size > 0;
     let expensePayMethod = 'ตัดเงินสด';
 
-    let autoSyncTimer = null, smsSyncTimer = null, slotPushTimer = null;
-    let isSyncing = false, isSyncingSms = false, lastLocalSlotEdit = 0;
+    let autoSyncTimer = null, smsSyncTimer = null, slotsPollTimer = null, slotPushTimer = null;
+    let isSyncing = false, isSyncingSms = false, isSyncingSlots = false;
+    let lastLocalSlotEdit = 0, lastRemoteSlotUpdatedAt = 0;
     let selectedSalesDay = '', selectedExpenseDay = '', pendingCashDue = 0;
 
     let savedActive = JSON.parse(localStorage.getItem('satay_active_slots_v2')) || JSON.parse(localStorage.getItem('satay_active_slots_v1')) || {};
@@ -908,7 +699,13 @@
     let orderBatches = Array.isArray(savedActive.orderBatches) ? savedActive.orderBatches : [];
     let activeKey = 'dine-1';
 
-    // --- AUDIO & POPUP ---
+    // ปัดเศษเฉพาะระยะ ±0.50 บาท (เช่น 22.50 -> 22.00)
+    function roundWithinHalfBaht(amount) {
+      const n = Number(amount || 0);
+      const nearest = Math.round(n);
+      return Math.abs(n - nearest) <= 0.5 ? nearest : n;
+    }
+
     function ensureAudioCtx() {
       const AudioContextRef = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextRef) return null;
@@ -927,8 +724,9 @@
           playTransferChime();
         }).catch(() => {});
       }
-      startFirebaseListener();
+      startFirebaseListeners();
       syncSmsOnly();
+      pullSlotsFromFirebase();
     }
 
     function playTransferChime() {
@@ -943,8 +741,7 @@
           gain.gain.setValueAtTime(0.22, ctx.currentTime + idx * 0.14);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.34);
           osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.14);
-          osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
+          osc.start(ctx.currentTime + idx * 0.14); osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
         });
       } catch (_) {}
     }
@@ -963,23 +760,11 @@
       const card = document.createElement('div');
       card.className = 'sms-popup-card';
       card.id = cardId;
-      card.innerHTML = `
-        <div class="sms-pop-head">
-          <span class="sms-pop-badge">💸 เงินโอนเข้าบัญชี • ${formatSmsTime(item.timestamp)}</span>
-          <button class="sms-pop-close" onclick="dismissSmsCard('${cardId}')">✕</button>
-        </div>
-        <div class="sms-pop-amt">+${amt.toFixed(2)} ฿</div>
-        <div class="sms-pop-raw">${item.raw_sms || ''}</div>
-        <div class="sms-pop-actions">
-          <button class="sms-pop-btn ok" onclick="dismissSmsCard('${cardId}')">รับทราบ</button>
-          <button class="sms-pop-btn log" onclick="dismissSmsCard('${cardId}'); openSmsHistoryModal();">ดูประวัติทั้งหมด</button>
-        </div>
-      `;
+      card.innerHTML = `<div class="sms-pop-head"><span class="sms-pop-badge">💸 เงินโอนเข้าบัญชี • ${formatSmsTime(item.timestamp)}</span><button class="sms-pop-close" onclick="dismissSmsCard('${cardId}')">✕</button></div><div class="sms-pop-amt">+${amt.toFixed(2)} ฿</div><div class="sms-pop-raw">${item.raw_sms || ''}</div><div class="sms-pop-actions"><button class="sms-pop-btn ok" onclick="dismissSmsCard('${cardId}')">รับทราบ</button><button class="sms-pop-btn log" onclick="dismissSmsCard('${cardId}'); openSmsHistoryModal();">ดูประวัติทั้งหมด</button></div>`;
       stack.prepend(card);
       playTransferChime();
       setTimeout(() => dismissSmsCard(cardId), 18000);
     }
-
     const dismissSmsCard = (id) => { const el = document.getElementById(id); if (el && el.parentNode) el.parentNode.removeChild(el); };
 
     function processIncomingSmsList(incomingList) {
@@ -988,7 +773,6 @@
         ? { timestamp: String(r[0] || ''), amount: Number(r[1] || 0), raw_sms: String(r[2] || '') }
         : { timestamp: String(r.timestamp || ''), amount: Number(r.amount || 0), raw_sms: String(r.raw_sms || '') }
       ).filter(x => !(x.timestamp.trim().toLowerCase() === 'timestamp' && x.raw_sms.trim().toLowerCase() === 'raw_sms') && (x.timestamp || x.raw_sms || x.amount > 0));
-
       smsLogs = normalized.slice().reverse();
       localStorage.setItem('satay_sms_logs_v1', JSON.stringify(smsLogs));
       document.getElementById('smsCountBadge').textContent = smsLogs.length;
@@ -999,15 +783,10 @@
         localStorage.setItem('satay_seen_sms_keys_v1', JSON.stringify(Array.from(seenSmsKeys).slice(-200)));
         return;
       }
-
       let hasNew = false;
       normalized.forEach(item => {
         const key = `${item.timestamp}|${item.amount}|${item.raw_sms}`;
-        if (!seenSmsKeys.has(key)) {
-          seenSmsKeys.add(key);
-          hasNew = true;
-          showIncomingSmsPopup(item);
-        }
+        if (!seenSmsKeys.has(key)) { seenSmsKeys.add(key); hasNew = true; showIncomingSmsPopup(item); }
       });
       if (hasNew) {
         localStorage.setItem('satay_seen_sms_keys_v1', JSON.stringify(Array.from(seenSmsKeys).slice(-200)));
@@ -1019,10 +798,15 @@
     function renderTransferModalSms() {
       const box = document.getElementById('transferModalSmsList');
       if (!box) return;
-      const latest = smsLogs.slice(0, 4);
+      const dueRaw = getSlotFinalAmount(slots[activeKey]);
+      const latest = smsLogs.slice(0, 5);
       box.innerHTML = latest.length === 0
         ? '<div style="font-size:12px;color:#6b7280;">ยังไม่มีรายการเงินโอนเข้า</div>'
-        : latest.map(x => `<div class="recent-sms-row"><span style="color:#374151;font-size:12px;">${formatSmsTime(x.timestamp)} · ${String(x.raw_sms || '').slice(0, 28)}</span><strong style="color:#059669;">+${Number(x.amount || 0).toFixed(2)} ฿</strong></div>`).join('');
+        : latest.map(x => {
+            const amt = Number(x.amount || 0);
+            const isMatch = Math.abs(amt - dueRaw) <= 0.5;
+            return `<div class="recent-sms-row ${isMatch ? 'match-hit' : ''}"><span style="color:#374151;font-size:12px;">${isMatch ? '✓ ตรง ±0.50฿ · ' : ''}${formatSmsTime(x.timestamp)} · ${String(x.raw_sms || '').slice(0, 26)}</span><strong style="color:#059669;">+${amt.toFixed(2)} ฿</strong></div>`;
+          }).join('');
     }
 
     function openSmsHistoryModal() { renderSmsHistoryModal(); document.getElementById('smsHistoryModal').classList.add('show'); }
@@ -1034,7 +818,6 @@
         : smsLogs.slice(0, 30).map(x => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 6px;border-bottom:1px solid #e5e7eb;"><div><div style="font-size:12px;color:#6b7280;">${formatSmsTime(x.timestamp)}</div><div style="font-size:13px;color:#1f2937;">${x.raw_sms || '-'}</div></div><strong style="color:#059669;font-size:16px;white-space:nowrap;">+${Number(x.amount || 0).toFixed(2)} ฿</strong></div>`).join('');
     }
 
-    // --- PIN & BATCHES ---
     function openPinModal(description, onSuccess) {
       pendingPinAction = onSuccess;
       document.getElementById('pinModalDesc').textContent = description;
@@ -1043,25 +826,16 @@
       document.getElementById('pinModal').classList.add('show');
       setTimeout(() => document.getElementById('pinCodeInput').focus(), 100);
     }
-
     function submitPinModal() {
       const entered = document.getElementById('pinCodeInput').value.trim();
-      if (entered === SPECIAL_RATE_PIN) {
-        const act = pendingPinAction; pendingPinAction = null;
-        closeModal('pinModal');
-        if (typeof act === 'function') act();
-      } else {
-        document.getElementById('pinErrorText').textContent = 'รหัสไม่ถูกต้อง กรุณาลองใหม่';
-        document.getElementById('pinCodeInput').value = '';
-      }
+      if (entered === SPECIAL_RATE_PIN) { const act = pendingPinAction; pendingPinAction = null; closeModal('pinModal'); if (typeof act === 'function') act(); }
+      else { document.getElementById('pinErrorText').textContent = 'รหัสไม่ถูกต้อง กรุณาลองใหม่'; document.getElementById('pinCodeInput').value = ''; }
     }
 
     const sumItemsMap = (m) => Object.values(m || {}).reduce((a, b) => a + Number(b || 0), 0);
     function normalizeServedByItem(batch) {
       if (!batch.servedByItem || typeof batch.servedByItem !== 'object') batch.servedByItem = { beef: 0, pork: 0, bread: 0 };
-      SERVE_TRACKED_IDS.forEach(id => {
-        batch.servedByItem[id] = Math.min(Number((batch.items && batch.items[id]) || 0), Math.max(0, Number(batch.servedByItem[id] || 0)));
-      });
+      SERVE_TRACKED_IDS.forEach(id => { batch.servedByItem[id] = Math.min(Number((batch.items && batch.items[id]) || 0), Math.max(0, Number(batch.servedByItem[id] || 0))); });
     }
     const isBatchFullyServed = (b) => { normalizeServedByItem(b); return SERVE_TRACKED_IDS.every(id => Number(b.servedByItem[id] || 0) >= Number((b.items && b.items[id]) || 0)); };
     const formatOtherItemsMap = (m) => Object.entries(m || {}).filter(([id, q]) => !SERVE_TRACKED_IDS.includes(id) && Number(q || 0) > 0).map(([id, q]) => { const menu = menus.find(x => x.id === id); return menu ? `${menu.name} x${q}` : ''; }).filter(Boolean).join(', ');
@@ -1081,22 +855,14 @@
       if (sumItemsMap(addedMap) > 0) {
         const allOpen = orderBatches.filter(b => slots[b.slotKey] && slots[b.slotKey].status === 'open' && sumItemsMap(b.items) > 0).sort((a, b) => a.createdAt - b.createdAt);
         const latest = allOpen[allOpen.length - 1];
-        if (latest && latest.slotKey === slot.key) {
-          Object.entries(addedMap).forEach(([id, q]) => { latest.items[id] = (latest.items[id] || 0) + q; });
-          normalizeServedByItem(latest);
-        } else {
-          const addonB = { id: `${slot.key}-b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, slotKey: slot.key, isAddon: true, items: addedMap, servedByItem: { beef: 0, pork: 0, bread: 0 }, createdAt: Date.now() };
-          normalizeServedByItem(addonB); orderBatches.push(addonB);
-        }
+        if (latest && latest.slotKey === slot.key) { Object.entries(addedMap).forEach(([id, q]) => { latest.items[id] = (latest.items[id] || 0) + q; }); normalizeServedByItem(latest); }
+        else { const addonB = { id: `${slot.key}-b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, slotKey: slot.key, isAddon: true, items: addedMap, servedByItem: { beef: 0, pork: 0, bread: 0 }, createdAt: Date.now() }; normalizeServedByItem(addonB); orderBatches.push(addonB); }
       }
       slotBatches = orderBatches.filter(b => b.slotKey === slot.key).sort((a, b) => b.createdAt - a.createdAt);
       const remaining = { ...slot.items };
       for (const b of slotBatches) {
         const nextB = {};
-        Object.entries(b.items || {}).forEach(([id, q]) => {
-          const keep = Math.min(Number(q || 0), Math.max(0, Number(remaining[id] || 0)));
-          if (keep > 0) { nextB[id] = keep; remaining[id] -= keep; }
-        });
+        Object.entries(b.items || {}).forEach(([id, q]) => { const keep = Math.min(Number(q || 0), Math.max(0, Number(remaining[id] || 0))); if (keep > 0) { nextB[id] = keep; remaining[id] -= keep; } });
         b.items = nextB;
         if (sumItemsMap(b.items) === 0) orderBatches = orderBatches.filter(x => x.id !== b.id);
         else normalizeServedByItem(b);
@@ -1138,16 +904,54 @@
       localStorage.setItem('satay_active_slots_v2', JSON.stringify({ counts, slots, orderBatches }));
     }
 
-    function scheduleSlotSync() {
-      reconcileAllBatches();
-      lastLocalSlotEdit = Date.now();
-      saveLocal();
-      if (!gasUrl) return;
-      if (slotPushTimer) clearTimeout(slotPushTimer);
-      slotPushTimer = setTimeout(() => pushToCloud('syncSlots', { counts, slots, orderBatches }), 350);
+    function pushSlotsToFirebaseNow(updatedAtMs) {
+      if (!firebaseUrl) return;
+      fetch(`${firebaseUrl}/active_slots.json`, {
+        method: 'PUT',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedAt: updatedAtMs, deviceId: DEVICE_ID, counts, slots, orderBatches })
+      }).catch(() => {});
     }
 
-    // --- CLOCK & NAV ---
+    function scheduleSlotSync() {
+      reconcileAllBatches();
+      const nowMs = Date.now();
+      lastLocalSlotEdit = nowMs;
+      saveLocal();
+      if (slotPushTimer) clearTimeout(slotPushTimer);
+      slotPushTimer = setTimeout(() => {
+        pushSlotsToFirebaseNow(nowMs);
+        if (gasUrl) pushToCloud('syncSlots', { counts, slots, orderBatches, updatedAt: nowMs });
+      }, 150);
+    }
+
+    function applyRemoteSlotsPayload(remote) {
+      if (!remote || typeof remote !== 'object' || !remote.slots) return;
+      if (remote.deviceId === DEVICE_ID) return;
+      const rTs = Number(remote.updatedAt || 0);
+      if (rTs <= lastRemoteSlotUpdatedAt) return;
+      if (Date.now() - lastLocalSlotEdit < 600 && rTs < lastLocalSlotEdit) return;
+      lastRemoteSlotUpdatedAt = rTs;
+      counts = Object.assign({ dine: 7, home: 1, take: 3, lm: 3, grab: 3 }, remote.counts || {});
+      if (Number(counts.dine || 0) < 7) counts.dine = 7;
+      if (Number(counts.home || 0) < 1) counts.home = 1;
+      slots = remote.slots;
+      orderBatches = Array.isArray(remote.orderBatches) ? remote.orderBatches : [];
+      initSlots();
+      saveLocal();
+      renderQueues(); renderOrderQueueStrip(); renderMenus(); renderBill();
+    }
+
+    function pullSlotsFromFirebase() {
+      if (!firebaseUrl || isSyncingSlots) return;
+      isSyncingSlots = true;
+      fetchJsonWithTimeout(`${firebaseUrl}/active_slots.json`, 2500)
+        .then(d => applyRemoteSlotsPayload(d))
+        .catch(() => {})
+        .finally(() => { isSyncingSlots = false; });
+    }
+
     function updateClock() {
       document.getElementById('clockText').textContent = new Date().toLocaleString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
       if (document.getElementById('page-pos').classList.contains('active')) renderOrderQueueStrip();
@@ -1165,7 +969,6 @@
       if (pageId === 'expense') renderExpenses();
     }
 
-    // --- KDS ---
     function serveBatchItemBy(batchId, itemId, deltaQty, event) {
       event.stopPropagation();
       if (!SERVE_TRACKED_IDS.includes(itemId)) return;
@@ -1207,7 +1010,6 @@
       }).join('');
     }
 
-    // --- POS ACTIONS ---
     function addQueue(type) { counts[type]++; initSlots(); renderQueues(); renderOrderQueueStrip(); scheduleSlotSync(); }
     function selectSlot(key) { activeKey = key; renderQueues(); renderOrderQueueStrip(); renderMenus(); renderBill(); }
     const isShopOrTakeSlot = (s) => s && (s.type === 'dine' || s.type === 'home' || s.type === 'take');
@@ -1222,20 +1024,10 @@
       slot.singhaSpecial = mode === 'family' ? true : (mode === 'shop' ? false : slot.singhaSpecial);
       renderQueues(); renderMenus(); renderBill(); scheduleSlotSync();
     }
-    function setSlotPriceMode(mode) {
-      const slot = slots[activeKey];
-      if (mode === 'delivery' && isShopOrTakeSlot(slot)) return;
-      if (mode === 'family') { onFamilyModeClick(); return; }
-      applyPriceMode(mode);
-    }
-    function onFamilyModeClick() {
-      const slot = slots[activeKey];
-      if (slot.priceMode === 'family') { applyPriceMode('shop'); return; }
-      openPinModal('กรอกรหัส 1234 เพื่อเข้าเรท "คนรู้จัก"', () => applyPriceMode('family'));
-    }
+    function setSlotPriceMode(mode) { const slot = slots[activeKey]; if (mode === 'delivery' && isShopOrTakeSlot(slot)) return; if (mode === 'family') { onFamilyModeClick(); return; } applyPriceMode(mode); }
+    function onFamilyModeClick() { const slot = slots[activeKey]; if (slot.priceMode === 'family') { applyPriceMode('shop'); return; } openPinModal('กรอกรหัส 1234 เพื่อเข้าเรท "คนรู้จัก"', () => applyPriceMode('family')); }
     function toggleSinghaSpecial() {
-      const slot = slots[activeKey];
-      if (slot.priceMode === 'family') return;
+      const slot = slots[activeKey]; if (slot.priceMode === 'family') return;
       if (slot.singhaSpecial) { slot.singhaSpecial = false; renderMenus(); renderBill(); scheduleSlotSync(); return; }
       openPinModal('กรอกรหัส 1234 เพื่อลดราคาเบียร์สิงห์เหลือ 65 บาท/ขวด', () => { slot.singhaSpecial = true; renderMenus(); renderBill(); scheduleSlotSync(); });
     }
@@ -1244,8 +1036,7 @@
       const comboSets = Math.max(0, Number(slot.comboCount || 0));
       let sum = comboSets * COMBO_PRICE;
       Object.entries(slot.items).forEach(([id, qty]) => {
-        const m = menus.find(x => x.id === id);
-        if (!m || qty <= 0) return;
+        const m = menus.find(x => x.id === id); if (!m || qty <= 0) return;
         let q = Number(qty);
         if (id === 'beef') q = Math.max(0, q - comboSets * COMBO_BEEF_QTY);
         if (id === 'pork') q = Math.max(0, q - comboSets * COMBO_PORK_QTY);
@@ -1274,9 +1065,7 @@
         dineBtns += `<button class="q-btn home-table ${k === activeKey ? 'selected' : ''} ${s.status === 'open' ? 'status-open' : s.status === 'paid' ? 'status-paid' : ''}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${sub}</span></button>`;
       }
 
-      const otherHtml = [
-        { type: 'take', title: '🛍️ กลับบ้าน' }, { type: 'lm', title: '🟢 LINE MAN' }, { type: 'grab', title: '🟩 Grab' }
-      ].map(d => {
+      const otherHtml = [{ type: 'take', title: '🛍️ กลับบ้าน' }, { type: 'lm', title: '🟢 LINE MAN' }, { type: 'grab', title: '🟩 Grab' }].map(d => {
         let btns = '';
         for (let i = 1; i <= counts[d.type]; i++) {
           const k = `${d.type}-${i}`, s = slots[k], tot = s.manualTotal !== '' ? Number(s.manualTotal) : calcSlotAutoTotal(s);
@@ -1398,7 +1187,7 @@
     }
 
     const getSlotFinalAmount = (s) => isDeliverySlot(s) && s.manualTotal !== '' && Number(s.manualTotal) > 0 ? Number(s.manualTotal) : calcSlotAutoTotal(s);
-    function confirmDeliveryDirectDone() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return; finalizeBillWithMethod(s.type === 'lm' ? 'LINE MAN (ส่งสำเร็จ)' : 'Grab (ส่งสำเร็จ)'); }
+    function confirmDeliveryDirectDone() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return; finalizeBillWithMethod(s.type === 'lm' ? 'LINE MAN (ส่งสำเร็จ)' : 'Grab (ส่งสำเร็จ)', getSlotFinalAmount(s)); }
     function openCashModal() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return; pendingCashDue = getSlotFinalAmount(s); document.getElementById('cashModalSlotLabel').textContent = s.label; document.getElementById('cashDueDisplay').textContent = `${pendingCashDue.toFixed(2)} ฿`; document.getElementById('cashReceivedInput').value = pendingCashDue; recalcCashChange(); document.getElementById('cashModal').classList.add('show'); }
     function setQuickCash(v) { document.getElementById('cashReceivedInput').value = v === 'exact' ? pendingCashDue : Number(v); recalcCashChange(); }
     function recalcCashChange() {
@@ -1408,25 +1197,41 @@
       else if (diff < -0.001) { box.classList.add('short'); val.textContent = `ขาด ${Math.abs(diff).toFixed(2)} ฿`; btn.disabled = true; }
       else { box.classList.remove('short'); val.textContent = `${diff.toFixed(2)} ฿`; btn.disabled = false; }
     }
-    function confirmCashCheckout() { closeModal('cashModal'); finalizeBillWithMethod('เงินสด'); }
-    function openTransferModal() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return; document.getElementById('transferModalSlotLabel').textContent = s.label; document.getElementById('transferDueDisplay').textContent = `${getSlotFinalAmount(s).toFixed(2)} ฿`; renderTransferModalSms(); document.getElementById('transferModal').classList.add('show'); }
-    function confirmTransferCheckout() { closeModal('transferModal'); finalizeBillWithMethod('โอนเงิน / แอป'); }
+    function confirmCashCheckout() { closeModal('cashModal'); finalizeBillWithMethod('เงินสด', pendingCashDue); }
 
-    function finalizeBillWithMethod(paymentMethod) {
+    function openTransferModal() {
+      const s = slots[activeKey]; if (!Object.keys(s.items).length) return;
+      const raw = getSlotFinalAmount(s);
+      const rounded = roundWithinHalfBaht(raw);
+      document.getElementById('transferModalSlotLabel').textContent = s.label;
+      document.getElementById('transferDueDisplay').textContent = `${rounded.toFixed(2)} ฿`;
+      document.getElementById('transferRawHint').textContent = rounded !== raw ? `ยอดดิบ: ${raw.toFixed(2)} ฿ (ปัดเศษ ±0.50 ฿)` : `ยอดตรง: ${raw.toFixed(2)} ฿`;
+      renderTransferModalSms();
+      document.getElementById('transferModal').classList.add('show');
+    }
+    function confirmTransferCheckout() {
+      const raw = getSlotFinalAmount(slots[activeKey]);
+      const rounded = roundWithinHalfBaht(raw);
+      closeModal('transferModal');
+      finalizeBillWithMethod('โอนเงิน / แอป', rounded);
+    }
+
+    function finalizeBillWithMethod(paymentMethod, finalTotal) {
       const slot = slots[activeKey], entries = Object.entries(slot.items); if (!entries.length) return;
-      const finalTotal = getSlotFinalAmount(slot), itemSummary = [];
+      const itemSummary = [];
       entries.forEach(([id, qty]) => { const m = menus.find(x => x.id === id); if (m) { m.stock = Math.max(0, m.stock - qty); itemSummary.push(`${m.name} x${qty}`); } });
-      const saleRecord = { id: 'S' + Date.now(), timestamp: new Date().toLocaleString('th-TH'), date: new Date().toISOString().slice(0, 10), slot: slot.orderNo ? `${slot.label} (#${slot.orderNo})` : slot.label, items: itemSummary.join(', '), payment: paymentMethod, note: slot.note, total: finalTotal };
+      const saleRecord = { id: 'S' + Date.now(), timestamp: new Date().toLocaleString('th-TH'), date: new Date().toISOString().slice(0, 10), slot: slot.orderNo ? `${slot.label} (#${slot.orderNo})` : slot.label, items: itemSummary.join(', '), payment: paymentMethod, note: slot.note, total: Number(finalTotal) };
       sales.unshift(saleRecord);
       Object.assign(slot, { items: {}, comboCount: 0, singhaSpecial: false, priceMode: (slot.type === 'lm' || slot.type === 'grab') ? 'delivery' : 'shop', note: '', orderNo: '', manualTotal: '', orderedAt: null, status: 'paid', payment: paymentMethod });
       orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
-      lastLocalSlotEdit = Date.now(); saveLocal();
-      pushToCloud('addSale', saleRecord); pushToCloud('updateStock', { menus }); pushToCloud('syncSlots', { counts, slots, orderBatches });
+      const nowMs = Date.now();
+      lastLocalSlotEdit = nowMs; saveLocal();
+      pushSlotsToFirebaseNow(nowMs);
+      pushToCloud('addSale', saleRecord); pushToCloud('updateStock', { menus }); pushToCloud('syncSlots', { counts, slots, orderBatches, updatedAt: nowMs });
       renderQueues(); renderOrderQueueStrip(); renderMenus(); renderBill();
       setTimeout(() => { if (slot.status === 'paid') { slot.status = 'empty'; renderQueues(); scheduleSlotSync(); } }, 4000);
     }
 
-    // --- STOCK, SALES, EXPENSES ---
     function renderStock() {
       document.getElementById('stockListContainer').innerHTML = menus.map(m => `<div class="stock-row"><div style="display:flex;align-items:center;gap:10px;">${getMenuThumbHtml(m.id)}<div><strong>${m.name}</strong><div style="font-size:11px;color:#6b7280;">คงเหลือ: <strong style="color:${m.stock <= 10 ? '#dc2626' : '#059669'};font-size:14px;">${m.stock}</strong> ${m.unit}</div></div></div><div class="stock-controls"><button onclick="adjustStock('${m.id}',10)">+10</button><button onclick="adjustStock('${m.id}',24)">+24</button><button onclick="adjustStock('${m.id}',50)">+50</button><input type="number" id="stk-in-${m.id}" placeholder="จำนวน" /><button style="background:#10b981;color:#fff;border:none;" onclick="addCustomStock('${m.id}')">+ เติมคลัง</button></div></div>`).join('');
     }
@@ -1457,7 +1262,6 @@
       document.getElementById('statTodaySales').textContent = `${todaySales.reduce((a, b) => a + Number(b.total || 0), 0).toFixed(2)} ฿`;
       document.getElementById('statTodayBills').textContent = `${todaySales.length} บิล`;
       document.getElementById('statAllSales').textContent = `${sales.reduce((a, b) => a + Number(b.total || 0), 0).toFixed(2)} ฿`;
-
       const groups = {};
       sales.forEach(s => {
         const dk = extractDayKey(s);
@@ -1473,17 +1277,12 @@
             const act = selectedSalesDay === dg.dayKey;
             return `<tr style="${act ? 'background:#fffbeb;' : ''}"><td><span class="day-title-text">${dg.dayKey}</span></td><td><span class="day-bills-text">${dg.billCount} บิล</span></td><td><span class="day-total-text">${dg.totalAmt.toFixed(2)} ฿</span></td><td><div class="daily-chips">${chips || '-'}</div></td><td><button class="filter-day-btn ${act ? 'active-filter' : ''}" onclick="setSalesDayFilter('${act ? '' : dg.dayKey}')">${act ? 'กำลังดูวันนี้ ✓' : 'ดูบิลวันนี้'}</button></td></tr>`;
           }).join('');
-
       document.getElementById('clearDayFilterBtn').style.display = selectedSalesDay ? 'inline-block' : 'none';
       const filtered = selectedSalesDay ? sales.filter(s => extractDayKey(s) === selectedSalesDay) : sales;
       document.getElementById('salesHistoryTitle').textContent = selectedSalesDay ? `🧾 ประวัติบิลวันที่ ${selectedSalesDay} (${filtered.length} บิล)` : '🧾 ประวัติบิลที่ปิดยอดแล้ว';
       document.getElementById('salesTableBody').innerHTML = filtered.map(s => `<tr><td>${s.timestamp}</td><td><strong>${s.slot}</strong></td><td>${s.items}</td><td>${s.payment}</td><td style="color:#ea580c;font-weight:700;">${Number(s.total || 0).toFixed(2)}</td><td><button class="big-del-btn" onclick="deleteSale('${s.id}')">ลบ</button></td></tr>`).join('');
     }
-
-    function deleteSale(id) {
-      if (!confirm('ต้องการลบบิลนี้ใช่ไหม?')) return;
-      sales = sales.filter(s => s.id !== id); saveLocal(); renderSales();
-    }
+    function deleteSale(id) { if (!confirm('ต้องการลบบิลนี้ใช่ไหม?')) return; sales = sales.filter(s => s.id !== id); saveLocal(); renderSales(); }
 
     function setExpensePayMethod(m) { expensePayMethod = m; document.getElementById('expMethodCashBtn').className = `exp-method-btn ${m === 'ตัดเงินสด' ? 'active-cash' : ''}`; document.getElementById('expMethodTransferBtn').className = `exp-method-btn ${m === 'โอนออก' ? 'active-transfer' : ''}`; }
     function pickExpCat(c) { document.getElementById('expCat').value = c; document.getElementById('expAmt').focus(); }
@@ -1515,7 +1314,6 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `ยอดขายสะเต๊ะ_${new Date().toISOString().slice(0,10)}.csv`; a.click();
     }
 
-    // --- SYNC & MERGE ---
     function openPriceModal() { document.getElementById('priceEditorList').innerHTML = menus.map(m => `<div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:13px;"><strong>${m.name}</strong><input type="number" step="0.5" id="pr-shop-${m.id}" value="${m.price}" style="width:100%;padding:6px;border:1px solid #d1d5db;border-radius:6px;font-weight:700;" /></div>`).join(''); document.getElementById('priceModal').classList.add('show'); }
     function saveCustomPrices() { menus.forEach(m => { const p = Number(document.getElementById(`pr-shop-${m.id}`).value) || m.price; m.price = p; m.deliveryPrice = p; }); saveLocal(); closeModal('priceModal'); renderMenus(); renderBill(); }
     function updateFirebaseWebhookPreview() { const raw = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); document.getElementById('firebaseWebhookPreview').textContent = raw ? `${raw}/sms_alerts.json` : 'กรอกลิงก์ Firebase ด้านบน'; }
@@ -1526,7 +1324,7 @@
       gasUrl = document.getElementById('gasUrlInput').value.trim();
       firebaseUrl = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, '');
       localStorage.setItem('satay_gas_url', gasUrl); localStorage.setItem('satay_firebase_url', firebaseUrl);
-      updateSyncBadge(); closeModal('syncModal'); startFirebaseListener();
+      updateSyncBadge(); closeModal('syncModal'); startFirebaseListeners(); pullSlotsFromFirebase();
       if (gasUrl) { syncFromCloud(false); startAutoSync(); }
     }
 
@@ -1556,21 +1354,34 @@
       }).filter(Boolean);
     }
 
-    function startFirebaseListener() {
-      if (firebaseEventSource) { try { firebaseEventSource.close(); } catch (_) {} firebaseEventSource = null; }
+    function startFirebaseListeners() {
+      [smsEventSource, slotsEventSource].forEach(es => { if (es) { try { es.close(); } catch (_) {} } });
+      smsEventSource = null; slotsEventSource = null;
       if (!firebaseUrl) return;
-      const streamUrl = `${firebaseUrl}/sms_alerts.json`;
-      fetch(streamUrl, { cache: 'no-store' }).then(r => r.json()).then(d => { const l = normalizeFirebaseSmsPayload(d); if (l.length) processIncomingSmsList(l); }).catch(() => {});
+
+      const smsUrl = `${firebaseUrl}/sms_alerts.json`;
+      fetch(smsUrl, { cache: 'no-store' }).then(r => r.json()).then(d => { const l = normalizeFirebaseSmsPayload(d); if (l.length) processIncomingSmsList(l); }).catch(() => {});
+
+      const slotsUrl = `${firebaseUrl}/active_slots.json`;
+      pullSlotsFromFirebase();
+
       if (typeof EventSource !== 'undefined') {
         try {
-          const es = new EventSource(streamUrl);
-          const onEv = (ev) => {
+          const esSms = new EventSource(smsUrl);
+          const onSms = (ev) => {
             if (!ev?.data || ev.data === 'null') return;
             try { const parsed = JSON.parse(ev.data); const l = normalizeFirebaseSmsPayload(parsed?.data !== undefined ? parsed.data : parsed); if (l.length) processIncomingSmsList(l); } catch (_) {}
           };
-          es.addEventListener('put', onEv); es.addEventListener('patch', onEv);
-          es.onerror = () => { setTimeout(() => { if (document.visibilityState === 'visible') syncSmsOnly(); }, 1500); };
-          firebaseEventSource = es;
+          esSms.addEventListener('put', onSms); esSms.addEventListener('patch', onSms);
+          smsEventSource = esSms;
+
+          const esSlots = new EventSource(slotsUrl);
+          const onSlots = (ev) => {
+            if (!ev?.data || ev.data === 'null') return;
+            try { const parsed = JSON.parse(ev.data); applyRemoteSlotsPayload(parsed?.data !== undefined ? parsed.data : parsed); } catch (_) {}
+          };
+          esSlots.addEventListener('put', onSlots); esSlots.addEventListener('patch', onSlots);
+          slotsEventSource = esSlots;
         } catch (_) {}
       }
     }
@@ -1589,7 +1400,7 @@
       if (isSyncingSms) return;
       if (firebaseUrl) {
         isSyncingSms = true;
-        fetchJsonWithTimeout(`${firebaseUrl}/sms_alerts.json`, 3000).then(d => { const l = normalizeFirebaseSmsPayload(d); if (l.length) processIncomingSmsList(l); }).catch(() => {}).finally(() => { isSyncingSms = false; });
+        fetchJsonWithTimeout(`${firebaseUrl}/sms_alerts.json`, 2500).then(d => { const l = normalizeFirebaseSmsPayload(d); if (l.length) processIncomingSmsList(l); }).catch(() => {}).finally(() => { isSyncingSms = false; });
         return;
       }
       if (!gasUrl) return;
@@ -1620,9 +1431,8 @@
       fetchJsonWithTimeout(`${gasUrl}${gasUrl.includes('?') ? '&' : '?'}mode=fast&_t=${Date.now()}`, 8000)
         .then(data => {
           if (!data || typeof data !== 'object') return;
-          let changed = false, slotsChanged = false;
+          let changed = false;
           if (Array.isArray(data.sms)) processIncomingSmsList(data.sms);
-
           if (Array.isArray(data.sales) && data.sales.length) {
             const mergedSales = mergeById(sales, data.sales);
             if (JSON.stringify(mergedSales) !== JSON.stringify(sales)) { sales = mergedSales; changed = true; }
@@ -1634,21 +1444,11 @@
           if (Array.isArray(data.stock) && data.stock.length) {
             data.stock.forEach(st => { const m = menus.find(x => x.id === st.id); if (m && m.stock !== Number(st.stock)) { m.stock = Number(st.stock); changed = true; } });
           }
-          if (data.activeState?.slots && (Date.now() - lastLocalSlotEdit > 1200)) {
-            const incomingStr = JSON.stringify({ counts: data.activeState.counts, slots: data.activeState.slots, orderBatches: data.activeState.orderBatches || [] });
-            if (incomingStr !== JSON.stringify({ counts, slots, orderBatches })) {
-              counts = Object.assign({ dine: 7, home: 1, take: 3, lm: 3, grab: 3 }, data.activeState.counts || {});
-              if (Number(counts.dine || 0) < 7) counts.dine = 7;
-              if (Number(counts.home || 0) < 1) counts.home = 1;
-              slots = data.activeState.slots;
-              orderBatches = Array.isArray(data.activeState.orderBatches) ? data.activeState.orderBatches : [];
-              initSlots(); slotsChanged = true; changed = true;
-            }
+          if (!firebaseUrl && data.activeState?.slots) {
+            applyRemoteSlotsPayload({ ...data.activeState, updatedAt: data.activeState.updatedAt || Date.now() - 1000, deviceId: 'gas' });
           }
           if (changed || !isSilent) {
             saveLocal(); renderMenus();
-            if (slotsChanged || !isSilent) { renderQueues(); renderOrderQueueStrip(); renderBill(); }
-            else if (document.getElementById('page-pos').classList.contains('active')) renderOrderQueueStrip();
             if (document.getElementById('page-stock').classList.contains('active')) renderStock();
             if (document.getElementById('page-sales').classList.contains('active')) renderSales();
             if (document.getElementById('page-expense').classList.contains('active')) renderExpenses();
@@ -1660,22 +1460,26 @@
 
     function startAutoSync() {
       if (smsSyncTimer) clearInterval(smsSyncTimer);
+      if (slotsPollTimer) clearInterval(slotsPollTimer);
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       smsSyncTimer = setInterval(() => { if ((gasUrl || firebaseUrl) && document.visibilityState === 'visible') syncSmsOnly(); }, 1500);
+      slotsPollTimer = setInterval(() => {
+        if (!firebaseUrl || document.visibilityState !== 'visible') return;
+        const el = document.activeElement;
+        const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
+        if (!typing && !document.querySelector('.modal-backdrop.show')) pullSlotsFromFirebase();
+      }, 2500);
       autoSyncTimer = setInterval(() => {
         if (!gasUrl || document.visibilityState !== 'visible') return;
         const el = document.activeElement;
         const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
         if (!typing && !document.querySelector('.modal-backdrop.show')) syncFromCloud(true);
-      }, 12000);
+      }, 15000);
     }
 
     function handleWakeSync() {
       if (document.visibilityState !== 'visible') return;
-      ensureAudioCtx();
-      startFirebaseListener();
-      syncSmsOnly();
-      syncFromCloud(true);
+      ensureAudioCtx(); startFirebaseListeners(); syncSmsOnly(); pullSlotsFromFirebase(); syncFromCloud(true);
     }
     document.addEventListener('visibilitychange', handleWakeSync);
     window.addEventListener('pageshow', handleWakeSync);
@@ -1695,11 +1499,10 @@
       alert('ดูคำแนะนำอัปเดต Apps Script ในแชตได้เลยครับ');
     }
 
-    // --- INIT ---
     initSlots(); updateSyncBadge();
     document.getElementById('smsCountBadge').textContent = smsLogs.length;
     renderQueues(); renderOrderQueueStrip(); renderMenus(); renderBill();
-    startFirebaseListener();
+    startFirebaseListeners();
     if (gasUrl || firebaseUrl) { if (gasUrl) syncFromCloud(false); startAutoSync(); }
   </script>
 </body>
