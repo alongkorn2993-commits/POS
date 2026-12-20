@@ -102,8 +102,8 @@
     .menu-card.combo-card { border: 1.5px solid #f59e0b; background: #fffbeb; }
     .menu-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .menu-left-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .menu-thumb { width: 52px; height: 52px; border-radius: 11px; border: 1px solid #e5e7eb; background: #f9fafb; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
-    .menu-thumb svg { width: 48px; height: 48px; display: block; }
+    .menu-thumb { width: 54px; height: 54px; border-radius: 12px; border: 1px solid #e5e7eb; background: #f9fafb; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .menu-thumb svg { width: 52px; height: 52px; display: block; }
     .menu-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
     .menu-sub { font-size: 10px; color: #6b7280; margin-top: 2px; }
     .menu-price { font-size: 11px; color: var(--orange-deep); font-weight: 700; margin-top: 2px; }
@@ -137,6 +137,7 @@
     .bill-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6; }
     .bill-item-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .bill-mini-thumb { width: 24px; height: 24px; flex-shrink: 0; }
+    .bill-mini-thumb svg { width: 24px; height: 24px; display: block; }
     .combo-disc-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 4px; }
     .note-input { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; margin-bottom: 10px; }
     .total-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
@@ -380,20 +381,21 @@
     const getDineLabel = (i) => DINE_LABELS[i] || `โต๊ะ ${i}`;
     const getHomeLabel = (i) => i === 1 ? 'โต๊ะในบ้าน' : `โต๊ะในบ้าน ${i}`;
 
+    // รูป SVG ตัวเต็มพร้อมดีเทลครบทุกเมนู
     const MENU_ART = {
-      combo: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/><line x1="12" y1="52" x2="43" y2="12" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/><rect x="19" y="25" width="15" height="9" rx="4" transform="rotate(-52 26 29)" fill="#991B1B"/><line x1="25" y1="53" x2="53" y2="17" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/><rect x="33" y="30" width="15" height="9" rx="4" transform="rotate(-52 40 34)" fill="#F97316"/></svg>`,
-      beef: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><line x1="12" y1="53" x2="50" y2="11" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><rect x="19" y="31" width="17" height="10" rx="4.5" transform="rotate(-48 27 36)" fill="#991B1B"/><rect x="28" y="21" width="17" height="10" rx="4.5" transform="rotate(-48 36 26)" fill="#7F1D1D"/></svg>`,
-      pork: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.5"/><line x1="12" y1="53" x2="50" y2="11" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><rect x="19" y="31" width="17" height="10" rx="4.5" transform="rotate(-48 27 36)" fill="#FB923C"/><rect x="28" y="21" width="17" height="10" rx="4.5" transform="rotate(-48 36 26)" fill="#EA580C"/></svg>`,
-      bread: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FDE047" stroke-width="1.5"/><rect x="14" y="16" width="36" height="32" rx="8" fill="#FDE047" stroke="#B45309" stroke-width="2.5"/></svg>`,
-      mala: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><path d="M14 33H50C49 44 41 50 32 50C23 50 15 44 14 33Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/></svg>`,
-      water: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.5"/><rect x="22" y="17" width="20" height="33" rx="5" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/></svg>`,
-      pepsi: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DBEAFE"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#1D4ED8"/><line x1="21" y1="32" x2="43" y2="32" stroke="#fff" stroke-width="3"/></svg>`,
-      coke: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#DC2626"/><rect x="21" y="27" width="22" height="11" fill="#fff"/></svg>`,
-      coke_zero: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E5E7EB"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#18181B"/><rect x="21" y="27" width="22" height="11" fill="#EF4444"/></svg>`,
-      sprite: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DCFCE7"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#16A34A"/><rect x="21" y="27" width="22" height="11" fill="#FACC15"/></svg>`,
-      fanta_red: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFE4E6"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#E11D48"/><rect x="21" y="27" width="22" height="11" fill="#FFF1F2"/></svg>`,
-      fanta_green: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#D1FAE5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#059669"/><rect x="21" y="27" width="22" height="11" fill="#ECFDF5"/></svg>`,
-      singha: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3"/><rect x="14" y="20" width="30" height="33" rx="5" fill="#F59E0B"/><text x="29" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">สิงห์</text></svg>`
+      combo: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/><line x1="12" y1="52" x2="43" y2="12" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/><rect x="19" y="25" width="15" height="9" rx="4" transform="rotate(-52 26 29)" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.2"/><line x1="25" y1="53" x2="53" y2="17" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/><rect x="33" y="30" width="15" height="9" rx="4" transform="rotate(-52 40 34)" fill="#F97316" stroke="#C2410C" stroke-width="1.2"/><circle cx="24" cy="31" r="1.4" fill="#FCA5A5"/><circle cx="42" cy="33" r="1.4" fill="#FFEDD5"/></svg>`,
+      beef: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><line x1="12" y1="53" x2="50" y2="11" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><rect x="19" y="31" width="17" height="10" rx="4.5" transform="rotate(-48 27 36)" fill="#991B1B" stroke="#7F1D1D" stroke-width="1.4"/><rect x="28" y="21" width="17" height="10" rx="4.5" transform="rotate(-48 36 26)" fill="#7F1D1D" stroke="#450A0A" stroke-width="1.4"/><path d="M23 36L28 31M32 26L37 21" stroke="#FCA5A5" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      pork: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1.5"/><line x1="12" y1="53" x2="50" y2="11" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><rect x="19" y="31" width="17" height="10" rx="4.5" transform="rotate(-48 27 36)" fill="#FB923C" stroke="#C2410C" stroke-width="1.4"/><rect x="28" y="21" width="17" height="10" rx="4.5" transform="rotate(-48 36 26)" fill="#EA580C" stroke="#9A3412" stroke-width="1.4"/><path d="M23 36L28 31M32 26L37 21" stroke="#FFEDD5" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      bread: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FDE047" stroke-width="1.5"/><path d="M14 25C14 19 20 15 28 15H38C45 15 50 19 50 25V44C50 47 47 49 44 49H20C17 49 14 47 14 44V25Z" fill="#FDE047" stroke="#B45309" stroke-width="2.5"/><path d="M22 25H42M22 33H38M22 41H40" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      mala: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><ellipse cx="32" cy="33" rx="18" ry="6" fill="#FDE047" stroke="#B91C1C" stroke-width="2"/><path d="M14 33H50C49 44 41 50 32 50C23 50 15 44 14 33Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/><circle cx="26" cy="33" r="1.8" fill="#991B1B"/><circle cx="33" cy="32" r="1.8" fill="#991B1B"/><circle cx="39" cy="34" r="1.6" fill="#15803D"/></svg>`,
+      water: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.5"/><rect x="26" y="11" width="12" height="5" rx="2" fill="#0284C7"/><path d="M23 20C23 17 26 16 32 16C38 16 41 17 41 20L43 25V50H21V25L23 20Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/><rect x="23" y="30" width="18" height="11" fill="#E0F2FE"/></svg>`,
+      pepsi: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/><path d="M21 29C27 25 37 33 43 28V36C37 41 27 33 21 37V29Z" fill="#EF4444"/><line x1="21" y1="29" x2="43" y2="28" stroke="#FFFFFF" stroke-width="2.5"/></svg>`,
+      coke: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#FFFFFF"/><path d="M24 32.5H40" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      coke_zero: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#18181B" stroke="#09090B" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#EF4444"/><path d="M24 32.5H40" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      sprite: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#16A34A" stroke="#14532D" stroke-width="2"/><rect x="21" y="26" width="22" height="13" fill="#FACC15"/><circle cx="32" cy="32.5" r="3.5" fill="#16A34A"/></svg>`,
+      fanta_red: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#E11D48" stroke="#881337" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#FFF1F2"/><circle cx="32" cy="32.5" r="3.5" fill="#E11D48"/></svg>`,
+      fanta_green: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.5"/><rect x="20" y="13" width="24" height="38" rx="5" fill="#059669" stroke="#064E3B" stroke-width="2"/><rect x="21" y="27" width="22" height="11" fill="#ECFDF5"/><circle cx="32" cy="32.5" r="3.5" fill="#059669"/></svg>`,
+      singha: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FACC15" stroke-width="1.5"/><rect x="14" y="20" width="30" height="33" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><path d="M44 27H50C52 27 53 29 53 31V41C53 43 52 45 50 45H44" stroke="#B45309" stroke-width="3" stroke-linecap="round"/><path d="M15 22C15 16 20 13 29 13C38 13 43 16 43 22H15Z" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/><text x="29" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">สิงห์</text></svg>`
     };
     const getMenuThumbHtml = (id, cls = 'menu-thumb') => `<div class="${cls}">${MENU_ART[id] || MENU_ART.beef}</div>`;
 
@@ -418,8 +420,60 @@
       ? DEFAULT_MENUS.map(def => { const old = storedMenus.find(x => x && (x.id === def.id || (def.id === 'fanta_red' && x.id === 'fanta'))); return old ? { ...def, price: Number(old.price) || def.price, deliveryPrice: Number(old.price) || def.price, familyPrice: Number(old.familyPrice ?? def.familyPrice), stock: Number(old.stock ?? def.stock) } : def; })
       : [...DEFAULT_MENUS];
 
-    let sales = safeParseJson(localStorage.getItem('satay_sales_v3'), []);
-    if (!Array.isArray(sales)) sales = [];
+    // ระบบกันบิลซ้ำและจำบิลที่กดลบแล้ว
+    let deletedSaleIds = new Set(safeParseJson(localStorage.getItem('satay_deleted_sale_ids_v1'), []));
+    let deletedSaleSigs = new Set(safeParseJson(localStorage.getItem('satay_deleted_sale_sigs_v1'), []));
+    function saveDeletedSalesRegistry() {
+      try {
+        localStorage.setItem('satay_deleted_sale_ids_v1', JSON.stringify(Array.from(deletedSaleIds).slice(-300)));
+        localStorage.setItem('satay_deleted_sale_sigs_v1', JSON.stringify(Array.from(deletedSaleSigs).slice(-300)));
+      } catch (_) {}
+    }
+    const buildSaleExactSig = (s) => `${String(s.timestamp || '').trim()}|${String(s.slot || '').trim()}|${String(s.items || '').trim()}|${Number(s.total || 0).toFixed(2)}`;
+    const buildSaleContentKey = (s) => `${String(s.slot || '').trim()}|${String(s.items || '').trim()}|${Number(s.total || 0).toFixed(2)}`;
+    function parseRecordEpochMs(s) {
+      if (s && s.id && /^S\d{12,}$/.test(String(s.id))) return Number(String(s.id).slice(1, 14));
+      const ts = String((s && s.timestamp) || '');
+      const iso = Date.parse(ts);
+      if (!isNaN(iso)) {
+        const d = new Date(iso);
+        if (d.getFullYear() > 2400) d.setFullYear(d.getFullYear() - 543);
+        return d.getTime();
+      }
+      const m = ts.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      if (m) {
+        let y = Number(m[3]); if (y > 2400) y -= 543;
+        return new Date(y, Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5]), Number(m[6] || 0)).getTime();
+      }
+      return 0;
+    }
+
+    function dedupeAndFilterSales(list) {
+      const arr = Array.isArray(list) ? list : [];
+      const cleaned = [];
+      const seenIds = new Set();
+      const seenContentTimes = [];
+      for (const item of arr) {
+        if (!isPlainObj(item)) continue;
+        const idStr = String(item.id || '');
+        const exactSig = buildSaleExactSig(item);
+        if ((idStr && deletedSaleIds.has(idStr)) || deletedSaleSigs.has(exactSig)) continue;
+        if (idStr && seenIds.has(idStr)) continue;
+
+        const cKey = buildSaleContentKey(item);
+        const tMs = parseRecordEpochMs(item);
+        // กันบิลซ้ำจาก 2 เครื่องที่ปิดบิลเดียวกันไล่เลี่ยกันภายใน 90 วินาที
+        const isNearDup = seenContentTimes.some(prev => prev.cKey === cKey && (tMs === 0 || prev.tMs === 0 || Math.abs(tMs - prev.tMs) <= 90000));
+        if (isNearDup) continue;
+
+        if (idStr) seenIds.add(idStr);
+        seenContentTimes.push({ cKey, tMs });
+        cleaned.push(item);
+      }
+      return cleaned;
+    }
+
+    let sales = dedupeAndFilterSales(safeParseJson(localStorage.getItem('satay_sales_v3'), []));
     let expenses = safeParseJson(localStorage.getItem('satay_expenses_v3'), []);
     if (!Array.isArray(expenses)) expenses = [];
     let gasUrl = localStorage.getItem('satay_gas_url') || DEFAULT_GAS_URL;
@@ -512,6 +566,7 @@
 
     function saveLocal() {
       try {
+        sales = dedupeAndFilterSales(sales);
         localStorage.setItem('satay_menus_v4', JSON.stringify(menus));
         localStorage.setItem('satay_sales_v3', JSON.stringify(sales));
         localStorage.setItem('satay_expenses_v3', JSON.stringify(expenses));
@@ -736,14 +791,24 @@
     function openTransferModal() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return; const raw = getSlotFinalAmount(s), rounded = roundWithinHalfBaht(raw); document.getElementById('transferModalSlotLabel').textContent = s.label; document.getElementById('transferDueDisplay').textContent = `${rounded.toFixed(2)} ฿`; document.getElementById('transferRawHint').textContent = rounded !== raw ? `ยอดดิบ: ${raw.toFixed(2)} ฿ (ปัดเศษ ±0.50 ฿)` : `ยอดตรง: ${raw.toFixed(2)} ฿`; renderTransferModalSms(); document.getElementById('transferModal').classList.add('show'); }
     function confirmTransferCheckout() { const rounded = roundWithinHalfBaht(getSlotFinalAmount(slots[activeKey])); closeModal('transferModal'); finalizeBillWithMethod('โอนเงิน / แอป', rounded); }
 
+    let lastCheckoutLockKey = '', lastCheckoutLockAt = 0;
     function finalizeBillWithMethod(paymentMethod, finalTotal) {
       const slot = slots[activeKey], entries = Object.entries(slot.items); if (!entries.length) return;
-      const itemSummary = []; entries.forEach(([id, qty]) => { const m = menus.find(x => x.id === id); if (m) { m.stock = Math.max(0, m.stock - qty); itemSummary.push(`${m.name} x${qty}`); } });
-      const saleRecord = { id: 'S' + Date.now(), timestamp: new Date().toLocaleString('th-TH'), date: new Date().toISOString().slice(0, 10), slot: slot.orderNo ? `${slot.label} (#${slot.orderNo})` : slot.label, items: itemSummary.join(', '), payment: paymentMethod, note: slot.note, total: Number(finalTotal) };
-      sales.unshift(saleRecord);
+      const itemSummary = []; entries.forEach(([id, qty]) => { const m = menus.find(x => x.id === id); if (m) itemSummary.push(`${m.name} x${qty}`); });
+      const slotName = slot.orderNo ? `${slot.label} (#${slot.orderNo})` : slot.label;
+      const itemsText = itemSummary.join(', ');
+      const lockKey = `${slotName}|${itemsText}|${Number(finalTotal).toFixed(2)}`;
+      const nowMs = Date.now();
+      // กันกดเบิ้ลหรือ 2 เครื่องกดปิดบิลเดียวกันพร้อมกัน
+      if (lockKey === lastCheckoutLockKey && nowMs - lastCheckoutLockAt < 10000) return;
+      lastCheckoutLockKey = lockKey; lastCheckoutLockAt = nowMs;
+
+      entries.forEach(([id, qty]) => { const m = menus.find(x => x.id === id); if (m) m.stock = Math.max(0, m.stock - qty); });
+      const saleRecord = { id: 'S' + nowMs + '-' + DEVICE_ID.slice(-3), timestamp: new Date().toLocaleString('th-TH'), date: new Date().toISOString().slice(0, 10), slot: slotName, items: itemsText, payment: paymentMethod, note: slot.note, total: Number(finalTotal) };
+      sales = dedupeAndFilterSales([saleRecord, ...sales]);
       Object.assign(slot, { items: {}, comboCount: 0, singhaSpecial: false, priceMode: (slot.type === 'lm' || slot.type === 'grab') ? 'delivery' : 'shop', note: '', orderNo: '', manualTotal: '', orderedAt: null, status: 'paid', payment: paymentMethod });
       orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
-      const nowMs = Date.now(); lastLocalSlotEdit = nowMs; saveLocal(); pushSlotsToFirebaseNow(nowMs);
+      lastLocalSlotEdit = nowMs; saveLocal(); pushSlotsToFirebaseNow(nowMs);
       pushToCloud('addSale', saleRecord); pushToCloud('updateStock', { menus }); pushToCloud('syncSlots', { counts, slots, orderBatches, updatedAt: nowMs });
       renderAllPos(); setTimeout(() => { if (slot.status === 'paid') { slot.status = 'empty'; renderQueues(); scheduleSlotSync(); } }, 4000);
     }
@@ -757,6 +822,7 @@
     const isTodaySale = (s) => { const now = new Date(), y = now.getFullYear(), yb = y + 543, m = String(now.getMonth()+1).padStart(2,'0'), d = String(now.getDate()).padStart(2,'0'); return [`${y}-${m}-${d}`, `${yb}-${m}-${d}`, `${d}/${m}/${yb}`, `${d}/${m}/${y}`].some(p => String(s.date || '').includes(p) || String(s.timestamp || '').includes(p)); };
     function setSalesDayFilter(k) { selectedSalesDay = k || ''; renderSales(); }
     function renderSales() {
+      sales = dedupeAndFilterSales(sales);
       const todaySales = sales.filter(isTodaySale);
       document.getElementById('statTodaySales').textContent = `${todaySales.reduce((a, b) => a + Number(b.total || 0), 0).toFixed(2)} ฿`;
       document.getElementById('statTodayBills').textContent = `${todaySales.length} บิล`;
@@ -766,9 +832,20 @@
       document.getElementById('dailySalesTableBody').innerHTML = sorted.length === 0 ? '<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:18px;">ยังไม่มีข้อมูลยอดขาย</td></tr>' : sorted.map(dg => `<tr><td><span class="day-title-text">${dg.dayKey}</span></td><td><span class="day-bills-text">${dg.billCount} บิล</span></td><td><span class="day-total-text">${dg.totalAmt.toFixed(2)} ฿</span></td><td><div class="daily-chips">${Object.entries(dg.itemCounts).map(([n, q]) => `<span class="d-chip meat">${n}: <strong>${q}</strong></span>`).join('')}</div></td><td><button class="filter-day-btn ${selectedSalesDay === dg.dayKey ? 'active-filter' : ''}" onclick="setSalesDayFilter('${selectedSalesDay === dg.dayKey ? '' : dg.dayKey}')">${selectedSalesDay === dg.dayKey ? 'กำลังดู ✓' : 'ดูบิล'}</button></td></tr>`).join('');
       document.getElementById('clearDayFilterBtn').style.display = selectedSalesDay ? 'inline-block' : 'none';
       const filtered = selectedSalesDay ? sales.filter(s => extractDayKey(s) === selectedSalesDay) : sales;
-      document.getElementById('salesTableBody').innerHTML = filtered.map(s => `<tr><td>${s.timestamp}</td><td><strong>${s.slot}</strong></td><td>${s.items}</td><td>${s.payment}</td><td style="color:#ea580c;font-weight:700;">${Number(s.total || 0).toFixed(2)}</td><td><button class="big-del-btn" onclick="deleteSale('${s.id}')">ลบ</button></td></tr>`).join('');
+      document.getElementById('salesTableBody').innerHTML = filtered.map((s, idx) => `<tr><td>${s.timestamp}</td><td><strong>${s.slot}</strong></td><td>${s.items}</td><td>${s.payment}</td><td style="color:#ea580c;font-weight:700;">${Number(s.total || 0).toFixed(2)}</td><td><button class="big-del-btn" onclick="deleteSaleByIndex(${idx})">ลบ</button></td></tr>`).join('');
     }
-    function deleteSale(id) { if (!confirm('ลบบิลนี้ใช่ไหม?')) return; sales = sales.filter(s => s.id !== id); saveLocal(); renderSales(); }
+    function deleteSaleByIndex(filteredIdx) {
+      const filtered = selectedSalesDay ? sales.filter(s => extractDayKey(s) === selectedSalesDay) : sales;
+      const target = filtered[filteredIdx];
+      if (!target || !confirm(`ต้องการลบบิล "${target.slot} (${Number(target.total || 0).toFixed(2)} ฿)" ใช่ไหม?`)) return;
+      if (target.id) deletedSaleIds.add(String(target.id));
+      deletedSaleSigs.add(buildSaleExactSig(target));
+      saveDeletedSalesRegistry();
+      sales = sales.filter(s => s !== target && !(target.id && String(s.id || '') === String(target.id)) && buildSaleExactSig(s) !== buildSaleExactSig(target));
+      saveLocal();
+      pushToCloud('deleteSale', target);
+      renderSales();
+    }
 
     function setExpensePayMethod(m) { expensePayMethod = m; document.getElementById('expMethodCashBtn').className = `exp-method-btn ${m === 'ตัดเงินสด' ? 'active-cash' : ''}`; document.getElementById('expMethodTransferBtn').className = `exp-method-btn ${m === 'โอนออก' ? 'active-transfer' : ''}`; }
     function pickExpCat(c) { document.getElementById('expCat').value = c; document.getElementById('expAmt').focus(); }
@@ -826,7 +903,10 @@
       fetchJsonWithTimeout(`${gasUrl}${gasUrl.includes('?') ? '&' : '?'}mode=fast&_t=${Date.now()}`, 8000).then(data => {
         if (!isPlainObj(data)) return; let changed = false;
         if (Array.isArray(data.sms)) processIncomingSmsList(data.sms);
-        if (Array.isArray(data.sales) && data.sales.length) { const m = mergeById(sales, data.sales); if (JSON.stringify(m) !== JSON.stringify(sales)) { sales = m; changed = true; } }
+        if (Array.isArray(data.sales) && data.sales.length) {
+          const m = dedupeAndFilterSales(mergeById(sales, data.sales));
+          if (JSON.stringify(m) !== JSON.stringify(sales)) { sales = m; changed = true; }
+        }
         if (Array.isArray(data.expenses) && data.expenses.length) { const m = mergeById(expenses, data.expenses); if (JSON.stringify(m) !== JSON.stringify(expenses)) { expenses = m; changed = true; } }
         if (Array.isArray(data.stock) && data.stock.length) data.stock.forEach(st => { const m = menus.find(x => x.id === st.id); if (m && m.stock !== Number(st.stock)) { m.stock = Number(st.stock); changed = true; } });
         if (!firebaseUrl && isPlainObj(data.activeState?.slots)) applyRemoteSlotsPayload({ ...data.activeState, updatedAt: data.activeState.updatedAt || Date.now() - 1000, deviceId: 'gas' });
