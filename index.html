@@ -364,7 +364,7 @@
   <div class="modal-backdrop" id="transferModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>📱 รับโอนเงิน / แอป — <span id="transferModalSlotLabel">โต๊ะ 1</span></h3><button class="modal-close" onclick="closeModal('transferModal')">ยกเลิก</button></div><div style="background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;"><div style="font-size:13px;color:#1e40af;font-weight:700;">ยอดที่ลูกค้าต้องโอน (ปัดเศษ ±0.50 ฿)</div><div style="font-size:32px;font-weight:700;color:#1d4ed8;margin:6px 0;" id="transferDueDisplay">0.00 ฿</div><div style="font-size:12px;color:#3b82f6;" id="transferRawHint">ยอดดิบ: 0.00 ฿</div></div><div class="recent-sms-box"><div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:6px;">💸 ยอดเงินโอนเข้าล่าสุด:</div><div id="transferModalSmsList"></div></div><button class="confirm-pay-btn" style="background:#0284c7;" onclick="confirmTransferCheckout()">✅ เช็กยอดโอนแล้ว / ปิดบิล</button></div></div>
   <div class="modal-backdrop" id="smsHistoryModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>💸 ประวัติ SMS เงินเข้าบัญชี</h3><button class="modal-close" onclick="closeModal('smsHistoryModal')">ปิด</button></div><div id="smsHistoryList" style="max-height:55vh;overflow-y:auto;"></div></div></div>
   <div class="modal-backdrop" id="priceModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>⚙️ ตั้งราคาขาย</h3><button class="modal-close" onclick="closeModal('priceModal')">ปิด</button></div><div id="priceEditorList"></div><button onclick="saveCustomPrices()" style="width:100%;margin-top:12px;background:#10b981;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;">💾 บันทึกราคาใหม่</button></div></div>
-  <div class="modal-backdrop" id="syncModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>☁️ เชื่อมต่อข้อมูล & แจ้งเตือนเงินเข้า</h3><button class="modal-close" onclick="closeModal('syncModal')">ปิด</button></div><div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;"><div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:4px;">⚡ Firebase Realtime Database</div><input type="text" id="firebaseUrlInput" style="width:100%;padding:8px;border:1.5px solid #f59e0b;border-radius:8px;font-size:12px;margin-bottom:6px;" /><div style="font-size:11px;color:#78350f;">Webhook: <code id="firebaseWebhookPreview"></code></div></div><div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:4px;">📊 Google Sheets Web App URL</div><input type="text" id="gasUrlInput" style="width:100%;padding:8px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:10px;" /><button onclick="saveGasUrl()" style="width:100%;background:#10b981;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">💾 บันทึกและเชื่อมต่อทั้งหมด</button></div></div>
+  <div class="modal-backdrop" id="syncModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>☁️ เชื่อมต่อข้อมูล & แจ้งเตือนเงินเข้า</h3><button class="modal-close" onclick="closeModal('syncModal')">ปิด</button></div><div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;"><div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:4px;">⚡ Firebase Realtime Database</div><input type="text" id="firebaseUrlInput" style="width:100%;padding:8px;border:1.5px solid #f59e0b;border-radius:8px;font-size:12px;margin-bottom:6px;" /><div style="font-size:11px;color:#78350f;">Webhook: <code id="firebaseWebhookPreview"></code></div></div><div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:4px;">📊 Google Sheets Web App URL</div><input type="text" id="gasUrlInput" style="width:100%;padding:8px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:10px;" /><button onclick="saveGasUrl()" style="width:100%;background:#10b981;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">💾 บันทึกและเชื่อมต่อทั้งหมด</button></div></div>
 
   <script>
     function safeParseJson(raw, fallback) {
@@ -419,13 +419,19 @@
       ? DEFAULT_MENUS.map(def => { const old = storedMenus.find(x => x && (x.id === def.id || (def.id === 'fanta_red' && x.id === 'fanta'))); return old ? { ...def, price: Number(old.price) || def.price, deliveryPrice: Number(old.price) || def.price, familyPrice: Number(old.familyPrice ?? def.familyPrice), stock: Number(old.stock ?? def.stock) } : def; })
       : [...DEFAULT_MENUS];
 
-    // แปลงวันที่ให้เป็นมาตรฐาน YYYY-MM-DD (ค.ศ.) เสมอ ไม่ว่าจะมาเป็น 2026-12-20, 2569-12-20 หรือ 20/12/2569
     const normYearCE = (y) => { const n = Number(y); return n > 2400 ? n - 543 : n; };
     function extractDayKey(r) {
       if (!r) return 'ไม่ระบุวันที่';
       const candidates = [String(r.date || '').trim(), String(r.timestamp || '').trim()];
       for (const raw of candidates) {
         if (!raw) continue;
+        if (/^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:?\d{2})$/i.test(raw)) {
+          const d = new Date(raw);
+          if (!isNaN(d.getTime())) {
+            const th = new Date(d.getTime() + 7 * 3600 * 1000);
+            return `${normYearCE(th.getUTCFullYear())}-${String(th.getUTCMonth() + 1).padStart(2, '0')}-${String(th.getUTCDate()).padStart(2, '0')}`;
+          }
+        }
         const mIso = raw.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
         if (mIso) {
           return `${normYearCE(mIso[1])}-${String(mIso[2]).padStart(2, '0')}-${String(mIso[3]).padStart(2, '0')}`;
@@ -435,7 +441,7 @@
           return `${normYearCE(mSlash[3])}-${String(mSlash[2]).padStart(2, '0')}-${String(mSlash[1]).padStart(2, '0')}`;
         }
       }
-      if (r.id && /^S\d{12,}$/.test(String(r.id))) {
+      if (r.id && /^S\d{12,}/.test(String(r.id))) {
         const d = new Date(Number(String(r.id).slice(1, 14)));
         if (!isNaN(d.getTime())) {
           return `${normYearCE(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -460,7 +466,7 @@
     const buildSaleExactSig = (s) => `${String(s.timestamp || '').trim()}|${String(s.slot || '').trim()}|${String(s.items || '').trim()}|${Number(s.total || 0).toFixed(2)}`;
     const buildSaleContentKey = (s) => `${String(s.slot || '').trim()}|${String(s.items || '').trim()}|${Number(s.total || 0).toFixed(2)}`;
     function parseRecordEpochMs(s) {
-      if (s && s.id && /^S\d{12,}$/.test(String(s.id))) return Number(String(s.id).slice(1, 14));
+      if (s && s.id && /^S\d{12,}/.test(String(s.id))) return Number(String(s.id).slice(1, 14));
       const ts = String((s && s.timestamp) || '');
       const iso = Date.parse(ts);
       if (!isNaN(iso)) {
@@ -489,7 +495,7 @@
 
         const cKey = buildSaleContentKey(item);
         const tMs = parseRecordEpochMs(item);
-        const isNearDup = seenContentTimes.some(prev => prev.cKey === cKey && (tMs === 0 || prev.tMs === 0 || Math.abs(tMs - prev.tMs) <= 90000));
+        const isNearDup = seenContentTimes.some(prev => prev.cKey === cKey && tMs > 0 && prev.tMs > 0 && Math.abs(tMs - prev.tMs) <= 90000);
         if (isNearDup) continue;
 
         if (idStr) seenIds.add(idStr);
