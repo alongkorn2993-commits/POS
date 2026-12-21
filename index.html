@@ -82,8 +82,10 @@
     .dot.empty { background: #d1d5db; } .dot.open { background: var(--red); } .dot.paid { background: var(--green); }
     .queue-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .q-group { border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #fafafa; }
-    .q-group-title { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .q-group-title { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; margin-bottom: 6px; gap: 4px; }
+    .q-title-btns { display: inline-flex; align-items: center; gap: 4px; }
     .add-q-btn { font-size: 10px; padding: 2px 7px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-weight: 600; }
+    .del-q-btn { font-size: 10px; padding: 2px 7px; border-radius: 6px; border: 1px solid #fca5a5; background: #fef2f2; color: #dc2626; cursor: pointer; font-weight: 700; }
     .q-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
     .q-btn { padding: 6px 8px; border-radius: 8px; border: 1.5px solid #d1d5db; background: #fff; font-size: 11px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; min-width: 58px; }
     .q-btn.home-table { border-style: dashed; border-color: #7c3aed; background: #faf5ff; color: #4c1d95; }
@@ -519,8 +521,9 @@
     let isSyncing = false, isSyncingSms = false, isSyncingSlots = false, lastLocalSlotEdit = 0, lastRemoteSlotUpdatedAt = 0;
     let selectedSalesDay = '', selectedExpenseDay = '', pendingCashDue = 0;
 
+    const MIN_COUNTS = { dine: 7, home: 1, take: 3, lm: 3, grab: 3 };
     let savedActive = safeParseJson(localStorage.getItem('satay_active_slots_v2'), null) || safeParseJson(localStorage.getItem('satay_active_slots_v1'), null) || {};
-    let counts = Object.assign({ dine: 7, home: 1, take: 3, lm: 3, grab: 3 }, isPlainObj(savedActive.counts) ? savedActive.counts : {});
+    let counts = Object.assign({ ...MIN_COUNTS }, isPlainObj(savedActive.counts) ? savedActive.counts : {});
     let slots = isPlainObj(savedActive.slots) ? savedActive.slots : {};
     let orderBatches = Array.isArray(savedActive.orderBatches) ? savedActive.orderBatches : [];
     let activeKey = 'dine-1';
@@ -574,23 +577,38 @@
     }
 
     function initSlots() {
-      if (!isPlainObj(counts)) counts = { dine: 7, home: 1, take: 3, lm: 3, grab: 3 };
-      if (Number(counts.dine || 0) < 7) counts.dine = 7;
-      if (Number(counts.home || 0) < 1) counts.home = 1;
+      if (!isPlainObj(counts)) counts = { ...MIN_COUNTS };
+      Object.keys(MIN_COUNTS).forEach(t => {
+        if (Number(counts[t] || 0) < MIN_COUNTS[t]) counts[t] = MIN_COUNTS[t];
+      });
       if (!isPlainObj(slots)) slots = {};
-      const groups = [{ type: 'dine', getLabel: getDineLabel }, { type: 'home', getLabel: getHomeLabel }, { type: 'take', getLabel: (i) => `กลับบ้าน ${i}` }, { type: 'lm', getLabel: (i) => `LM ${i}` }, { type: 'grab', getLabel: (i) => `Grab ${i}` }];
+      const groups = [
+        { type: 'dine', getLabel: getDineLabel },
+        { type: 'home', getLabel: getHomeLabel },
+        { type: 'take', getLabel: (i) => `กลับบ้าน ${i}` },
+        { type: 'lm', getLabel: (i) => `LM ${i}` },
+        { type: 'grab', getLabel: (i) => `Grab ${i}` }
+      ];
       groups.forEach(g => {
-        const n = Math.max(1, Number(counts[g.type] || 1));
+        const n = Math.max(MIN_COUNTS[g.type] || 1, Number(counts[g.type] || 1));
         for (let i = 1; i <= n; i++) {
           const k = `${g.type}-${i}`, defaultMode = (g.type === 'lm' || g.type === 'grab') ? 'delivery' : 'shop';
-          if (!isPlainObj(slots[k])) slots[k] = { key: k, type: g.type, label: g.getLabel(i), items: {}, comboCount: 0, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '', orderedAt: null, priceMode: defaultMode, singhaSpecial: false };
-          else {
+          if (!isPlainObj(slots[k])) {
+            slots[k] = { key: k, type: g.type, label: g.getLabel(i), items: {}, comboCount: 0, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '', orderedAt: null, priceMode: defaultMode, singhaSpecial: false };
+          } else {
             if (!isPlainObj(slots[k].items)) slots[k].items = {};
             if (g.type === 'dine' && i >= 3 && i <= 7) slots[k].label = g.getLabel(i);
             if (g.type === 'home' && i === 1) slots[k].label = g.getLabel(i);
             if (!slots[k].priceMode) slots[k].priceMode = defaultMode;
           }
         }
+        // ลบคีย์ที่เกินจำนวน counts[g.type] ออก (กรณีลดจำนวนโต๊ะ/คิว)
+        Object.keys(slots).forEach(k => {
+          if (k.startsWith(`${g.type}-`)) {
+            const idx = Number(k.slice(g.type.length + 1));
+            if (idx > n) delete slots[k];
+          }
+        });
       });
       if (!isPlainObj(slots[activeKey])) activeKey = 'dine-1';
       reconcileAllBatches();
@@ -625,7 +643,7 @@
       if (rTs <= lastRemoteSlotUpdatedAt) return;
       if (Date.now() - lastLocalSlotEdit < 600 && rTs < lastLocalSlotEdit) return;
       lastRemoteSlotUpdatedAt = rTs;
-      counts = Object.assign({ dine: 7, home: 1, take: 3, lm: 3, grab: 3 }, isPlainObj(remote.counts) ? remote.counts : {});
+      counts = Object.assign({ ...MIN_COUNTS }, isPlainObj(remote.counts) ? remote.counts : {});
       slots = remote.slots;
       orderBatches = Array.isArray(remote.orderBatches) ? remote.orderBatches : [];
       initSlots(); saveLocal(); renderAllPos();
@@ -727,6 +745,27 @@
     }
 
     function addQueue(type) { counts[type] = (counts[type] || 1) + 1; initSlots(); renderAllPos(); scheduleSlotSync(); }
+
+    function removeQueue(type) {
+      const minVal = MIN_COUNTS[type] || 1;
+      const curCount = Number(counts[type] || minVal);
+      if (curCount <= minVal) return;
+      const lastKey = `${type}-${curCount}`;
+      const lastSlot = slots[lastKey];
+      if (lastSlot && (lastSlot.status === 'open' || sumItemsMap(lastSlot.items) > 0)) {
+        return alert(`ไม่สามารถลบ "${lastSlot.label}" ได้ เนื่องจากยังมีรายการอาหารค้างอยู่ (กรุณาล้างบิลหรือปิดยอดก่อน)`);
+      }
+      delete slots[lastKey];
+      orderBatches = orderBatches.filter(b => b && b.slotKey !== lastKey);
+      counts[type] = curCount - 1;
+      if (activeKey === lastKey) {
+        activeKey = `${type}-${counts[type]}`;
+      }
+      initSlots();
+      renderAllPos();
+      scheduleSlotSync();
+    }
+
     function selectSlot(key) { activeKey = key; renderAllPos(); }
     const isShopOrTakeSlot = (s) => s && (s.type === 'dine' || s.type === 'home' || s.type === 'take');
     const getEffectiveMode = (s) => s.priceMode === 'family' ? 'family' : (s.type === 'lm' || s.type === 'grab' || s.priceMode === 'delivery') ? 'delivery' : 'shop';
@@ -754,9 +793,13 @@
       const otherHtml = [{ type: 'take', title: '🛍️ กลับบ้าน' }, { type: 'lm', title: '🟢 LINE MAN' }, { type: 'grab', title: '🟩 Grab' }].map(d => {
         let btns = '';
         for (let i = 1; i <= counts[d.type]; i++) { const k = `${d.type}-${i}`, s = slots[k], tot = s.manualTotal !== '' ? Number(s.manualTotal) : calcSlotAutoTotal(s); const sub = s.orderNo ? `#${s.orderNo.replace(/^#/, '')}` : s.status === 'open' ? `${tot.toFixed(0)}฿` : s.status === 'paid' ? 'จ่ายแล้ว ✓' : 'ว่าง'; btns += `<button class="q-btn ${k === activeKey ? 'selected' : ''} ${s.status === 'open' ? 'status-open' : s.status === 'paid' ? 'status-paid' : ''}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${sub}</span></button>`; }
-        return `<div class="q-group"><div class="q-group-title"><span>${d.title}</span><button class="add-q-btn" onclick="addQueue('${d.type}')">+ เพิ่ม</button></div><div class="q-buttons">${btns}</div></div>`;
+        const canDel = Number(counts[d.type] || 0) > (MIN_COUNTS[d.type] || 1);
+        const delBtn = canDel ? `<button class="del-q-btn" onclick="removeQueue('${d.type}')" title="ลบช่องสุดท้ายที่เพิ่มเกินมา">- ลบ</button>` : '';
+        return `<div class="q-group"><div class="q-group-title"><span>${d.title}</span><div class="q-title-btns">${delBtn}<button class="add-q-btn" onclick="addQueue('${d.type}')">+ เพิ่ม</button></div></div><div class="q-buttons">${btns}</div></div>`;
       }).join('');
-      container.innerHTML = `<div class="q-group"><div class="q-group-title"><span>🍽️ ทานที่ร้าน</span><button class="add-q-btn" onclick="addQueue('home')">+ โต๊ะในบ้าน</button></div><div class="q-buttons">${dineBtns}</div></div>` + otherHtml;
+      const canDelHome = Number(counts.home || 0) > (MIN_COUNTS.home || 1);
+      const delHomeBtn = canDelHome ? `<button class="del-q-btn" onclick="removeQueue('home')" title="ลบโต๊ะในบ้านที่เพิ่มเกินมา">- ลบ</button>` : '';
+      container.innerHTML = `<div class="q-group"><div class="q-group-title"><span>🍽️ ทานที่ร้าน</span><div class="q-title-btns">${delHomeBtn}<button class="add-q-btn" onclick="addQueue('home')">+ โต๊ะในบ้าน</button></div></div><div class="q-buttons">${dineBtns}</div></div>` + otherHtml;
     }
 
     function renderMenus() {
