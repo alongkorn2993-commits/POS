@@ -319,7 +319,7 @@
       <div class="panel-card">
         <div class="section-head">
           <span>📦 จัดการสต็อก & รูปสินค้า (360×480 px • ~20–40 KB)</span>
-          <button class="pill-btn" style="background:#10b981;color:#fff;border:none;" onclick="forceSyncAllNow()">🔄 ดึงข้อมูลทันที</button>
+          <button class="pill-btn" style="background:#10b981;color:#fff;border:none;" onclick="syncFromCloud(false)">🔄 ดึงข้อมูลทันที</button>
         </div>
         <div id="stockListContainer"></div>
       </div>
@@ -392,7 +392,7 @@
           <strong id="imagePreviewTitle" style="color:#92400e;font-size:14px;"></strong>
           <div id="imagePreviewMeta" style="color:#374151;"></div>
           <div style="display:flex;gap:6px;margin-top:6px;">
-            <button type="button" id="confirmPendingImgBtn" onclick="confirmPendingImage()" style="background:#10b981;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:700;cursor:pointer;">✅ บันทึกรูปนี้ทันที</button>
+            <button type="button" onclick="confirmPendingImage()" style="background:#10b981;color:#fff;border:none;padding:5px 12px;border-radius:8px;font-weight:700;cursor:pointer;">✅ บันทึกรูปนี้ทันที</button>
             <button type="button" onclick="cancelPendingImage()" style="background:#e5e7eb;color:#111827;border:none;padding:5px 10px;border-radius:8px;font-weight:700;cursor:pointer;">ยกเลิก</button>
           </div>
         </div>
@@ -434,14 +434,13 @@
       singha: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FACC15" stroke-width="1.5"/><rect x="14" y="20" width="30" height="33" rx="5" fill="#F59E0B"/><text x="29" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">สิงห์</text></svg>`
     };
 
-    // ระบบเก็บรูปสินค้า (360x480 px, ~20-40 KB) แยกคีย์รายเมนูบน Firebase เพื่อไม่ให้ชนหรือหล่น
+    // ระบบเก็บรูปสินค้า (360x480 px, ~20-40 KB) แยกจาก active_slots เพื่อไม่ให้ซิงก์โต๊ะหน่วง
     let menuImages = safeParseJson(localStorage.getItem('satay_menu_images_v1'), {});
     if (!isPlainObj(menuImages)) menuImages = {};
     let menuImagesUpdatedAt = Number(localStorage.getItem('satay_menu_images_ts_v1') || 0);
     let pendingUploadMenuId = null;
-    let pendingImageDraft = null; // { id, dataUrl, kb, w, h, quality }
+    let pendingImageDraft = null; // { id, dataUrl, kb, w, h }
     let imagesEventSource = null;
-    let isPullingImages = false;
 
     const estimateBase64Kb = (dataUrl) => {
       if (!dataUrl) return 0;
@@ -461,65 +460,38 @@
       try {
         localStorage.setItem('satay_menu_images_v1', JSON.stringify(menuImages));
         localStorage.setItem('satay_menu_images_ts_v1', String(menuImagesUpdatedAt));
-      } catch (e) {
-        console.warn('localStorage image save warning:', e);
-      }
+      } catch (_) {}
     }
 
-    function refreshAllImageViews() {
+    function pushMenuImagesToFirebase(updatedAtMs) {
+      if (!firebaseUrl) return;
+      fetch(`${firebaseUrl}/menu_images.json`, {
+        method: 'PUT',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedAt: updatedAtMs, deviceId: DEVICE_ID, images: menuImages })
+      }).catch(() => {});
+    }
+
+    function applyRemoteMenuImages(remote) {
+      if (!isPlainObj(remote) || !isPlainObj(remote.images)) return;
+      if (remote.deviceId === DEVICE_ID) return;
+      const rTs = Number(remote.updatedAt || 0);
+      if (rTs <= menuImagesUpdatedAt) return;
+      menuImagesUpdatedAt = rTs;
+      menuImages = { ...remote.images };
+      saveMenuImagesLocal();
       renderMenus();
       renderBill();
       if (document.getElementById('page-stock').classList.contains('active')) renderStock();
       if (document.getElementById('priceModal').classList.contains('show')) renderPriceEditor();
     }
 
-    async function pushMenuImageKeyToFirebase(menuId, dataUrlOrNull, updatedAtMs) {
-      if (!firebaseUrl || !menuId) return;
-      const imgUrl = `${firebaseUrl}/menu_images/images/${encodeURIComponent(menuId)}.json`;
-      try {
-        const res = dataUrlOrNull
-          ? await fetch(imgUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataUrlOrNull) })
-          : await fetch(imgUrl, { method: 'DELETE' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        await Promise.all([
-          fetch(`${firebaseUrl}/menu_images/updatedAt.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(updatedAtMs)
-          }),
-          fetch(`${firebaseUrl}/menu_images/deviceId.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(DEVICE_ID)
-          })
-        ]);
-      } catch (err) {
-        alert(`ซิงก์รูป "${menuId}" ไป Firebase ไม่สำเร็จ (${err.message || err})
-กรุณาตรวจสอบอินเทอร์เน็ตหรือสิทธิ์ Rules ของ menu_images`);
-      }
-    }
-
-    function applyRemoteMenuImages(remote, forceOverwrite = false) {
-      if (!isPlainObj(remote)) return;
-      const remoteImgs = isPlainObj(remote.images) ? remote.images : null;
-      if (!remoteImgs) return;
-      if (!forceOverwrite && remote.deviceId === DEVICE_ID) return;
-      const rTs = Number(remote.updatedAt || 0);
-      if (!forceOverwrite && rTs > 0 && rTs <= menuImagesUpdatedAt) return;
-      if (rTs > menuImagesUpdatedAt) menuImagesUpdatedAt = rTs;
-      menuImages = { ...remoteImgs };
-      saveMenuImagesLocal();
-      refreshAllImageViews();
-    }
-
-    function pullMenuImagesFromFirebase(forceOverwrite = false) {
-      if (!firebaseUrl || isPullingImages) return;
-      isPullingImages = true;
-      fetchJsonWithTimeout(`${firebaseUrl}/menu_images.json?_t=${Date.now()}`, 5000)
-        .then(d => applyRemoteMenuImages(d, forceOverwrite))
-        .catch(() => {})
-        .finally(() => { isPullingImages = false; });
+    function pullMenuImagesFromFirebase() {
+      if (!firebaseUrl) return;
+      fetchJsonWithTimeout(`${firebaseUrl}/menu_images.json`, 3000)
+        .then(d => applyRemoteMenuImages(d))
+        .catch(() => {});
     }
 
     function compressImageTo360x480(file) {
@@ -537,6 +509,7 @@
             const ctx = canvas.getContext('2d');
             if (!ctx) return reject(new Error('ไม่รองรับ Canvas'));
 
+            // Crop แบบ cover ให้อยู่กึ่งกลางเต็มกรอบ 360x480
             const srcRatio = img.width / img.height;
             const dstRatio = targetW / targetH;
             let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -551,10 +524,11 @@
             ctx.fillRect(0, 0, targetW, targetH);
             ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
 
+            // บีบอัดอัตโนมัติให้ใกล้เคียง 20-40 KB
             let quality = 0.78;
             let dataUrl = canvas.toDataURL('image/jpeg', quality);
             let kb = estimateBase64Kb(dataUrl);
-            while (kb > 40 && quality > 0.34) {
+            while (kb > 42 && quality > 0.35) {
               quality = Number((quality - 0.08).toFixed(2));
               dataUrl = canvas.toDataURL('image/jpeg', quality);
               kb = estimateBase64Kb(dataUrl);
@@ -595,19 +569,19 @@
       }
     }
 
-    async function confirmPendingImage() {
+    function confirmPendingImage() {
       if (!pendingImageDraft) return;
-      const btn = document.getElementById('confirmPendingImgBtn');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึก...'; }
       const { id, dataUrl } = pendingImageDraft;
       menuImages[id] = dataUrl;
       menuImagesUpdatedAt = Date.now();
       saveMenuImagesLocal();
+      pushMenuImagesToFirebase(menuImagesUpdatedAt);
       pendingImageDraft = null;
       document.getElementById('imagePreviewBanner').style.display = 'none';
-      refreshAllImageViews();
-      await pushMenuImageKeyToFirebase(id, dataUrl, menuImagesUpdatedAt);
-      if (btn) { btn.disabled = false; btn.textContent = '✅ บันทึกรูปนี้ทันที'; }
+      renderMenus();
+      renderBill();
+      renderStock();
+      renderPriceEditor();
     }
 
     function cancelPendingImage() {
@@ -615,13 +589,16 @@
       document.getElementById('imagePreviewBanner').style.display = 'none';
     }
 
-    async function clearMenuImage(menuId) {
+    function clearMenuImage(menuId) {
       if (!menuImages[menuId]) return;
       delete menuImages[menuId];
       menuImagesUpdatedAt = Date.now();
       saveMenuImagesLocal();
-      refreshAllImageViews();
-      await pushMenuImageKeyToFirebase(menuId, null, menuImagesUpdatedAt);
+      pushMenuImagesToFirebase(menuImagesUpdatedAt);
+      renderMenus();
+      renderBill();
+      renderStock();
+      renderPriceEditor();
     }
 
     const DEFAULT_MENUS = [
@@ -865,12 +842,6 @@
       fetchJsonWithTimeout(`${firebaseUrl}/active_slots.json`, 2500).then(d => applyRemoteSlotsPayload(d)).catch(() => {}).finally(() => { isSyncingSlots = false; });
     }
 
-    function forceSyncAllNow() {
-      pullSlotsFromFirebase();
-      pullMenuImagesFromFirebase(true);
-      if (gasUrl) syncFromCloud(false);
-    }
-
     function renderAllPos() {
       try { initSlots(); renderQueues(); } catch (e) { console.error(e); }
       try { renderOrderQueueStrip(); } catch (e) { console.error(e); }
@@ -895,7 +866,7 @@
     }
 
     function ensureAudioCtx() { const Ref = window.AudioContext || window.webkitAudioContext; if (!Ref) return null; if (!audioCtx) audioCtx = new Ref(); if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {}); return audioCtx; }
-    function unlockAudioAndTest() { const ctx = ensureAudioCtx(); if (ctx) ctx.resume().then(() => { audioUnlocked = true; const b = document.getElementById('audioUnlockBtn'); b.textContent = '🔊 เสียงพร้อมแล้ว'; b.classList.add('audio-ready'); playTransferChime(); }).catch(() => {}); startFirebaseListeners(); syncSmsOnly(); pullSlotsFromFirebase(); pullMenuImagesFromFirebase(true); }
+    function unlockAudioAndTest() { const ctx = ensureAudioCtx(); if (ctx) ctx.resume().then(() => { audioUnlocked = true; const b = document.getElementById('audioUnlockBtn'); b.textContent = '🔊 เสียงพร้อมแล้ว'; b.classList.add('audio-ready'); playTransferChime(); }).catch(() => {}); startFirebaseListeners(); syncSmsOnly(); pullSlotsFromFirebase(); pullMenuImagesFromFirebase(); }
     function playTransferChime() {
       try { const ctx = ensureAudioCtx(); if (!ctx) return; [880, 1174.66].forEach((freq, idx) => { const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = 'sine'; osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14); gain.gain.setValueAtTime(0.22, ctx.currentTime + idx * 0.14); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.34); osc.connect(gain); gain.connect(ctx.destination); osc.start(ctx.currentTime + idx * 0.14); osc.stop(ctx.currentTime + idx * 0.14 + 0.36); }); } catch (_) {}
     }
@@ -1166,9 +1137,7 @@
       const filtered = selectedExpenseDay ? expenses.filter(e => extractDayKey(e) === selectedExpenseDay) : expenses;
       document.getElementById('expenseTableBody').innerHTML = filtered.map(e => `<tr><td><strong>${extractDayKey(e)}</strong></td><td><strong>${e.category}</strong></td><td>${e.note || '-'}</td><td style="color:#dc2626;font-weight:700;">-${Number(e.amount).toFixed(2)}</td></tr>`).join('');
     }
-    function exportCSV() { let csv = '﻿เวลา,โต๊ะ/คิว,รายการ,ช่องทางชำระ,ยอดเงิน
-'; sales.forEach(s => { csv += `"${s.timestamp}","${s.slot}","${s.items}","${s.payment}",${s.total}
-`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `ยอดขายสะเต๊ะ_${getTodayCEKey()}.csv`; a.click(); }
+    function exportCSV() { let csv = '\uFEFFเวลา,โต๊ะ/คิว,รายการ,ช่องทางชำระ,ยอดเงิน\n'; sales.forEach(s => { csv += `"${s.timestamp}","${s.slot}","${s.items}","${s.payment}",${s.total}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `ยอดขายสะเต๊ะ_${getTodayCEKey()}.csv`; a.click(); }
 
     function renderPriceEditor() {
       const items = [{ id: 'combo', name: 'Combo Set (เนื้อ 7 + หมู 8)', cat: 'food', price: COMBO_PRICE, isCombo: true }, ...menus];
@@ -1195,7 +1164,7 @@
     function updateFirebaseWebhookPreview() { const raw = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); document.getElementById('firebaseWebhookPreview').textContent = raw ? `${raw}/sms_alerts.json` : '-'; }
     function openSyncModal() { document.getElementById('gasUrlInput').value = gasUrl; const fb = document.getElementById('firebaseUrlInput'); fb.value = firebaseUrl; fb.oninput = updateFirebaseWebhookPreview; updateFirebaseWebhookPreview(); document.getElementById('syncModal').classList.add('show'); }
     const closeModal = (id) => document.getElementById(id).classList.remove('show');
-    function saveGasUrl() { gasUrl = document.getElementById('gasUrlInput').value.trim(); firebaseUrl = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); localStorage.setItem('satay_gas_url', gasUrl); localStorage.setItem('satay_firebase_url', firebaseUrl); updateSyncBadge(); closeModal('syncModal'); startFirebaseListeners(); pullSlotsFromFirebase(); pullMenuImagesFromFirebase(true); if (gasUrl) { syncFromCloud(false); startAutoSync(); } }
+    function saveGasUrl() { gasUrl = document.getElementById('gasUrlInput').value.trim(); firebaseUrl = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); localStorage.setItem('satay_gas_url', gasUrl); localStorage.setItem('satay_firebase_url', firebaseUrl); updateSyncBadge(); closeModal('syncModal'); startFirebaseListeners(); pullSlotsFromFirebase(); pullMenuImagesFromFirebase(); if (gasUrl) { syncFromCloud(false); startAutoSync(); } }
     function updateSyncBadge() { const btn = document.getElementById('syncStatusBtn'); if (firebaseUrl && gasUrl) { btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ + Sheets เชื่อมต่อแล้ว'; btn.classList.add('connected'); } else if (firebaseUrl) { btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ เชื่อมต่อแล้ว'; btn.classList.add('connected'); } else if (gasUrl) { btn.innerHTML = '<span class="live-dot"></span> เชื่อมต่อ Sheets แล้ว'; btn.classList.add('connected'); } else { btn.textContent = '☁️ เชื่อมหลายเครื่อง'; btn.classList.remove('connected'); } }
 
     const parseAmountFromSmsText = (txt) => { const m = String(txt || '').match(/(?:เงินเข้า|รับโอน|จำนวน)[^\d]*([\d,]+\.\d{2})/) || String(txt || '').match(/([\d,]+\.\d{2})\s*บาท/); return m ? parseFloat(m[1].replace(/,/g, '')) : 0; };
@@ -1212,7 +1181,7 @@
       const smsUrl = `${firebaseUrl}/sms_alerts.json`, slotsUrl = `${firebaseUrl}/active_slots.json`, imgUrl = `${firebaseUrl}/menu_images.json`;
       fetch(smsUrl, { cache: 'no-store' }).then(r => r.json()).then(d => { const l = normalizeFirebaseSmsPayload(d); if (l.length) processIncomingSmsList(l); }).catch(() => {});
       pullSlotsFromFirebase();
-      pullMenuImagesFromFirebase(true);
+      pullMenuImagesFromFirebase();
       if (typeof EventSource !== 'undefined') {
         try {
           const esSms = new EventSource(smsUrl), onSms = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); const l = normalizeFirebaseSmsPayload(p?.data !== undefined ? p.data : p); if (l.length) processIncomingSmsList(l); } catch (_) {} };
@@ -1221,7 +1190,7 @@
           const esSlots = new EventSource(slotsUrl), onSlots = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); applyRemoteSlotsPayload(p?.data !== undefined ? p.data : p); } catch (_) {} };
           esSlots.addEventListener('put', onSlots); esSlots.addEventListener('patch', onSlots); slotsEventSource = esSlots;
 
-          const esImg = new EventSource(imgUrl), onImg = () => { pullMenuImagesFromFirebase(true); };
+          const esImg = new EventSource(imgUrl), onImg = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); applyRemoteMenuImages(p?.data !== undefined ? p.data : p); } catch (_) {} };
           esImg.addEventListener('put', onImg); esImg.addEventListener('patch', onImg); imagesEventSource = esImg;
         } catch (_) {}
       }
@@ -1252,7 +1221,7 @@
       autoSyncTimer = setInterval(() => { if (!gasUrl || document.visibilityState !== 'visible') return; const el = document.activeElement; if (!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) && !document.querySelector('.modal-backdrop.show')) syncFromCloud(true); }, 15000);
     }
 
-    function handleWakeSync() { if (document.visibilityState !== 'visible') return; ensureAudioCtx(); startFirebaseListeners(); syncSmsOnly(); pullSlotsFromFirebase(); pullMenuImagesFromFirebase(true); syncFromCloud(true); }
+    function handleWakeSync() { if (document.visibilityState !== 'visible') return; ensureAudioCtx(); startFirebaseListeners(); syncSmsOnly(); pullSlotsFromFirebase(); pullMenuImagesFromFirebase(); syncFromCloud(true); }
     document.addEventListener('visibilitychange', handleWakeSync); window.addEventListener('pageshow', handleWakeSync);
     document.addEventListener('pointerdown', () => { if (!audioUnlocked) { const ctx = ensureAudioCtx(); if (ctx && ctx.state === 'running') { audioUnlocked = true; const b = document.getElementById('audioUnlockBtn'); b.textContent = '🔊 เสียงพร้อมแล้ว'; b.classList.add('audio-ready'); } } }, { passive: true });
 
