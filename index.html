@@ -439,8 +439,9 @@
     if (!isPlainObj(menuImages)) menuImages = {};
     let menuImagesUpdatedAt = Number(localStorage.getItem('satay_menu_images_ts_v1') || 0);
     let pendingUploadMenuId = null;
-    let pendingImageDraft = null; // { id, dataUrl, kb, w, h }
+    let pendingImageDraft = null;
     let imagesEventSource = null;
+    let isPushingImages = false;
 
     const estimateBase64Kb = (dataUrl) => {
       if (!dataUrl) return 0;
@@ -464,32 +465,50 @@
     }
 
     function pushMenuImagesToFirebase(updatedAtMs) {
-      if (!firebaseUrl) return;
+      if (!firebaseUrl || isPushingImages) return;
+      const payload = JSON.stringify({
+        updatedAt: updatedAtMs,
+        deviceId: DEVICE_ID,
+        images: menuImages
+      });
+      const sizeKb = Math.round(new Blob([payload]).size / 1024);
+      isPushingImages = true;
       fetch(`${firebaseUrl}/menu_images.json`, {
         method: 'PUT',
-        keepalive: true,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ updatedAt: updatedAtMs, deviceId: DEVICE_ID, images: menuImages })
-      }).catch(() => {});
+        body: payload
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            const txt = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status} ${txt.slice(0, 120)}`);
+          }
+        })
+        .catch((err) => {
+          console.warn('pushMenuImagesToFirebase failed:', err);
+          alert(`อัปโหลดรูปขึ้น Firebase ไม่สำเร็จ (${sizeKb} KB): ${err.message || 'ตรวจสอบการเชื่อมต่อ'}`);
+        })
+        .finally(() => {
+          isPushingImages = false;
+        });
     }
 
     function applyRemoteMenuImages(remote) {
       if (!isPlainObj(remote) || !isPlainObj(remote.images)) return;
       if (remote.deviceId === DEVICE_ID) return;
       const rTs = Number(remote.updatedAt || 0);
-      if (rTs <= menuImagesUpdatedAt) return;
-      menuImagesUpdatedAt = rTs;
+      if (rTs > 0 && rTs <= menuImagesUpdatedAt) return;
+      menuImagesUpdatedAt = rTs || Date.now();
       menuImages = { ...remote.images };
       saveMenuImagesLocal();
-      renderMenus();
-      renderBill();
+      renderAllPos();
       if (document.getElementById('page-stock').classList.contains('active')) renderStock();
       if (document.getElementById('priceModal').classList.contains('show')) renderPriceEditor();
     }
 
     function pullMenuImagesFromFirebase() {
       if (!firebaseUrl) return;
-      fetchJsonWithTimeout(`${firebaseUrl}/menu_images.json`, 3000)
+      fetchJsonWithTimeout(`${firebaseUrl}/menu_images.json`, 4500)
         .then(d => applyRemoteMenuImages(d))
         .catch(() => {});
     }
@@ -509,7 +528,6 @@
             const ctx = canvas.getContext('2d');
             if (!ctx) return reject(new Error('ไม่รองรับ Canvas'));
 
-            // Crop แบบ cover ให้อยู่กึ่งกลางเต็มกรอบ 360x480
             const srcRatio = img.width / img.height;
             const dstRatio = targetW / targetH;
             let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -524,7 +542,6 @@
             ctx.fillRect(0, 0, targetW, targetH);
             ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
 
-            // บีบอัดอัตโนมัติให้ใกล้เคียง 20-40 KB
             let quality = 0.78;
             let dataUrl = canvas.toDataURL('image/jpeg', quality);
             let kb = estimateBase64Kb(dataUrl);
@@ -1217,7 +1234,14 @@
     function startAutoSync() {
       [smsSyncTimer, slotsPollTimer, autoSyncTimer].forEach(t => { if (t) clearInterval(t); });
       smsSyncTimer = setInterval(() => { if ((gasUrl || firebaseUrl) && document.visibilityState === 'visible') syncSmsOnly(); }, 1500);
-      slotsPollTimer = setInterval(() => { if (!firebaseUrl || document.visibilityState !== 'visible') return; const el = document.activeElement; if (!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) && !document.querySelector('.modal-backdrop.show')) pullSlotsFromFirebase(); }, 2500);
+      slotsPollTimer = setInterval(() => {
+        if (!firebaseUrl || document.visibilityState !== 'visible') return;
+        const el = document.activeElement;
+        if (!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) && !document.querySelector('.modal-backdrop.show')) {
+          pullSlotsFromFirebase();
+          pullMenuImagesFromFirebase();
+        }
+      }, 2500);
       autoSyncTimer = setInterval(() => { if (!gasUrl || document.visibilityState !== 'visible') return; const el = document.activeElement; if (!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) && !document.querySelector('.modal-backdrop.show')) syncFromCloud(true); }, 15000);
     }
 
