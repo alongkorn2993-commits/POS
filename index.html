@@ -94,6 +94,7 @@
     .q-btn.status-open { background: #fef2f2; border-color: var(--red); color: #b91c1c; }
     .q-btn.status-paid { background: #ecfdf5; border-color: var(--green); color: #047857; }
     .pos-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; align-items: start; }
+    .pos-layout.app-only-layout { grid-template-columns: 1fr; max-width: 780px; margin: 0 auto; }
     @media (max-width: 599px) and (orientation: portrait) { .queue-groups { grid-template-columns: 1fr 1fr; } .pos-layout { grid-template-columns: 1fr; } }
     .menu-section { background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
     .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 17px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
@@ -132,10 +133,27 @@
     .mode-pill.active-deliv { background: #d1fae5; border-color: #10b981; color: #065f46; }
     .mode-pill.active-family { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; }
     .mode-pill:disabled { opacity: 0.42; cursor: not-allowed; background: #e5e7eb; color: #9ca3af; }
-    .delivery-box { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
-    .delivery-box label { display: block; font-size: 11px; font-weight: 700; color: #065f46; margin-bottom: 4px; }
-    .delivery-box input { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid #a7f3d0; font-size: 12px; }
-    .bill-items { max-height: 220px; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px; }
+    .delivery-box { background: #ecfdf5; border: 1.5px solid #34d399; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .delivery-box label { display: block; font-size: 12px; font-weight: 700; color: #065f46; margin-bottom: 5px; }
+    .delivery-box input { width: 100%; padding: 9px 12px; border-radius: 9px; border: 1.5px solid #6ee7b7; font-size: 14px; font-weight: 600; background: #fff; }
+    .app-picker-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+    .app-picker-title { font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .app-preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .app-preset-grid { grid-template-columns: 1fr; } }
+    .app-preset-card { border: 1.5px solid #e2e8f0; background: #fff; border-radius: 11px; padding: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .app-preset-card.has-qty { border-color: #10b981; background: #ecfdf5; }
+    .app-preset-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .app-preset-thumb { width: 42px; height: 54px; border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .app-preset-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .app-preset-thumb svg { width: 38px; height: 38px; }
+    .app-preset-name { font-size: 12px; font-weight: 700; color: #111827; line-height: 1.25; }
+    .app-preset-price { font-size: 12px; font-weight: 700; color: #047857; margin-top: 2px; }
+    .app-preset-ctrl { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .app-preset-btn { width: 28px; height: 28px; border-radius: 7px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .app-preset-btn.minus { background: #e5e7eb; color: #374151; }
+    .app-preset-btn.plus { background: #10b981; color: #fff; }
+    .app-preset-qty { min-width: 22px; text-align: center; font-size: 13px; font-weight: 700; color: #065f46; }
+    .bill-items { max-height: 240px; overflow-y: auto; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px; }
     .bill-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 0; }
     .bill-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0; font-size: 12px; border-bottom: 1px dashed #f3f4f6; }
     .bill-item-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -265,8 +283,8 @@
         </div>
         <div class="queue-groups" id="queueGroupsContainer"></div>
       </div>
-      <div class="pos-layout">
-        <div>
+      <div class="pos-layout" id="posLayout">
+        <div id="standardMenuColumn">
           <div class="menu-section">
             <div class="section-head"><span>🍢 อาหาร & ท็อปปิ้ง</span><span class="rate-badge" id="rateModeBadge">ราคาหน้าร้าน</span></div>
             <div class="menu-grid" id="foodMenuGrid"></div>
@@ -282,14 +300,21 @@
             <button class="clear-bill-btn" onclick="clearCurrentSlot()">ล้างบิลนี้</button>
           </div>
           <div class="bill-body">
-            <div class="mode-switch-bar">
+            <div class="mode-switch-bar" id="modeSwitchBar">
               <button class="mode-pill" id="modeShopBtn" onclick="setSlotPriceMode('shop')">🏪 หน้าร้าน</button>
               <button class="mode-pill" id="modeDelivBtn" onclick="setSlotPriceMode('delivery')">🛵 ราคาแอป</button>
               <button class="mode-pill" id="modeFamilyBtn" onclick="onFamilyModeClick()">🔒 คนรู้จัก<br><span style="font-size:9px;">หมู5/เนื้อ7/เบียร์65</span></button>
             </div>
             <div class="delivery-box" id="deliveryInputBox" style="display:none;">
-              <label>🔢 เลขออเดอร์ / รหัสไรเดอร์:</label>
+              <label>🔢 เลขออเดอร์</label>
               <input type="text" id="deliveryOrderInput" placeholder="เช่น #1045, LM-892, GF-310" oninput="updateSlotMeta()" />
+            </div>
+            <div class="app-picker-box" id="appPresetPickerBox" style="display:none;">
+              <div class="app-picker-title">
+                <span>🍱 เลือกรายการแกรบ + LINE MAN (ราคา Fix เท่ากัน)</span>
+                <span style="font-size:11px;color:#047857;">กดได้หลายสินค้า</span>
+              </div>
+              <div class="app-preset-grid" id="appPresetGrid"></div>
             </div>
             <div class="bill-items" id="billItemsList"></div>
             <input type="text" class="note-input" id="billNoteInput" placeholder="หมายเหตุ (เช่น แยกน้ำจิ้ม, ไม่ใส่แตงกวา)" oninput="updateSlotMeta()" />
@@ -309,7 +334,7 @@
               <div id="deliveryDirectActionRow" style="display:none;">
                 <button class="btn-direct-done" onclick="confirmDeliveryDirectDone()">✅ ส่งสำเร็จ</button>
               </div>
-              <button class="btn-save-open" onclick="markAsOpenTab()">🔴 พักบิล (ยังไม่จ่าย)</button>
+              <button class="btn-save-open" id="saveOpenBtn" onclick="markAsOpenTab()">🔴 พักบิล (ยังไม่จ่าย)</button>
             </div>
           </div>
         </aside>
@@ -418,6 +443,19 @@
     const getDineLabel = (i) => DINE_LABELS[i] || `โต๊ะ ${i}`;
     const getHomeLabel = (i) => i === 1 ? 'โต๊ะในบ้าน' : `โต๊ะในบ้าน ${i}`;
 
+    // แพ็กเกจราคา Fix เท่ากันทั้ง Grab และ LINE MAN
+    const APP_FIXED_PACKAGES = [
+      { id: 'app_combo_159', name: 'COMBO SET', price: 159, artKey: 'combo', beef: 7, pork: 8 },
+      { id: 'app_pork_10', name: 'หมูสะเต๊ะ 10 ไม้', price: 99, artKey: 'pork', beef: 0, pork: 10 },
+      { id: 'app_pork_20', name: 'หมูสะเต๊ะ 20 ไม้', price: 189, artKey: 'pork', beef: 0, pork: 20 },
+      { id: 'app_pork_30', name: 'หมูสะเต๊ะ 30 ไม้', price: 279, artKey: 'pork', beef: 0, pork: 30 },
+      { id: 'app_beef_10', name: 'เนื้อสะเต๊ะ 10 ไม้', price: 129, artKey: 'beef', beef: 10, pork: 0 },
+      { id: 'app_beef_20', name: 'เนื้อสะเต๊ะ 20 ไม้', price: 239, artKey: 'beef', beef: 20, pork: 0 },
+      { id: 'app_beef_30', name: 'เนื้อสะเต๊ะ 30 ไม้', price: 339, artKey: 'beef', beef: 30, pork: 0 },
+      { id: 'app_beef_40', name: 'เนื้อสะเต๊ะ 40 ไม้', price: 439, artKey: 'beef', beef: 40, pork: 0 },
+      { id: 'app_beef_50', name: 'เนื้อสะเต๊ะ 50 ไม้', price: 549, artKey: 'beef', beef: 50, pork: 0 }
+    ];
+
     const MENU_ART = {
       combo: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6"/><line x1="12" y1="49" x2="43" y2="13" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/><line x1="25" y1="51" x2="53" y2="18" stroke="#B45309" stroke-width="3.2" stroke-linecap="round"/></svg>`,
       beef: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FECACA" stroke="#F87171" stroke-width="1.6"/><path d="M12 52L49 12" stroke="#78350F" stroke-width="3.6" stroke-linecap="round"/><rect x="17" y="31" width="18" height="10.5" rx="5" transform="rotate(-47 26 36)" fill="#991B1B"/></svg>`,
@@ -434,7 +472,6 @@
       singha: `<svg viewBox="0 0 64 64" fill="none"><rect x="3" y="3" width="58" height="58" rx="14" fill="#FEF9C3" stroke="#FACC15" stroke-width="1.5"/><rect x="14" y="20" width="30" height="33" rx="5" fill="#F59E0B"/><text x="29" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">สิงห์</text></svg>`
     };
 
-    // ระบบเก็บรูปสินค้า (360x480 px, ~20-40 KB) แยกจาก active_slots เพื่อไม่ให้ซิงก์โต๊ะหน่วง
     let menuImages = safeParseJson(localStorage.getItem('satay_menu_images_v1'), {});
     if (!isPlainObj(menuImages)) menuImages = {};
     let menuImagesUpdatedAt = Number(localStorage.getItem('satay_menu_images_ts_v1') || 0);
@@ -466,36 +503,17 @@
 
     function pushMenuImagesToFirebase(updatedAtMs) {
       if (!firebaseUrl || isPushingImages) return;
-      const payload = JSON.stringify({
-        updatedAt: updatedAtMs,
-        deviceId: DEVICE_ID,
-        images: menuImages
-      });
+      const payload = JSON.stringify({ updatedAt: updatedAtMs, deviceId: DEVICE_ID, images: menuImages });
       const sizeKb = Math.round(new Blob([payload]).size / 1024);
       isPushingImages = true;
-      fetch(`${firebaseUrl}/menu_images.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload
-      })
-        .then(async (res) => {
-          if (!res.ok) {
-            const txt = await res.text().catch(() => '');
-            throw new Error(`HTTP ${res.status} ${txt.slice(0, 120)}`);
-          }
-        })
-        .catch((err) => {
-          console.warn('pushMenuImagesToFirebase failed:', err);
-          alert(`อัปโหลดรูปขึ้น Firebase ไม่สำเร็จ (${sizeKb} KB): ${err.message || 'ตรวจสอบการเชื่อมต่อ'}`);
-        })
-        .finally(() => {
-          isPushingImages = false;
-        });
+      fetch(`${firebaseUrl}/menu_images.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: payload })
+        .then(async (res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); })
+        .catch((err) => alert(`อัปโหลดรูปขึ้น Firebase ไม่สำเร็จ (${sizeKb} KB): ${err.message || ''}`))
+        .finally(() => { isPushingImages = false; });
     }
 
     function applyRemoteMenuImages(remote) {
-      if (!isPlainObj(remote) || !isPlainObj(remote.images)) return;
-      if (remote.deviceId === DEVICE_ID) return;
+      if (!isPlainObj(remote) || !isPlainObj(remote.images) || remote.deviceId === DEVICE_ID) return;
       const rTs = Number(remote.updatedAt || 0);
       if (rTs > 0 && rTs <= menuImagesUpdatedAt) return;
       menuImagesUpdatedAt = rTs || Date.now();
@@ -508,9 +526,7 @@
 
     function pullMenuImagesFromFirebase() {
       if (!firebaseUrl) return;
-      fetchJsonWithTimeout(`${firebaseUrl}/menu_images.json`, 4500)
-        .then(d => applyRemoteMenuImages(d))
-        .catch(() => {});
+      fetchJsonWithTimeout(`${firebaseUrl}/menu_images.json`, 4500).then(d => applyRemoteMenuImages(d)).catch(() => {});
     }
 
     function compressImageTo360x480(file) {
@@ -523,33 +539,17 @@
           img.onload = () => {
             const targetW = 360, targetH = 480;
             const canvas = document.createElement('canvas');
-            canvas.width = targetW;
-            canvas.height = targetH;
+            canvas.width = targetW; canvas.height = targetH;
             const ctx = canvas.getContext('2d');
             if (!ctx) return reject(new Error('ไม่รองรับ Canvas'));
-
-            const srcRatio = img.width / img.height;
-            const dstRatio = targetW / targetH;
+            const srcRatio = img.width / img.height, dstRatio = targetW / targetH;
             let sx = 0, sy = 0, sw = img.width, sh = img.height;
-            if (srcRatio > dstRatio) {
-              sw = img.height * dstRatio;
-              sx = (img.width - sw) / 2;
-            } else {
-              sh = img.width / dstRatio;
-              sy = (img.height - sh) / 2;
-            }
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, targetW, targetH);
+            if (srcRatio > dstRatio) { sw = img.height * dstRatio; sx = (img.width - sw) / 2; }
+            else { sh = img.width / dstRatio; sy = (img.height - sh) / 2; }
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, targetW, targetH);
             ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
-
-            let quality = 0.78;
-            let dataUrl = canvas.toDataURL('image/jpeg', quality);
-            let kb = estimateBase64Kb(dataUrl);
-            while (kb > 42 && quality > 0.35) {
-              quality = Number((quality - 0.08).toFixed(2));
-              dataUrl = canvas.toDataURL('image/jpeg', quality);
-              kb = estimateBase64Kb(dataUrl);
-            }
+            let quality = 0.78, dataUrl = canvas.toDataURL('image/jpeg', quality), kb = estimateBase64Kb(dataUrl);
+            while (kb > 42 && quality > 0.35) { quality = Number((quality - 0.08).toFixed(2)); dataUrl = canvas.toDataURL('image/jpeg', quality); kb = estimateBase64Kb(dataUrl); }
             resolve({ id: pendingUploadMenuId, dataUrl, kb, w: targetW, h: targetH, quality });
           };
           img.src = reader.result;
@@ -558,64 +558,38 @@
       });
     }
 
-    function triggerMenuImageUpload(menuId) {
-      pendingUploadMenuId = menuId;
-      const inp = document.getElementById('menuImageFileInput');
-      inp.value = '';
-      inp.click();
-    }
-
+    function triggerMenuImageUpload(menuId) { pendingUploadMenuId = menuId; const inp = document.getElementById('menuImageFileInput'); inp.value = ''; inp.click(); }
     async function handleMenuImageSelected(event) {
       const file = event.target.files && event.target.files[0];
       if (!file || !pendingUploadMenuId) return;
       try {
         const draft = await compressImageTo360x480(file);
         pendingImageDraft = draft;
+        const pkg = APP_FIXED_PACKAGES.find(p => p.id === draft.id);
         const menuObj = menus.find(m => m.id === draft.id);
-        const labelName = draft.id === 'combo' ? 'Combo Set' : (menuObj ? menuObj.name : draft.id);
-        if (!document.getElementById('priceModal').classList.contains('show')) {
-          openPriceModal();
-        }
+        const labelName = pkg ? pkg.name : (draft.id === 'combo' ? 'Combo Set' : (menuObj ? menuObj.name : draft.id));
+        if (!document.getElementById('priceModal').classList.contains('show')) openPriceModal();
         const banner = document.getElementById('imagePreviewBanner');
         document.getElementById('imagePreviewImg').src = draft.dataUrl;
         document.getElementById('imagePreviewTitle').textContent = `ตัวอย่างรูป: ${labelName}`;
-        document.getElementById('imagePreviewMeta').textContent = `ขนาด ${draft.w}×${draft.h} px • ประมาณ ${draft.kb} KB (คุณภาพ ${Math.round(draft.quality * 100)}%) — กดยืนยันเพื่อบันทึกและซิงก์`;
+        document.getElementById('imagePreviewMeta').textContent = `ขนาด ${draft.w}×${draft.h} px • ประมาณ ${draft.kb} KB`;
         banner.style.display = 'flex';
-      } catch (err) {
-        alert(err.message || 'บีบอัดรูปไม่สำเร็จ');
-      }
+      } catch (err) { alert(err.message || 'บีบอัดรูปไม่สำเร็จ'); }
     }
-
     function confirmPendingImage() {
       if (!pendingImageDraft) return;
-      const { id, dataUrl } = pendingImageDraft;
-      menuImages[id] = dataUrl;
+      menuImages[pendingImageDraft.id] = pendingImageDraft.dataUrl;
       menuImagesUpdatedAt = Date.now();
-      saveMenuImagesLocal();
-      pushMenuImagesToFirebase(menuImagesUpdatedAt);
-      pendingImageDraft = null;
-      document.getElementById('imagePreviewBanner').style.display = 'none';
-      renderMenus();
-      renderBill();
-      renderStock();
-      renderPriceEditor();
+      saveMenuImagesLocal(); pushMenuImagesToFirebase(menuImagesUpdatedAt);
+      pendingImageDraft = null; document.getElementById('imagePreviewBanner').style.display = 'none';
+      renderAllPos(); renderStock(); renderPriceEditor();
     }
-
-    function cancelPendingImage() {
-      pendingImageDraft = null;
-      document.getElementById('imagePreviewBanner').style.display = 'none';
-    }
-
+    function cancelPendingImage() { pendingImageDraft = null; document.getElementById('imagePreviewBanner').style.display = 'none'; }
     function clearMenuImage(menuId) {
       if (!menuImages[menuId]) return;
-      delete menuImages[menuId];
-      menuImagesUpdatedAt = Date.now();
-      saveMenuImagesLocal();
-      pushMenuImagesToFirebase(menuImagesUpdatedAt);
-      renderMenus();
-      renderBill();
-      renderStock();
-      renderPriceEditor();
+      delete menuImages[menuId]; menuImagesUpdatedAt = Date.now();
+      saveMenuImagesLocal(); pushMenuImagesToFirebase(menuImagesUpdatedAt);
+      renderAllPos(); renderStock(); renderPriceEditor();
     }
 
     const DEFAULT_MENUS = [
@@ -636,7 +610,7 @@
 
     let storedMenus = safeParseJson(localStorage.getItem('satay_menus_v4'), null) || safeParseJson(localStorage.getItem('satay_menus_v3'), null);
     let menus = Array.isArray(storedMenus)
-      ? DEFAULT_MENUS.map(def => { const old = storedMenus.find(x => x && (x.id === def.id || (def.id === 'fanta_red' && x.id === 'fanta'))); return old ? { ...def, price: Number(old.price) || def.price, deliveryPrice: Number(old.price) || def.price, familyPrice: Number(old.familyPrice ?? def.familyPrice), stock: Number(old.stock ?? def.stock) } : def; })
+      ? DEFAULT_MENUS.map(def => { const old = storedMenus.find(x => x && (x.id === def.id || (def.id === 'fanta_red' && x.id === 'fanta'))); return old ? { ...def, price: Number(old.price) || def.price, deliveryPrice: Number(old.deliveryPrice) || def.deliveryPrice, familyPrice: Number(old.familyPrice ?? def.familyPrice), stock: Number(old.stock ?? def.stock) } : def; })
       : [...DEFAULT_MENUS];
 
     const normYearCE = (y) => { const n = Number(y); return n > 2400 ? n - 543 : n; };
@@ -647,69 +621,42 @@
         if (!raw) continue;
         if (/^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:?\d{2})$/i.test(raw)) {
           const d = new Date(raw);
-          if (!isNaN(d.getTime())) {
-            const th = new Date(d.getTime() + 7 * 3600 * 1000);
-            return `${normYearCE(th.getUTCFullYear())}-${String(th.getUTCMonth() + 1).padStart(2, '0')}-${String(th.getUTCDate()).padStart(2, '0')}`;
-          }
+          if (!isNaN(d.getTime())) { const th = new Date(d.getTime() + 7 * 3600 * 1000); return `${normYearCE(th.getUTCFullYear())}-${String(th.getUTCMonth() + 1).padStart(2, '0')}-${String(th.getUTCDate()).padStart(2, '0')}`; }
         }
         const mIso = raw.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
         if (mIso) return `${normYearCE(mIso[1])}-${String(mIso[2]).padStart(2, '0')}-${String(mIso[3]).padStart(2, '0')}`;
         const mSlash = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
         if (mSlash) return `${normYearCE(mSlash[3])}-${String(mSlash[2]).padStart(2, '0')}-${String(mSlash[1]).padStart(2, '0')}`;
       }
-      if (r.id && /^S\d{12,}/.test(String(r.id))) {
-        const d = new Date(Number(String(r.id).slice(1, 14)));
-        if (!isNaN(d.getTime())) return `${normYearCE(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      }
+      if (r.id && /^S\d{12,}/.test(String(r.id))) { const d = new Date(Number(String(r.id).slice(1, 14))); if (!isNaN(d.getTime())) return `${normYearCE(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
       return candidates[0].slice(0, 10) || 'ไม่ระบุวันที่';
     }
-    function getTodayCEKey() {
-      const now = new Date();
-      return `${normYearCE(now.getFullYear())}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    }
+    function getTodayCEKey() { const now = new Date(); return `${normYearCE(now.getFullYear())}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; }
     const isTodaySale = (s) => extractDayKey(s) === getTodayCEKey();
 
     let deletedSaleIds = new Set(safeParseJson(localStorage.getItem('satay_deleted_sale_ids_v1'), []));
     let deletedSaleSigs = new Set(safeParseJson(localStorage.getItem('satay_deleted_sale_sigs_v1'), []));
-    function saveDeletedSalesRegistry() {
-      try {
-        localStorage.setItem('satay_deleted_sale_ids_v1', JSON.stringify(Array.from(deletedSaleIds).slice(-300)));
-        localStorage.setItem('satay_deleted_sale_sigs_v1', JSON.stringify(Array.from(deletedSaleSigs).slice(-300)));
-      } catch (_) {}
-    }
+    function saveDeletedSalesRegistry() { try { localStorage.setItem('satay_deleted_sale_ids_v1', JSON.stringify(Array.from(deletedSaleIds).slice(-300))); localStorage.setItem('satay_deleted_sale_sigs_v1', JSON.stringify(Array.from(deletedSaleSigs).slice(-300))); } catch (_) {} }
     const buildSaleExactSig = (s) => `${String(s.timestamp || '').trim()}|${String(s.slot || '').trim()}|${String(s.items || '').trim()}|${Number(s.total || 0).toFixed(2)}`;
     const buildSaleContentKey = (s) => `${String(s.slot || '').trim()}|${String(s.items || '').trim()}|${Number(s.total || 0).toFixed(2)}`;
     function parseRecordEpochMs(s) {
       if (s && s.id && /^S\d{12,}/.test(String(s.id))) return Number(String(s.id).slice(1, 14));
-      const ts = String((s && s.timestamp) || '');
-      const iso = Date.parse(ts);
-      if (!isNaN(iso)) {
-        const d = new Date(iso);
-        if (d.getFullYear() > 2400) d.setFullYear(d.getFullYear() - 543);
-        return d.getTime();
-      }
+      const ts = String((s && s.timestamp) || ''), iso = Date.parse(ts);
+      if (!isNaN(iso)) { const d = new Date(iso); if (d.getFullYear() > 2400) d.setFullYear(d.getFullYear() - 543); return d.getTime(); }
       const m = ts.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
       if (m) return new Date(normYearCE(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5]), Number(m[6] || 0)).getTime();
       return 0;
     }
-
     function dedupeAndFilterSales(list) {
-      const arr = Array.isArray(list) ? list : [];
-      const cleaned = [];
-      const seenIds = new Set();
-      const seenContentTimes = [];
+      const arr = Array.isArray(list) ? list : [], cleaned = [], seenIds = new Set(), seenContentTimes = [];
       for (const item of arr) {
         if (!isPlainObj(item)) continue;
-        const idStr = String(item.id || '');
-        const exactSig = buildSaleExactSig(item);
+        const idStr = String(item.id || ''), exactSig = buildSaleExactSig(item);
         if ((idStr && deletedSaleIds.has(idStr)) || deletedSaleSigs.has(exactSig)) continue;
         if (idStr && seenIds.has(idStr)) continue;
-        const cKey = buildSaleContentKey(item);
-        const tMs = parseRecordEpochMs(item);
+        const cKey = buildSaleContentKey(item), tMs = parseRecordEpochMs(item);
         if (seenContentTimes.some(prev => prev.cKey === cKey && tMs > 0 && prev.tMs > 0 && Math.abs(tMs - prev.tMs) <= 90000)) continue;
-        if (idStr) seenIds.add(idStr);
-        seenContentTimes.push({ cKey, tMs });
-        cleaned.push({ ...item, date: extractDayKey(item) });
+        if (idStr) seenIds.add(idStr); seenContentTimes.push({ cKey, tMs }); cleaned.push({ ...item, date: extractDayKey(item) });
       }
       return cleaned.sort((a, b) => parseRecordEpochMs(b) - parseRecordEpochMs(a));
     }
@@ -737,6 +684,22 @@
 
     const roundWithinHalfBaht = (amt) => { const n = Number(amt || 0), r = Math.round(n); return Math.abs(n - r) <= 0.5 ? r : n; };
     const sumItemsMap = (m) => isPlainObj(m) ? Object.values(m).reduce((a, b) => a + Number(b || 0), 0) : 0;
+    const isAppQueueSlot = (s) => Boolean(s && (s.type === 'lm' || s.type === 'grab'));
+
+    function syncAppPackagesToSlotItems(slot) {
+      if (!isPlainObj(slot)) return;
+      if (!isPlainObj(slot.appPackages)) slot.appPackages = {};
+      if (!isPlainObj(slot.items)) slot.items = {};
+      let beefTotal = 0, porkTotal = 0;
+      APP_FIXED_PACKAGES.forEach(pkg => {
+        const q = Math.max(0, Number(slot.appPackages[pkg.id] || 0));
+        if (q <= 0) delete slot.appPackages[pkg.id];
+        else { beefTotal += q * pkg.beef; porkTotal += q * pkg.pork; }
+      });
+      if (beefTotal > 0) slot.items.beef = beefTotal; else delete slot.items.beef;
+      if (porkTotal > 0) slot.items.pork = porkTotal; else delete slot.items.pork;
+      slot.comboCount = 0;
+    }
 
     function normalizeServedByItem(batch) {
       if (!isPlainObj(batch.servedByItem)) batch.servedByItem = { beef: 0, pork: 0, bread: 0 };
@@ -748,6 +711,7 @@
     function ensureSlotBatches(slot) {
       if (!isPlainObj(slot)) return;
       if (!isPlainObj(slot.items)) slot.items = {};
+      if (isAppQueueSlot(slot)) syncAppPackagesToSlotItems(slot);
       const totalQty = sumItemsMap(slot.items);
       let slotBatches = orderBatches.filter(b => b && b.slotKey === slot.key).sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
       if (slot.status !== 'open' || totalQty === 0) { orderBatches = orderBatches.filter(b => b && b.slotKey !== slot.key); return; }
@@ -799,20 +763,17 @@
         for (let i = 1; i <= n; i++) {
           const k = `${g.type}-${i}`, defaultMode = (g.type === 'lm' || g.type === 'grab') ? 'delivery' : 'shop';
           if (!isPlainObj(slots[k])) {
-            slots[k] = { key: k, type: g.type, label: g.getLabel(i), items: {}, comboCount: 0, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '', orderedAt: null, priceMode: defaultMode, singhaSpecial: false };
+            slots[k] = { key: k, type: g.type, label: g.getLabel(i), items: {}, appPackages: {}, comboCount: 0, status: 'empty', payment: 'เงินสด', note: '', orderNo: '', manualTotal: '', orderedAt: null, priceMode: defaultMode, singhaSpecial: false };
           } else {
             if (!isPlainObj(slots[k].items)) slots[k].items = {};
+            if (!isPlainObj(slots[k].appPackages)) slots[k].appPackages = {};
             if (g.type === 'dine' && i >= 3 && i <= 7) slots[k].label = g.getLabel(i);
             if (g.type === 'home' && i === 1) slots[k].label = g.getLabel(i);
-            if (!slots[k].priceMode) slots[k].priceMode = defaultMode;
+            if (g.type === 'lm' || g.type === 'grab') { slots[k].priceMode = 'delivery'; syncAppPackagesToSlotItems(slots[k]); }
+            else if (!slots[k].priceMode) slots[k].priceMode = defaultMode;
           }
         }
-        Object.keys(slots).forEach(k => {
-          if (k.startsWith(`${g.type}-`)) {
-            const idx = Number(k.slice(g.type.length + 1));
-            if (idx > n) delete slots[k];
-          }
-        });
+        Object.keys(slots).forEach(k => { if (k.startsWith(`${g.type}-`) && Number(k.slice(g.type.length + 1)) > n) delete slots[k]; });
       });
       if (!isPlainObj(slots[activeKey])) activeKey = 'dine-1';
       reconcileAllBatches();
@@ -841,15 +802,13 @@
     }
 
     function applyRemoteSlotsPayload(remote) {
-      if (!isPlainObj(remote) || !isPlainObj(remote.slots)) return;
-      if (remote.deviceId === DEVICE_ID) return;
+      if (!isPlainObj(remote) || !isPlainObj(remote.slots) || remote.deviceId === DEVICE_ID) return;
       const rTs = Number(remote.updatedAt || 0);
       if (rTs <= lastRemoteSlotUpdatedAt) return;
       if (Date.now() - lastLocalSlotEdit < 600 && rTs < lastLocalSlotEdit) return;
       lastRemoteSlotUpdatedAt = rTs;
       counts = Object.assign({ ...MIN_COUNTS }, isPlainObj(remote.counts) ? remote.counts : {});
-      slots = remote.slots;
-      orderBatches = Array.isArray(remote.orderBatches) ? remote.orderBatches : [];
+      slots = remote.slots; orderBatches = Array.isArray(remote.orderBatches) ? remote.orderBatches : [];
       initSlots(); saveLocal(); renderAllPos();
     }
 
@@ -953,7 +912,7 @@
       const minVal = MIN_COUNTS[type] || 1, curCount = Number(counts[type] || minVal);
       if (curCount <= minVal) return;
       const lastKey = `${type}-${curCount}`, lastSlot = slots[lastKey];
-      if (lastSlot && (lastSlot.status === 'open' || sumItemsMap(lastSlot.items) > 0)) return alert(`ไม่สามารถลบ "${lastSlot.label}" ได้ เนื่องจากยังมีรายการอาหารค้างอยู่`);
+      if (lastSlot && (lastSlot.status === 'open' || sumItemsMap(lastSlot.items) > 0 || sumItemsMap(lastSlot.appPackages) > 0)) return alert(`ไม่สามารถลบ "${lastSlot.label}" ได้ เนื่องจากยังมีรายการอาหารค้างอยู่`);
       delete slots[lastKey]; orderBatches = orderBatches.filter(b => b && b.slotKey !== lastKey); counts[type] = curCount - 1;
       if (activeKey === lastKey) activeKey = `${type}-${counts[type]}`;
       initSlots(); renderAllPos(); scheduleSlotSync();
@@ -961,19 +920,41 @@
 
     function selectSlot(key) { activeKey = key; renderAllPos(); }
     const isShopOrTakeSlot = (s) => s && (s.type === 'dine' || s.type === 'home' || s.type === 'take');
-    const getEffectiveMode = (s) => s.priceMode === 'family' ? 'family' : (s.type === 'lm' || s.type === 'grab' || s.priceMode === 'delivery') ? 'delivery' : 'shop';
+    const getEffectiveMode = (s) => isAppQueueSlot(s) ? 'delivery' : (s.priceMode === 'family' ? 'family' : (s.priceMode === 'delivery' ? 'delivery' : 'shop'));
     const isDeliverySlot = (s) => getEffectiveMode(s) === 'delivery';
     const getItemUnitPrice = (s, m) => getEffectiveMode(s) === 'family' ? Number(m.familyPrice ?? m.price) : (m.id === 'singha' && s.singhaSpecial) ? Number(m.familyPrice ?? 65) : Number(m.price);
 
-    function applyPriceMode(mode) { const s = slots[activeKey]; if (mode === 'delivery' && isShopOrTakeSlot(s)) return; s.priceMode = mode; s.singhaSpecial = mode === 'family' ? true : (mode === 'shop' ? false : s.singhaSpecial); renderAllPos(); scheduleSlotSync(); }
+    function applyPriceMode(mode) { const s = slots[activeKey]; if (mode === 'delivery' && isShopOrTakeSlot(s)) return; if (isAppQueueSlot(s)) return; s.priceMode = mode; s.singhaSpecial = mode === 'family' ? true : (mode === 'shop' ? false : s.singhaSpecial); renderAllPos(); scheduleSlotSync(); }
     function setSlotPriceMode(mode) { const s = slots[activeKey]; if (mode === 'delivery' && isShopOrTakeSlot(s)) return; if (mode === 'family') { onFamilyModeClick(); return; } applyPriceMode(mode); }
-    function onFamilyModeClick() { const s = slots[activeKey]; if (s.priceMode === 'family') { applyPriceMode('shop'); return; } openPinModal('กรอกรหัส 1234 เพื่อเข้าเรท "คนรู้จัก"', () => applyPriceMode('family')); }
-    function toggleSinghaSpecial() { const s = slots[activeKey]; if (s.priceMode === 'family') return; if (s.singhaSpecial) { s.singhaSpecial = false; renderMenus(); renderBill(); scheduleSlotSync(); return; } openPinModal('กรอกรหัส 1234 เพื่อลดราคาเบียร์สิงห์เหลือ 65 บาท', () => { s.singhaSpecial = true; renderMenus(); renderBill(); scheduleSlotSync(); }); }
+    function onFamilyModeClick() { const s = slots[activeKey]; if (isAppQueueSlot(s)) return; if (s.priceMode === 'family') { applyPriceMode('shop'); return; } openPinModal('กรอกรหัส 1234 เพื่อเข้าเรท "คนรู้จัก"', () => applyPriceMode('family')); }
+    function toggleSinghaSpecial() { const s = slots[activeKey]; if (s.priceMode === 'family' || isAppQueueSlot(s)) return; if (s.singhaSpecial) { s.singhaSpecial = false; renderMenus(); renderBill(); scheduleSlotSync(); return; } openPinModal('กรอกรหัส 1234 เพื่อลดราคาเบียร์สิงห์เหลือ 65 บาท', () => { s.singhaSpecial = true; renderMenus(); renderBill(); scheduleSlotSync(); }); }
+
+    function calcAppPackagesTotal(slot) {
+      if (!isPlainObj(slot.appPackages)) return 0;
+      return APP_FIXED_PACKAGES.reduce((sum, pkg) => sum + Number(slot.appPackages[pkg.id] || 0) * pkg.price, 0);
+    }
 
     function calcSlotAutoTotal(slot) {
+      if (isAppQueueSlot(slot)) return calcAppPackagesTotal(slot);
       const comboSets = Math.max(0, Number(slot.comboCount || 0)); let sum = comboSets * COMBO_PRICE;
       Object.entries(slot.items || {}).forEach(([id, qty]) => { const m = menus.find(x => x.id === id); if (!m || qty <= 0) return; let q = Number(qty); if (id === 'beef') q = Math.max(0, q - comboSets * COMBO_BEEF_QTY); if (id === 'pork') q = Math.max(0, q - comboSets * COMBO_PORK_QTY); sum += q * getItemUnitPrice(slot, m); });
       return sum;
+    }
+
+    function changeAppPackageQty(pkgId, delta) {
+      const s = slots[activeKey];
+      if (!isAppQueueSlot(s)) return;
+      if (!isPlainObj(s.appPackages)) s.appPackages = {};
+      if (s.status === 'paid') s.status = 'open';
+      const next = Math.max(0, Number(s.appPackages[pkgId] || 0) + Number(delta));
+      if (next === 0) delete s.appPackages[pkgId];
+      else s.appPackages[pkgId] = next;
+      syncAppPackagesToSlotItems(s);
+      const hasAny = sumItemsMap(s.appPackages) > 0 || String(s.orderNo || '').trim() !== '';
+      s.status = sumItemsMap(s.appPackages) > 0 ? 'open' : (hasAny ? 'open' : 'empty');
+      if (s.status === 'open' && !s.orderedAt) s.orderedAt = Date.now();
+      renderAllPos();
+      scheduleSlotSync();
     }
 
     function renderQueues() {
@@ -985,7 +966,7 @@
       for (let i = 1; i <= counts.home; i++) { const k = `home-${i}`, s = slots[k], tot = s.manualTotal !== '' ? Number(s.manualTotal) : calcSlotAutoTotal(s); const sub = s.status === 'open' ? `${tot.toFixed(0)}฿` : s.status === 'paid' ? 'จ่ายแล้ว ✓' : 'กินในบ้าน'; dineBtns += `<button class="q-btn home-table ${k === activeKey ? 'selected' : ''} ${s.status === 'open' ? 'status-open' : s.status === 'paid' ? 'status-paid' : ''}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${sub}</span></button>`; }
       const otherHtml = [{ type: 'take', title: '🛍️ กลับบ้าน' }, { type: 'lm', title: '🟢 LINE MAN' }, { type: 'grab', title: '🟩 Grab' }].map(d => {
         let btns = '';
-        for (let i = 1; i <= counts[d.type]; i++) { const k = `${d.type}-${i}`, s = slots[k], tot = s.manualTotal !== '' ? Number(s.manualTotal) : calcSlotAutoTotal(s); const sub = s.orderNo ? `#${s.orderNo.replace(/^#/, '')}` : s.status === 'open' ? `${tot.toFixed(0)}฿` : s.status === 'paid' ? 'จ่ายแล้ว ✓' : 'ว่าง'; btns += `<button class="q-btn ${k === activeKey ? 'selected' : ''} ${s.status === 'open' ? 'status-open' : s.status === 'paid' ? 'status-paid' : ''}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${sub}</span></button>`; }
+        for (let i = 1; i <= counts[d.type]; i++) { const k = `${d.type}-${i}`, s = slots[k], tot = calcSlotAutoTotal(s); const sub = s.orderNo ? `#${s.orderNo.replace(/^#/, '')}` : s.status === 'open' ? `${tot.toFixed(0)}฿` : s.status === 'paid' ? 'จ่ายแล้ว ✓' : 'ว่าง'; btns += `<button class="q-btn ${k === activeKey ? 'selected' : ''} ${s.status === 'open' ? 'status-open' : s.status === 'paid' ? 'status-paid' : ''}" onclick="selectSlot('${k}')">${s.label}<span class="sub">${sub}</span></button>`; }
         const canDel = Number(counts[d.type] || 0) > (MIN_COUNTS[d.type] || 1);
         const delBtn = canDel ? `<button class="del-q-btn" onclick="removeQueue('${d.type}')">- ลบ</button>` : '';
         return `<div class="q-group"><div class="q-group-title"><span>${d.title}</span><div class="q-title-btns">${delBtn}<button class="add-q-btn" onclick="addQueue('${d.type}')">+ เพิ่ม</button></div></div><div class="q-buttons">${btns}</div></div>`;
@@ -1027,31 +1008,124 @@
       renderAllPos(); scheduleSlotSync();
     }
 
+    function renderAppPresetPicker(slot) {
+      const grid = document.getElementById('appPresetGrid');
+      if (!grid) return;
+      const appPkgs = isPlainObj(slot.appPackages) ? slot.appPackages : {};
+      grid.innerHTML = APP_FIXED_PACKAGES.map(pkg => {
+        const qty = Number(appPkgs[pkg.id] || 0);
+        return `<div class="app-preset-card ${qty > 0 ? 'has-qty' : ''}">
+          <div class="app-preset-left">
+            ${getMenuThumbHtml(pkg.id in menuImages ? pkg.id : pkg.artKey, 'app-preset-thumb')}
+            <div>
+              <div class="app-preset-name">${pkg.name}</div>
+              <div class="app-preset-price">${pkg.price} ฿</div>
+            </div>
+          </div>
+          <div class="app-preset-ctrl">
+            <button type="button" class="app-preset-btn minus" onclick="changeAppPackageQty('${pkg.id}', -1)">-</button>
+            <span class="app-preset-qty">${qty}</span>
+            <button type="button" class="app-preset-btn plus" onclick="changeAppPackageQty('${pkg.id}', 1)">+</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function renderBill() {
-      const slot = slots[activeKey], mode = getEffectiveMode(slot), deliv = mode === 'delivery', isFamily = mode === 'family', isApp = slot.type === 'lm' || slot.type === 'grab', lockDeliv = isShopOrTakeSlot(slot);
-      document.getElementById('modeShopBtn').className = `mode-pill ${mode === 'shop' ? 'active-shop' : ''}`;
-      const dBtn = document.getElementById('modeDelivBtn'); dBtn.className = `mode-pill ${deliv ? 'active-deliv' : ''}`; dBtn.disabled = lockDeliv; dBtn.innerHTML = lockDeliv ? '🔒 ราคาแอป' : '🛵 ราคาแอป';
-      document.getElementById('modeFamilyBtn').className = `mode-pill ${isFamily ? 'active-family' : ''}`;
-      document.getElementById('activeSlotTitle').textContent = slot.label; document.getElementById('activeSlotSub').textContent = isFamily ? 'เรทคนรู้จัก' : deliv ? 'เดลิเวอรี' : 'ทานที่ร้าน / กลับบ้าน';
-      document.getElementById('shopPayActionRow').style.display = isApp ? 'none' : 'grid'; document.getElementById('deliveryDirectActionRow').style.display = isApp ? 'block' : 'none';
-      document.getElementById('deliveryInputBox').style.display = deliv ? 'block' : 'none'; document.getElementById('deliveryOrderInput').value = slot.orderNo || ''; document.getElementById('billNoteInput').value = slot.note || '';
-      const entries = Object.entries(slot.items || {}), listEl = document.getElementById('billItemsList'); let totalQty = 0;
+      const slot = slots[activeKey], isApp = isAppQueueSlot(slot), mode = getEffectiveMode(slot), deliv = mode === 'delivery', isFamily = mode === 'family', lockDeliv = isShopOrTakeSlot(slot);
+      document.getElementById('posLayout').className = isApp ? 'pos-layout app-only-layout' : 'pos-layout';
+      document.getElementById('standardMenuColumn').style.display = isApp ? 'none' : 'block';
+      document.getElementById('modeSwitchBar').style.display = isApp ? 'none' : 'grid';
+      document.getElementById('saveOpenBtn').style.display = isApp ? 'none' : 'block';
+      document.getElementById('appPresetPickerBox').style.display = isApp ? 'block' : 'none';
+
+      if (!isApp) {
+        document.getElementById('modeShopBtn').className = `mode-pill ${mode === 'shop' ? 'active-shop' : ''}`;
+        const dBtn = document.getElementById('modeDelivBtn'); dBtn.className = `mode-pill ${deliv ? 'active-deliv' : ''}`; dBtn.disabled = lockDeliv; dBtn.innerHTML = lockDeliv ? '🔒 ราคาแอป' : '🛵 ราคาแอป';
+        document.getElementById('modeFamilyBtn').className = `mode-pill ${isFamily ? 'active-family' : ''}`;
+      }
+
+      document.getElementById('activeSlotTitle').textContent = slot.label;
+      document.getElementById('activeSlotSub').textContent = isApp ? 'เดลิเวอรี • ราคา Fix เท่ากัน (Grab + LINE MAN)' : isFamily ? 'เรทคนรู้จัก' : deliv ? 'เดลิเวอรี' : 'ทานที่ร้าน / กลับบ้าน';
+      document.getElementById('shopPayActionRow').style.display = isApp ? 'none' : 'grid';
+      document.getElementById('deliveryDirectActionRow').style.display = isApp ? 'block' : 'none';
+      document.getElementById('deliveryInputBox').style.display = isApp ? 'block' : 'none';
+      document.getElementById('deliveryOrderInput').value = slot.orderNo || '';
+      document.getElementById('billNoteInput').value = slot.note || '';
+
+      const listEl = document.getElementById('billItemsList');
+      if (isApp) {
+        renderAppPresetPicker(slot);
+        const appPkgs = isPlainObj(slot.appPackages) ? slot.appPackages : {};
+        const selectedPkgs = APP_FIXED_PACKAGES.filter(p => Number(appPkgs[p.id] || 0) > 0);
+        let totalSkewerQty = 0;
+        if (!selectedPkgs.length) {
+          listEl.innerHTML = '<div class="bill-empty">ยังไม่ได้เลือกรายการในบิล</div>';
+        } else {
+          listEl.innerHTML = selectedPkgs.map(pkg => {
+            const q = Number(appPkgs[pkg.id] || 0);
+            totalSkewerQty += q * (pkg.beef + pkg.pork);
+            return `<div class="bill-row"><span class="bill-item-wrap">${getMenuThumbHtml(pkg.id in menuImages ? pkg.id : pkg.artKey, 'bill-mini-thumb')}<strong>${pkg.name}</strong> x ${q}</span><span>${(q * pkg.price).toFixed(2)} ฿</span></div>`;
+          }).join('');
+        }
+        document.getElementById('itemCountSummary').textContent = `${selectedPkgs.length} รายการ (${totalSkewerQty} ไม้)`;
+        document.getElementById('normalTotalDisplay').style.display = 'block';
+        document.getElementById('manualTotalDisplay').style.display = 'none';
+        document.getElementById('normalTotalDisplay').textContent = `${calcAppPackagesTotal(slot).toFixed(2)} ฿`;
+        return;
+      }
+
+      const entries = Object.entries(slot.items || {}); let totalQty = 0;
       if (!entries.length) listEl.innerHTML = '<div class="bill-empty">ยังไม่มีรายการในบิล</div>';
       else {
         const comboSets = Math.max(0, Number(slot.comboCount || 0));
-        const rows = entries.map(([id, qty]) => { const m = menus.find(x => x.id === id); if (!m) return ''; totalQty += qty; if (deliv) return `<div class="bill-row"><span class="bill-item-wrap">${getMenuThumbHtml(id, 'bill-mini-thumb')}<strong>${m.name}</strong> x ${qty}</span><span>(ตัดสต็อก)</span></div>`; let qBill = qty; if (id === 'beef') qBill = Math.max(0, qty - comboSets * COMBO_BEEF_QTY); if (id === 'pork') qBill = Math.max(0, qty - comboSets * COMBO_PORK_QTY); return `<div class="bill-row"><span class="bill-item-wrap">${getMenuThumbHtml(id, 'bill-mini-thumb')}<strong>${m.name}</strong> x ${qty}</span><span>${(qBill * getItemUnitPrice(slot, m)).toFixed(2)} ฿</span></div>`; }).join('');
-        listEl.innerHTML = rows + ((!deliv && comboSets > 0) ? `<div style="padding-top:6px;"><span class="combo-disc-badge">🎁 Combo Set x${comboSets} = ${(comboSets * COMBO_PRICE).toFixed(2)} ฿</span></div>` : '');
+        const rows = entries.map(([id, qty]) => { const m = menus.find(x => x.id === id); if (!m) return ''; totalQty += qty; let qBill = qty; if (id === 'beef') qBill = Math.max(0, qty - comboSets * COMBO_BEEF_QTY); if (id === 'pork') qBill = Math.max(0, qty - comboSets * COMBO_PORK_QTY); return `<div class="bill-row"><span class="bill-item-wrap">${getMenuThumbHtml(id, 'bill-mini-thumb')}<strong>${m.name}</strong> x ${qty}</span><span>${(qBill * getItemUnitPrice(slot, m)).toFixed(2)} ฿</span></div>`; }).join('');
+        listEl.innerHTML = rows + (comboSets > 0 ? `<div style="padding-top:6px;"><span class="combo-disc-badge">🎁 Combo Set x${comboSets} = ${(comboSets * COMBO_PRICE).toFixed(2)} ฿</span></div>` : '');
       }
       document.getElementById('itemCountSummary').textContent = `${entries.length} เมนู (${totalQty} ชิ้น/ไม้)`;
-      document.getElementById('normalTotalDisplay').style.display = deliv ? 'none' : 'block'; document.getElementById('manualTotalDisplay').style.display = deliv ? 'flex' : 'none';
-      if (deliv) document.getElementById('manualTotalInput').value = slot.manualTotal; else document.getElementById('normalTotalDisplay').textContent = `${calcSlotAutoTotal(slot).toFixed(2)} ฿`;
+      document.getElementById('normalTotalDisplay').style.display = 'block';
+      document.getElementById('manualTotalDisplay').style.display = 'none';
+      document.getElementById('normalTotalDisplay').textContent = `${calcSlotAutoTotal(slot).toFixed(2)} ฿`;
     }
 
-    function updateSlotMeta() { const s = slots[activeKey]; s.orderNo = document.getElementById('deliveryOrderInput').value; s.note = document.getElementById('billNoteInput').value; if (isDeliverySlot(s)) s.manualTotal = document.getElementById('manualTotalInput').value; renderQueues(); renderOrderQueueStrip(); scheduleSlotSync(); }
+    function updateSlotMeta() { const s = slots[activeKey]; s.orderNo = document.getElementById('deliveryOrderInput').value; s.note = document.getElementById('billNoteInput').value; renderQueues(); renderOrderQueueStrip(); scheduleSlotSync(); }
     function markAsOpenTab() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return alert('กรุณาเลือกเมนูก่อนพักบิล'); s.status = 'open'; if (!s.orderedAt) s.orderedAt = Date.now(); renderAllPos(); scheduleSlotSync(); }
-    function clearCurrentSlot() { const s = slots[activeKey]; Object.assign(s, { items: {}, comboCount: 0, singhaSpecial: false, priceMode: (s.type === 'lm' || s.type === 'grab') ? 'delivery' : 'shop', status: 'empty', note: '', orderNo: '', manualTotal: '', orderedAt: null }); orderBatches = orderBatches.filter(b => b.slotKey !== s.key); renderAllPos(); scheduleSlotSync(); }
-    const getSlotFinalAmount = (s) => isDeliverySlot(s) && s.manualTotal !== '' && Number(s.manualTotal) > 0 ? Number(s.manualTotal) : calcSlotAutoTotal(s);
-    function confirmDeliveryDirectDone() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return; finalizeBillWithMethod(s.type === 'lm' ? 'LINE MAN (ส่งสำเร็จ)' : 'Grab (ส่งสำเร็จ)', getSlotFinalAmount(s)); }
+    function clearCurrentSlot() { const s = slots[activeKey]; Object.assign(s, { items: {}, appPackages: {}, comboCount: 0, singhaSpecial: false, priceMode: isAppQueueSlot(s) ? 'delivery' : 'shop', status: 'empty', note: '', orderNo: '', manualTotal: '', orderedAt: null }); orderBatches = orderBatches.filter(b => b.slotKey !== s.key); renderAllPos(); scheduleSlotSync(); }
+    const getSlotFinalAmount = (s) => calcSlotAutoTotal(s);
+
+    function confirmDeliveryDirectDone() {
+      const s = slots[activeKey];
+      if (!isAppQueueSlot(s)) return;
+      const appPkgs = isPlainObj(s.appPackages) ? s.appPackages : {};
+      const selectedPkgs = APP_FIXED_PACKAGES.filter(p => Number(appPkgs[p.id] || 0) > 0);
+      if (!selectedPkgs.length) return alert('กรุณาเลือกรายการแกรบ / LINE MAN อย่างน้อย 1 รายการ');
+
+      const itemSummary = selectedPkgs.map(pkg => `${pkg.name} x${Number(appPkgs[pkg.id] || 0)}`);
+      const slotName = s.orderNo ? `${s.label} (#${s.orderNo})` : s.label;
+      const itemsText = itemSummary.join(', ');
+      const finalTotal = calcAppPackagesTotal(s);
+      const paymentMethod = s.type === 'lm' ? 'LINE MAN (ส่งสำเร็จ)' : 'Grab (ส่งสำเร็จ)';
+
+      const lockKey = `${slotName}|${itemsText}|${Number(finalTotal).toFixed(2)}`;
+      const nowMs = Date.now();
+      if (lockKey === lastCheckoutLockKey && nowMs - lastCheckoutLockAt < 10000) return;
+      lastCheckoutLockKey = lockKey; lastCheckoutLockAt = nowMs;
+
+      let beefDeduct = 0, porkDeduct = 0;
+      selectedPkgs.forEach(pkg => { const q = Number(appPkgs[pkg.id] || 0); beefDeduct += q * pkg.beef; porkDeduct += q * pkg.pork; });
+      const beefMenu = menus.find(x => x.id === 'beef'); if (beefMenu && beefDeduct > 0) beefMenu.stock = Math.max(0, beefMenu.stock - beefDeduct);
+      const porkMenu = menus.find(x => x.id === 'pork'); if (porkMenu && porkDeduct > 0) porkMenu.stock = Math.max(0, porkMenu.stock - porkDeduct);
+
+      const saleRecord = { id: 'S' + nowMs + '-' + DEVICE_ID.slice(-3), timestamp: new Date().toLocaleString('th-TH'), date: getTodayCEKey(), slot: slotName, items: itemsText, payment: paymentMethod, note: s.note, total: Number(finalTotal) };
+      sales = dedupeAndFilterSales([saleRecord, ...sales]);
+      Object.assign(s, { items: {}, appPackages: {}, comboCount: 0, singhaSpecial: false, priceMode: 'delivery', note: '', orderNo: '', manualTotal: '', orderedAt: null, status: 'paid', payment: paymentMethod });
+      orderBatches = orderBatches.filter(b => b.slotKey !== s.key);
+      lastLocalSlotEdit = nowMs; saveLocal(); pushSlotsToFirebaseNow(nowMs);
+      pushToCloud('addSale', saleRecord); pushToCloud('updateStock', { menus }); pushToCloud('syncSlots', { counts, slots, orderBatches, updatedAt: nowMs });
+      renderAllPos();
+      setTimeout(() => { if (s.status === 'paid') { s.status = 'empty'; renderQueues(); scheduleSlotSync(); } }, 4000);
+    }
+
     function openCashModal() { const s = slots[activeKey]; if (!Object.keys(s.items).length) return; pendingCashDue = getSlotFinalAmount(s); document.getElementById('cashModalSlotLabel').textContent = s.label; document.getElementById('cashDueDisplay').textContent = `${pendingCashDue.toFixed(2)} ฿`; document.getElementById('cashReceivedInput').value = pendingCashDue; recalcCashChange(); document.getElementById('cashModal').classList.add('show'); }
     function setQuickCash(v) { document.getElementById('cashReceivedInput').value = v === 'exact' ? pendingCashDue : Number(v); recalcCashChange(); }
     function recalcCashChange() { const recv = Number(document.getElementById('cashReceivedInput').value || 0), diff = recv - pendingCashDue, box = document.getElementById('changeDisplayBox'), val = document.getElementById('cashChangeVal'), btn = document.getElementById('confirmCashBtn'); if (recv <= 0 && pendingCashDue > 0) { box.classList.add('short'); val.textContent = 'กรุณากรอกยอด'; btn.disabled = true; } else if (diff < -0.001) { box.classList.add('short'); val.textContent = `ขาด ${Math.abs(diff).toFixed(2)} ฿`; btn.disabled = true; } else { box.classList.remove('short'); val.textContent = `${diff.toFixed(2)} ฿`; btn.disabled = false; } }
@@ -1073,7 +1147,7 @@
       entries.forEach(([id, qty]) => { const m = menus.find(x => x.id === id); if (m) m.stock = Math.max(0, m.stock - qty); });
       const saleRecord = { id: 'S' + nowMs + '-' + DEVICE_ID.slice(-3), timestamp: new Date().toLocaleString('th-TH'), date: getTodayCEKey(), slot: slotName, items: itemsText, payment: paymentMethod, note: slot.note, total: Number(finalTotal) };
       sales = dedupeAndFilterSales([saleRecord, ...sales]);
-      Object.assign(slot, { items: {}, comboCount: 0, singhaSpecial: false, priceMode: (slot.type === 'lm' || slot.type === 'grab') ? 'delivery' : 'shop', note: '', orderNo: '', manualTotal: '', orderedAt: null, status: 'paid', payment: paymentMethod });
+      Object.assign(slot, { items: {}, appPackages: {}, comboCount: 0, singhaSpecial: false, priceMode: isAppQueueSlot(slot) ? 'delivery' : 'shop', note: '', orderNo: '', manualTotal: '', orderedAt: null, status: 'paid', payment: paymentMethod });
       orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
       lastLocalSlotEdit = nowMs; saveLocal(); pushSlotsToFirebaseNow(nowMs);
       pushToCloud('addSale', saleRecord); pushToCloud('updateStock', { menus }); pushToCloud('syncSlots', { counts, slots, orderBatches, updatedAt: nowMs });
@@ -1157,16 +1231,26 @@
     function exportCSV() { let csv = '\uFEFFเวลา,โต๊ะ/คิว,รายการ,ช่องทางชำระ,ยอดเงิน\n'; sales.forEach(s => { csv += `"${s.timestamp}","${s.slot}","${s.items}","${s.payment}",${s.total}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `ยอดขายสะเต๊ะ_${getTodayCEKey()}.csv`; a.click(); }
 
     function renderPriceEditor() {
+      const appRows = APP_FIXED_PACKAGES.map(pkg => {
+        const hasImg = Boolean(menuImages[pkg.id]);
+        const kb = hasImg ? estimateBase64Kb(menuImages[pkg.id]) : 0;
+        return `<div class="price-img-row">
+          <div class="price-img-preview">${getMenuThumbHtml(pkg.id in menuImages ? pkg.id : pkg.artKey, '').replace(/^<div[^>]*>|<\/div>$/g, '')}</div>
+          <div><strong>${pkg.name}</strong><div style="font-size:11px;color:#047857;">แอป Fix • ${hasImg ? `~${kb} KB` : 'รูปเริ่มต้น'}</div></div>
+          <span style="font-size:12px;font-weight:700;color:#047857;">${pkg.price} ฿</span>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <button type="button" class="pill-btn img-upload-btn" onclick="triggerMenuImageUpload('${pkg.id}')">📷 อัปโหลด</button>
+            ${hasImg ? `<button type="button" class="pill-btn img-clear-btn" onclick="clearMenuImage('${pkg.id}')">ลบ</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
       const items = [{ id: 'combo', name: 'Combo Set (เนื้อ 7 + หมู 8)', cat: 'food', price: COMBO_PRICE, isCombo: true }, ...menus];
-      document.getElementById('priceEditorList').innerHTML = items.map(m => {
+      const menuRows = items.map(m => {
         const hasImg = Boolean(menuImages[m.id]);
         const kb = hasImg ? estimateBase64Kb(menuImages[m.id]) : 0;
         return `<div class="price-img-row">
           <div class="price-img-preview">${getMenuThumbHtml(m.id, '').replace(/^<div[^>]*>|<\/div>$/g, '')}</div>
-          <div>
-            <strong>${m.name}</strong>
-            <div style="font-size:11px;color:#6b7280;">${m.cat === 'drink' ? 'เครื่องดื่ม' : 'อาหาร'} ${hasImg ? `• ~${kb} KB` : '• ไอคอนเดิม'}</div>
-          </div>
+          <div><strong>${m.name}</strong><div style="font-size:11px;color:#6b7280;">${m.cat === 'drink' ? 'เครื่องดื่ม' : 'อาหาร'} ${hasImg ? `• ~${kb} KB` : '• ไอคอนเดิม'}</div></div>
           ${m.isCombo ? '<span style="font-size:12px;font-weight:700;color:#b45309;">100 ฿</span>' : `<input type="number" step="0.5" id="pr-shop-${m.id}" value="${m.price}" style="width:100%;padding:6px;border:1px solid #d1d5db;border-radius:6px;font-weight:700;" />`}
           <div style="display:flex;flex-direction:column;gap:4px;">
             <button type="button" class="pill-btn img-upload-btn" onclick="triggerMenuImageUpload('${m.id}')">📷 อัปโหลด</button>
@@ -1174,6 +1258,7 @@
           </div>
         </div>`;
       }).join('');
+      document.getElementById('priceEditorList').innerHTML = `<div style="font-size:12px;font-weight:700;color:#047857;margin:4px 0 6px;">🛵 รูปแพ็กเกจแกรบ + LINE MAN (ราคา Fix)</div>` + appRows + `<div style="font-size:12px;font-weight:700;color:#92400e;margin:12px 0 6px;">🍢 ราคา & รูปหน้าร้าน</div>` + menuRows;
     }
     function openPriceModal() { cancelPendingImage(); renderPriceEditor(); document.getElementById('priceModal').classList.add('show'); }
     function saveCustomPrices() { menus.forEach(m => { const inp = document.getElementById(`pr-shop-${m.id}`); if (!inp) return; const p = Number(inp.value) || m.price; m.price = p; m.deliveryPrice = p; }); saveLocal(); closeModal('priceModal'); renderMenus(); renderBill(); }
@@ -1197,16 +1282,13 @@
       if (!firebaseUrl) return;
       const smsUrl = `${firebaseUrl}/sms_alerts.json`, slotsUrl = `${firebaseUrl}/active_slots.json`, imgUrl = `${firebaseUrl}/menu_images.json`;
       fetch(smsUrl, { cache: 'no-store' }).then(r => r.json()).then(d => { const l = normalizeFirebaseSmsPayload(d); if (l.length) processIncomingSmsList(l); }).catch(() => {});
-      pullSlotsFromFirebase();
-      pullMenuImagesFromFirebase();
+      pullSlotsFromFirebase(); pullMenuImagesFromFirebase();
       if (typeof EventSource !== 'undefined') {
         try {
           const esSms = new EventSource(smsUrl), onSms = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); const l = normalizeFirebaseSmsPayload(p?.data !== undefined ? p.data : p); if (l.length) processIncomingSmsList(l); } catch (_) {} };
           esSms.addEventListener('put', onSms); esSms.addEventListener('patch', onSms); smsEventSource = esSms;
-
           const esSlots = new EventSource(slotsUrl), onSlots = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); applyRemoteSlotsPayload(p?.data !== undefined ? p.data : p); } catch (_) {} };
           esSlots.addEventListener('put', onSlots); esSlots.addEventListener('patch', onSlots); slotsEventSource = esSlots;
-
           const esImg = new EventSource(imgUrl), onImg = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); applyRemoteMenuImages(p?.data !== undefined ? p.data : p); } catch (_) {} };
           esImg.addEventListener('put', onImg); esImg.addEventListener('patch', onImg); imagesEventSource = esImg;
         } catch (_) {}
@@ -1237,10 +1319,7 @@
       slotsPollTimer = setInterval(() => {
         if (!firebaseUrl || document.visibilityState !== 'visible') return;
         const el = document.activeElement;
-        if (!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) && !document.querySelector('.modal-backdrop.show')) {
-          pullSlotsFromFirebase();
-          pullMenuImagesFromFirebase();
-        }
+        if (!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) && !document.querySelector('.modal-backdrop.show')) { pullSlotsFromFirebase(); pullMenuImagesFromFirebase(); }
       }, 2500);
       autoSyncTimer = setInterval(() => { if (!gasUrl || document.visibilityState !== 'visible') return; const el = document.activeElement; if (!(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) && !document.querySelector('.modal-backdrop.show')) syncFromCloud(true); }, 15000);
     }
