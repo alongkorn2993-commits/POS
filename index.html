@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="สะเต๊ะ POS" />
+  <meta name="theme-color" content="#18181b" />
   <title>สะเต๊ะใต้ต้นข่อย สาขานันทาราม - ระบบ POS</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -17,7 +23,8 @@
     body { background: var(--bg); color: var(--text); padding-bottom: 24px; }
     .topbar { background: var(--dark); color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #ea580c); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .brand-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #fffbeb, #fde68a); border: 2px solid #f59e0b; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 { font-size: 15px; font-weight: 700; color: #fbbf24; line-height: 1.2; }
     .brand small { font-size: 11px; color: #d1d5db; display: block; }
     .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -243,7 +250,7 @@
   <div id="smsPopupStack" class="sms-popup-stack"></div>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">🍢</div>
+      <div class="brand-icon" id="brandIconBox"></div>
       <div>
         <h1>สะเต๊ะใต้ต้นข่อย สาขานันทาราม</h1>
         <small id="clockText">กำลังโหลดเวลา...</small>
@@ -344,7 +351,7 @@
       <div class="panel-card">
         <div class="section-head">
           <span>📦 จัดการสต็อก & รูปสินค้า (360×480 px • ~20–40 KB)</span>
-          <button class="pill-btn" style="background:#10b981;color:#fff;border:none;" onclick="syncFromCloud(false)">🔄 ดึงข้อมูลทันที</button>
+          <button class="pill-btn" style="background:#10b981;color:#fff;border:none;" onclick="syncFireAndSheetNow(true)">🔄 ซิงก์ Fire ↔ Sheet ทันที</button>
         </div>
         <div id="stockListContainer"></div>
       </div>
@@ -426,7 +433,26 @@
       <button onclick="saveCustomPrices()" style="width:100%;margin-top:12px;background:#10b981;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;">💾 บันทึกราคาใหม่</button>
     </div>
   </div>
-  <div class="modal-backdrop" id="syncModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>☁️ เชื่อมต่อข้อมูล & แจ้งเตือนเงินเข้า</h3><button class="modal-close" onclick="closeModal('syncModal')">ปิด</button></div><div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;"><div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:4px;">⚡ Firebase Realtime Database</div><input type="text" id="firebaseUrlInput" style="width:100%;padding:8px;border:1.5px solid #f59e0b;border-radius:8px;font-size:12px;margin-bottom:6px;" /><div style="font-size:11px;color:#78350f;">Webhook: <code id="firebaseWebhookPreview"></code></div></div><div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:4px;">📊 Google Sheets Web App URL</div><input type="text" id="gasUrlInput" style="width:100%;padding:8px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:10px;" /><button onclick="saveGasUrl()" style="width:100%;background:#10b981;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">💾 บันทึกและเชื่อมต่อทั้งหมด</button></div></div>
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>☁️ เชื่อมต่อข้อมูล & ซิงก์ Fire ↔ Sheet</h3>
+        <button class="modal-close" onclick="closeModal('syncModal')">ปิด</button>
+      </div>
+      <div style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:4px;">⚡ Firebase Realtime Database</div>
+        <input type="text" id="firebaseUrlInput" style="width:100%;padding:8px;border:1.5px solid #f59e0b;border-radius:8px;font-size:12px;margin-bottom:6px;" />
+        <div style="font-size:11px;color:#78350f;">Webhook: <code id="firebaseWebhookPreview"></code></div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:4px;">📊 Google Sheets Web App URL</div>
+      <input type="text" id="gasUrlInput" style="width:100%;padding:8px;border:1.5px solid #10b981;border-radius:8px;font-size:12px;margin-bottom:10px;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button onclick="saveGasUrl()" style="background:#10b981;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">💾 บันทึกและเชื่อมต่อ</button>
+        <button onclick="syncFireAndSheetNow(true)" style="background:#0284c7;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">🔄 ซิงก์ Fire ↔ Sheet</button>
+      </div>
+      <div id="syncBridgeStatus" style="margin-top:10px;font-size:12px;color:#374151;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;">รอการซิงก์...</div>
+    </div>
+  </div>
 
   <script>
     function safeParseJson(raw, fallback) {
@@ -434,10 +460,35 @@
     }
     const isPlainObj = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
     const SPECIAL_RATE_PIN = '1234';
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwvw8OYRpvIsJF3IKM6uT_8pMr2Qltrxffe7zejGH5yhorW03JGQoDQZeUDFATHvSIJwQ/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwvw8OYRpvISjF3lKM6uT_8pMr2QItrxhfe7zejGH5yhorW03JGQoDQZeUDFAThvSlJwQ/exec';
     const DEFAULT_FIREBASE_URL = 'https://satay-pos-default-rtdb.asia-southeast1.firebasedatabase.app';
     const DEVICE_ID = 'dev-' + Math.random().toString(36).slice(2, 8);
     let pendingPinAction = null;
+
+    const BRAND_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+      <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fffbeb"/>
+          <stop offset="100%" stop-color="#fde68a"/>
+        </linearGradient>
+        <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22c55e"/>
+          <stop offset="100%" stop-color="#15803d"/>
+        </linearGradient>
+        <linearGradient id="satayGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#c2410c"/>
+        </linearGradient>
+      </defs>
+      <rect width="180" height="180" rx="40" fill="url(#bgGrad)"/>
+      <path d="M52 148 C56 112, 54 90, 44 68 C62 72, 74 56, 86 38 C92 60, 108 66, 126 60 C112 82, 106 108, 104 148 Z" fill="url(#leafGrad)" stroke="#14532d" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="36" y1="146" x2="152" y2="44" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>
+      <rect x="86" y="72" width="28" height="20" rx="7" transform="rotate(-41 100 82)" fill="url(#satayGrad)" stroke="#7c2d12" stroke-width="3.5"/>
+      <rect x="106" y="54" width="28" height="20" rx="7" transform="rotate(-41 120 64)" fill="url(#satayGrad)" stroke="#7c2d12" stroke-width="3.5"/>
+      <rect x="126" y="36" width="24" height="18" rx="6" transform="rotate(-41 138 45)" fill="#fbbf24" stroke="#7c2d12" stroke-width="3.5"/>
+      <circle cx="144" cy="134" r="22" fill="#18181b" stroke="#fbbf24" stroke-width="4"/>
+      <text x="144" y="141" text-anchor="middle" font-size="18" font-weight="800" fill="#fbbf24">POS</text>
+    </svg>`;
 
     const DINE_LABELS = { 1: 'โต๊ะ 1', 2: 'โต๊ะ 2', 3: 'โต๊ะ 3 (ข้างเคาเตอร์)', 4: 'โต๊ะ 4 (ใต้ต้นไม้)', 5: 'โต๊ะ 5 (โต๊ะเสา)', 6: 'โต๊ะ 6 (หน้าทีวี)', 7: 'โต๊ะ 7 (โต๊ะตุ๊กตา)' };
     const getDineLabel = (i) => DINE_LABELS[i] || `โต๊ะ ${i}`;
@@ -478,6 +529,19 @@
     let pendingImageDraft = null;
     let imagesEventSource = null;
     let isPushingImages = false;
+    let sheetMirrorTimer = null;
+
+    function applyBrandAndAppIcons() {
+      const customIcon = menuImages.brand || menuImages.combo || '';
+      const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BRAND_ICON_SVG);
+      const iconHref = (typeof customIcon === 'string' && customIcon.startsWith('data:image/')) ? customIcon : svgDataUrl;
+      const box = document.getElementById('brandIconBox');
+      if (box) box.innerHTML = `<img src="${iconHref}" alt="สะเต๊ะใต้ต้นข่อย" />`;
+      const fav = document.getElementById('faviconLink');
+      const apple = document.getElementById('appleTouchIconLink');
+      if (fav) fav.href = iconHref;
+      if (apple) apple.href = iconHref;
+    }
 
     const estimateBase64Kb = (dataUrl) => {
       if (!dataUrl) return 0;
@@ -498,6 +562,7 @@
         localStorage.setItem('satay_menu_images_v1', JSON.stringify(menuImages));
         localStorage.setItem('satay_menu_images_ts_v1', String(menuImagesUpdatedAt));
       } catch (_) {}
+      applyBrandAndAppIcons();
     }
 
     function pushMenuImagesToFirebase(updatedAtMs) {
@@ -506,7 +571,7 @@
       const sizeKb = Math.round(new Blob([payload]).size / 1024);
       isPushingImages = true;
       fetch(`${firebaseUrl}/menu_images.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: payload })
-        .then(async (res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); })
+        .then(async (res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); scheduleFireToSheetMirror('menu_images'); })
         .catch((err) => alert(`อัปโหลดรูปขึ้น Firebase ไม่สำเร็จ (${sizeKb} KB): ${err.message || ''}`))
         .finally(() => { isPushingImages = false; });
     }
@@ -566,7 +631,7 @@
         pendingImageDraft = draft;
         const pkg = APP_FIXED_PACKAGES.find(p => p.id === draft.id);
         const menuObj = menus.find(m => m.id === draft.id);
-        const labelName = pkg ? pkg.name : (draft.id === 'combo' ? 'Combo Set' : (menuObj ? menuObj.name : draft.id));
+        const labelName = draft.id === 'brand' ? 'ไอคอนแอป / โลโก้หลัก' : (pkg ? pkg.name : (draft.id === 'combo' ? 'Combo Set' : (menuObj ? menuObj.name : draft.id)));
         if (!document.getElementById('priceModal').classList.contains('show')) openPriceModal();
         const banner = document.getElementById('imagePreviewBanner');
         document.getElementById('imagePreviewImg').src = draft.dataUrl;
@@ -790,7 +855,54 @@
 
     function pushSlotsToFirebaseNow(updatedAtMs) {
       if (!firebaseUrl) return;
-      fetch(`${firebaseUrl}/active_slots.json`, { method: 'PUT', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updatedAt: updatedAtMs, deviceId: DEVICE_ID, counts, slots, orderBatches }) }).catch(() => {});
+      fetch(`${firebaseUrl}/active_slots.json`, { method: 'PUT', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updatedAt: updatedAtMs, deviceId: DEVICE_ID, counts, slots, orderBatches }) })
+        .then(() => scheduleFireToSheetMirror('active_slots'))
+        .catch(() => {});
+    }
+
+    function scheduleFireToSheetMirror(reason = 'auto') {
+      if (!gasUrl || !firebaseUrl) return;
+      if (sheetMirrorTimer) clearTimeout(sheetMirrorTimer);
+      sheetMirrorTimer = setTimeout(() => {
+        const nowMs = Date.now();
+        pushToCloud('mirrorFirebaseToSheet', {
+          reason,
+          syncedAt: nowMs,
+          deviceId: DEVICE_ID,
+          firebaseUrl,
+          counts,
+          slots,
+          orderBatches,
+          menus,
+          sales: sales.slice(0, 200),
+          expenses: expenses.slice(0, 200)
+        });
+        const st = document.getElementById('syncBridgeStatus');
+        if (st) st.textContent = `ซิงก์ Fire ↔ Sheet ล่าสุด (${reason}): ${new Date().toLocaleTimeString('th-TH')}`;
+      }, 1200);
+    }
+
+    function syncFireAndSheetNow(showAlert = false) {
+      pullSlotsFromFirebase();
+      pullMenuImagesFromFirebase();
+      syncSmsOnly();
+      if (firebaseUrl) {
+        const nowMs = Date.now();
+        pushSlotsToFirebaseNow(nowMs);
+        fetch(`${firebaseUrl}/pos_snapshot.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ updatedAt: nowMs, deviceId: DEVICE_ID, counts, slots, orderBatches, menus })
+        }).catch(() => {});
+      }
+      if (gasUrl) {
+        scheduleFireToSheetMirror('manual');
+        syncFromCloud(false);
+      }
+      if (showAlert) {
+        const st = document.getElementById('syncBridgeStatus');
+        if (st) st.textContent = `สั่งซิงก์ Firebase + Google Sheets แล้วเมื่อ ${new Date().toLocaleTimeString('th-TH')}`;
+      }
     }
 
     function scheduleSlotSync() {
@@ -1121,6 +1233,7 @@
       orderBatches = orderBatches.filter(b => b.slotKey !== s.key);
       lastLocalSlotEdit = nowMs; saveLocal(); pushSlotsToFirebaseNow(nowMs);
       pushToCloud('addSale', saleRecord); pushToCloud('updateStock', { menus }); pushToCloud('syncSlots', { counts, slots, orderBatches, updatedAt: nowMs });
+      scheduleFireToSheetMirror('delivery_done');
       renderAllPos();
       setTimeout(() => { if (s.status === 'paid') { s.status = 'empty'; renderQueues(); scheduleSlotSync(); } }, 4000);
     }
@@ -1150,6 +1263,7 @@
       orderBatches = orderBatches.filter(b => b.slotKey !== slot.key);
       lastLocalSlotEdit = nowMs; saveLocal(); pushSlotsToFirebaseNow(nowMs);
       pushToCloud('addSale', saleRecord); pushToCloud('updateStock', { menus }); pushToCloud('syncSlots', { counts, slots, orderBatches, updatedAt: nowMs });
+      scheduleFireToSheetMirror('checkout');
       renderAllPos(); setTimeout(() => { if (slot.status === 'paid') { slot.status = 'empty'; renderQueues(); scheduleSlotSync(); } }, 4000);
     }
 
@@ -1178,7 +1292,7 @@
         </div>`;
       }).join('');
     }
-    function adjustStock(id, amt) { const m = menus.find(x => x.id === id); if (!m) return; m.stock = Math.max(0, m.stock + amt); saveLocal(); pushToCloud('updateStock', { menus }); renderStock(); renderMenus(); }
+    function adjustStock(id, amt) { const m = menus.find(x => x.id === id); if (!m) return; m.stock = Math.max(0, m.stock + amt); saveLocal(); pushToCloud('updateStock', { menus }); scheduleFireToSheetMirror('stock'); renderStock(); renderMenus(); }
     function addCustomStock(id) { const inp = document.getElementById('stk-in-' + id); const v = Number(inp.value); if (!v) return; adjustStock(id, v); inp.value = ''; }
 
     const parseItemsFromText = (t) => { const map = {}; if (!t) return map; String(t).split(',').forEach(p => { const m = p.trim().match(/^(.*?)\s*x\s*(\d+(?:\.\d+)?)$/i); if (m) map[m[1].trim()] = (map[m[1].trim()] || 0) + Number(m[2]); }); return map; };
@@ -1210,13 +1324,13 @@
       deletedSaleSigs.add(buildSaleExactSig(target));
       saveDeletedSalesRegistry();
       sales = sales.filter(s => s !== target && !(target.id && String(s.id || '') === String(target.id)) && buildSaleExactSig(s) !== buildSaleExactSig(target));
-      saveLocal(); pushToCloud('deleteSale', target); renderSales();
+      saveLocal(); pushToCloud('deleteSale', target); scheduleFireToSheetMirror('delete_sale'); renderSales();
     }
 
     function setExpensePayMethod(m) { expensePayMethod = m; document.getElementById('expMethodCashBtn').className = `exp-method-btn ${m === 'ตัดเงินสด' ? 'active-cash' : ''}`; document.getElementById('expMethodTransferBtn').className = `exp-method-btn ${m === 'โอนออก' ? 'active-transfer' : ''}`; }
     function pickExpCat(c) { document.getElementById('expCat').value = c; document.getElementById('expAmt').focus(); }
     function setExpenseDayFilter(k) { selectedExpenseDay = k || ''; renderExpenses(); }
-    function addExpense() { const cat = document.getElementById('expCat').value.trim(), amt = Number(document.getElementById('expAmt').value), note = document.getElementById('expNote').value.trim(); if (!cat || !amt) return alert('กรุณากรอกหมวดและจำนวนเงิน'); const rec = { id: 'E' + Date.now(), date: getTodayCEKey(), category: cat, amount: amt, note: note ? `[${expensePayMethod}] ${note}` : `[${expensePayMethod}]` }; expenses.unshift(rec); saveLocal(); pushToCloud('addExpense', rec); document.getElementById('expCat').value = ''; document.getElementById('expAmt').value = ''; document.getElementById('expNote').value = ''; renderExpenses(); }
+    function addExpense() { const cat = document.getElementById('expCat').value.trim(), amt = Number(document.getElementById('expAmt').value), note = document.getElementById('expNote').value.trim(); if (!cat || !amt) return alert('กรุณากรอกหมวดและจำนวนเงิน'); const rec = { id: 'E' + Date.now(), date: getTodayCEKey(), category: cat, amount: amt, note: note ? `[${expensePayMethod}] ${note}` : `[${expensePayMethod}]` }; expenses.unshift(rec); saveLocal(); pushToCloud('addExpense', rec); scheduleFireToSheetMirror('expense'); document.getElementById('expCat').value = ''; document.getElementById('expAmt').value = ''; document.getElementById('expNote').value = ''; renderExpenses(); }
     function renderExpenses() {
       const rev = sales.reduce((a, b) => a + Number(b.total || 0), 0), exp = expenses.reduce((a, b) => a + Number(b.amount || 0), 0);
       document.getElementById('profitRev').textContent = `${rev.toFixed(2)} ฿`; document.getElementById('profitExp').textContent = `${exp.toFixed(2)} ฿`; document.getElementById('profitNet').textContent = `${(rev - exp).toFixed(2)} ฿`;
@@ -1230,6 +1344,18 @@
     function exportCSV() { let csv = '\uFEFFเวลา,โต๊ะ/คิว,รายการ,ช่องทางชำระ,ยอดเงิน\n'; sales.forEach(s => { csv += `"${s.timestamp}","${s.slot}","${s.items}","${s.payment}",${s.total}\n`; }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `ยอดขายสะเต๊ะ_${getTodayCEKey()}.csv`; a.click(); }
 
     function renderPriceEditor() {
+      const brandHasImg = Boolean(menuImages.brand);
+      const brandKb = brandHasImg ? estimateBase64Kb(menuImages.brand) : 0;
+      const brandRow = `<div class="price-img-row" style="background:#fffbeb;border-radius:10px;padding:10px;">
+        <div class="price-img-preview"><img src="${brandHasImg ? menuImages.brand : ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BRAND_ICON_SVG))}" alt="brand" /></div>
+        <div><strong>ไอคอนแอป / โลโก้หลัก (Add to Home Screen)</strong><div style="font-size:11px;color:#92400e;">${brandHasImg ? `รูปกำหนดเอง • ~${brandKb} KB` : 'ไอคอนสีสันสะเต๊ะใต้ต้นข่อยเริ่มต้น'}</div></div>
+        <span style="font-size:12px;font-weight:700;color:#b45309;">PWA Icon</span>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <button type="button" class="pill-btn img-upload-btn" onclick="triggerMenuImageUpload('brand')">📷 อัปโหลด</button>
+          ${brandHasImg ? `<button type="button" class="pill-btn img-clear-btn" onclick="clearMenuImage('brand')">ลบ</button>` : ''}
+        </div>
+      </div>`;
+
       const appRows = APP_FIXED_PACKAGES.map(pkg => {
         const hasImg = Boolean(menuImages[pkg.id]);
         const kb = hasImg ? estimateBase64Kb(menuImages[pkg.id]) : 0;
@@ -1257,16 +1383,16 @@
           </div>
         </div>`;
       }).join('');
-      document.getElementById('priceEditorList').innerHTML = `<div style="font-size:12px;font-weight:700;color:#047857;margin:4px 0 6px;">🛵 รูปแพ็กเกจแกรบ + LINE MAN (ราคา Fix)</div>` + appRows + `<div style="font-size:12px;font-weight:700;color:#92400e;margin:12px 0 6px;">🍢 ราคา & รูปหน้าร้าน</div>` + menuRows;
+      document.getElementById('priceEditorList').innerHTML = `<div style="font-size:12px;font-weight:700;color:#92400e;margin:4px 0 6px;">📱 ไอคอนหน้าจอโฮม (iPhone / Android)</div>` + brandRow + `<div style="font-size:12px;font-weight:700;color:#047857;margin:12px 0 6px;">🛵 รูปแพ็กเกจแกรบ + LINE MAN (ราคา Fix)</div>` + appRows + `<div style="font-size:12px;font-weight:700;color:#92400e;margin:12px 0 6px;">🍢 ราคา & รูปหน้าร้าน</div>` + menuRows;
     }
     function openPriceModal() { cancelPendingImage(); renderPriceEditor(); document.getElementById('priceModal').classList.add('show'); }
-    function saveCustomPrices() { menus.forEach(m => { const inp = document.getElementById(`pr-shop-${m.id}`); if (!inp) return; const p = Number(inp.value) || m.price; m.price = p; m.deliveryPrice = p; }); saveLocal(); closeModal('priceModal'); renderMenus(); renderBill(); }
+    function saveCustomPrices() { menus.forEach(m => { const inp = document.getElementById(`pr-shop-${m.id}`); if (!inp) return; const p = Number(inp.value) || m.price; m.price = p; m.deliveryPrice = p; }); saveLocal(); scheduleFireToSheetMirror('prices'); closeModal('priceModal'); renderMenus(); renderBill(); }
 
     function updateFirebaseWebhookPreview() { const raw = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); document.getElementById('firebaseWebhookPreview').textContent = raw ? `${raw}/sms_alerts.json` : '-'; }
     function openSyncModal() { document.getElementById('gasUrlInput').value = gasUrl; const fb = document.getElementById('firebaseUrlInput'); fb.value = firebaseUrl; fb.oninput = updateFirebaseWebhookPreview; updateFirebaseWebhookPreview(); document.getElementById('syncModal').classList.add('show'); }
     const closeModal = (id) => document.getElementById(id).classList.remove('show');
-    function saveGasUrl() { gasUrl = document.getElementById('gasUrlInput').value.trim(); firebaseUrl = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); localStorage.setItem('satay_gas_url', gasUrl); localStorage.setItem('satay_firebase_url', firebaseUrl); updateSyncBadge(); closeModal('syncModal'); startFirebaseListeners(); pullSlotsFromFirebase(); pullMenuImagesFromFirebase(); if (gasUrl) { syncFromCloud(false); startAutoSync(); } }
-    function updateSyncBadge() { const btn = document.getElementById('syncStatusBtn'); if (firebaseUrl && gasUrl) { btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ + Sheets เชื่อมต่อแล้ว'; btn.classList.add('connected'); } else if (firebaseUrl) { btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ เชื่อมต่อแล้ว'; btn.classList.add('connected'); } else if (gasUrl) { btn.innerHTML = '<span class="live-dot"></span> เชื่อมต่อ Sheets แล้ว'; btn.classList.add('connected'); } else { btn.textContent = '☁️ เชื่อมหลายเครื่อง'; btn.classList.remove('connected'); } }
+    function saveGasUrl() { gasUrl = document.getElementById('gasUrlInput').value.trim(); firebaseUrl = (document.getElementById('firebaseUrlInput').value || '').trim().replace(/\/+$/, ''); localStorage.setItem('satay_gas_url', gasUrl); localStorage.setItem('satay_firebase_url', firebaseUrl); updateSyncBadge(); closeModal('syncModal'); startFirebaseListeners(); syncFireAndSheetNow(true); if (gasUrl) startAutoSync(); }
+    function updateSyncBadge() { const btn = document.getElementById('syncStatusBtn'); if (firebaseUrl && gasUrl) { btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ + Sheets ซิงก์แล้ว'; btn.classList.add('connected'); } else if (firebaseUrl) { btn.innerHTML = '<span class="live-dot"></span> Firebase ⚡ เชื่อมต่อแล้ว'; btn.classList.add('connected'); } else if (gasUrl) { btn.innerHTML = '<span class="live-dot"></span> เชื่อมต่อ Sheets แล้ว'; btn.classList.add('connected'); } else { btn.textContent = '☁️ เชื่อมหลายเครื่อง'; btn.classList.remove('connected'); } }
 
     const parseAmountFromSmsText = (txt) => { const m = String(txt || '').match(/(?:เงินเข้า|รับโอน|จำนวน)[^\d]*([\d,]+\.\d{2})/) || String(txt || '').match(/([\d,]+\.\d{2})\s*บาท/); return m ? parseFloat(m[1].replace(/,/g, '')) : 0; };
     function normalizeFirebaseSmsPayload(rawObj) {
@@ -1284,7 +1410,7 @@
       pullSlotsFromFirebase(); pullMenuImagesFromFirebase();
       if (typeof EventSource !== 'undefined') {
         try {
-          const esSms = new EventSource(smsUrl), onSms = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); const l = normalizeFirebaseSmsPayload(p?.data !== undefined ? p.data : p); if (l.length) processIncomingSmsList(l); } catch (_) {} };
+          const esSms = new EventSource(smsUrl), onSms = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); const l = normalizeFirebaseSmsPayload(p?.data !== undefined ? p.data : p); if (l.length) { processIncomingSmsList(l); scheduleFireToSheetMirror('sms'); } } catch (_) {} };
           esSms.addEventListener('put', onSms); esSms.addEventListener('patch', onSms); smsEventSource = esSms;
           const esSlots = new EventSource(slotsUrl), onSlots = (ev) => { if (!ev?.data || ev.data === 'null') return; try { const p = JSON.parse(ev.data); applyRemoteSlotsPayload(p?.data !== undefined ? p.data : p); } catch (_) {} };
           esSlots.addEventListener('put', onSlots); esSlots.addEventListener('patch', onSlots); slotsEventSource = esSlots;
@@ -1327,6 +1453,7 @@
     document.addEventListener('visibilitychange', handleWakeSync); window.addEventListener('pageshow', handleWakeSync);
     document.addEventListener('pointerdown', () => { if (!audioUnlocked) { const ctx = ensureAudioCtx(); if (ctx && ctx.state === 'running') { audioUnlocked = true; const b = document.getElementById('audioUnlockBtn'); b.textContent = '🔊 เสียงพร้อมแล้ว'; b.classList.add('audio-ready'); } } }, { passive: true });
 
+    applyBrandAndAppIcons();
     initSlots(); updateSyncBadge(); document.getElementById('smsCountBadge').textContent = smsLogs.length; renderAllPos(); startFirebaseListeners();
     if (gasUrl || firebaseUrl) { if (gasUrl) syncFromCloud(false); startAutoSync(); }
   </script>
